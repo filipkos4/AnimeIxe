@@ -43,7 +43,7 @@ Future<({String server, String subDub, String? debrid})?> showServerSheet({
     context: context,
     sheetAnimationStyle: AppMotion.sheetStyle,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF17171F),
+    backgroundColor: const Color(0xFF141519),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),

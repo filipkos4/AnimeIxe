@@ -40,7 +40,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: <Color>[Color(0xFF1B2A3A), Color(0xFF0A0A13)],
+                      colors: <Color>[Color(0xFF1B2A3A), Color(0xFF000000)],
                     ),
                   ),
                   child: Stack(

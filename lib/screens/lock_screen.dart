@@ -161,7 +161,7 @@ class _LockScreenState extends State<LockScreen> {
     final Color accent = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A13),
+      backgroundColor: const Color(0xFF000000),
       body: SafeArea(
         child: Column(
           children: <Widget>[
@@ -328,7 +328,7 @@ class _KeyButton extends StatelessWidget {
         width: 72,
         height: 72,
         decoration: const BoxDecoration(
-          color: Color(0xFF17171F),
+          color: Color(0xFF141519),
           shape: BoxShape.circle,
         ),
         alignment: Alignment.center,

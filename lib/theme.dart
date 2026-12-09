@@ -44,35 +44,36 @@ class AppSpace {
 
 class AppRadius {
   /// Cards (settings, downloads, server, torrent, My List).
-  static const double card = 14;
+  static const double card = 8;
 
   /// Poster art / episode cards.
-  static const double poster = 12;
+  static const double poster = 6;
 
   /// Pills, chips, buttons, fields.
-  static const double control = 10;
+  static const double control = 6;
 
   /// Small grid cells (episode number boxes).
-  static const double cell = 8;
+  static const double cell = 4;
 
   /// Tiny badges (quality, SUB/DUB, CACHED).
-  static const double badge = 6;
+  static const double badge = 3;
 
   /// Bottom sheets (top corners) and dialogs.
-  static const double sheet = 20;
+  static const double sheet = 14;
 }
 
-/// aniBee design tokens.
+/// aniBee design tokens (1.1.0: Crunchyroll-style dark — true black
+/// background, graphite cards, orange accent, tighter corners).
 /// Dark mode: SOLID dark cards (no glassy/frosted panels).
 /// Liquid glass lives ONLY on the bottom navigation pill.
 class AppTheme {
   // Dark surfaces.
-  static const Color bgDark = Color(0xFF0A0A13);
-  static const Color cardDark = Color(0xFF17171F);
-  static const Color cardDark2 = Color(0xFF1E1E2A);
-  static const Color dividerDark = Color(0x1FFFFFFF);
+  static const Color bgDark = Color(0xFF000000);
+  static const Color cardDark = Color(0xFF141519);
+  static const Color cardDark2 = Color(0xFF23252B);
+  static const Color dividerDark = Color(0x1AFFFFFF);
   static const Color textPrimaryDark = Colors.white;
-  static const Color textSecondaryDark = Color(0xFF8E8EA3);
+  static const Color textSecondaryDark = Color(0xFFA0A0A0);
 
   // Light surfaces.
   static const Color bgLight = Color(0xFFF4F4F8);
@@ -86,7 +87,7 @@ class AppTheme {
   /// Progress-bar / slider / empty-star track — one colour per
   /// brightness everywhere (was a mix of solid greys and
   /// secondary-text alpha washes).
-  static const Color trackDark = Color(0xFF2A2A38);
+  static const Color trackDark = Color(0xFF3A3C44);
   static const Color trackLight = Color(0xFFD5D5DE);
 
   /// Foreground (text/icon) that stays readable ON an accent
@@ -201,7 +202,7 @@ class AppTheme {
         thumbColor: WidgetStateProperty.all(Colors.white),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? success
+              ? accent
               : const Color(0xFF3A3A48),
         ),
       ),
@@ -281,7 +282,7 @@ class AppTheme {
         thumbColor: WidgetStateProperty.all(Colors.white),
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? success
+              ? accent
               : const Color(0xFFD5D5DE),
         ),
       ),
@@ -328,6 +329,8 @@ class AccentOption {
 }
 
 const List<AccentOption> kAccentOptions = <AccentOption>[
+  // 1.1.0: Crunchyroll-style orange is the default (index 0).
+  AccentOption('Crunchy', Color(0xFFF47521)),
   AccentOption('Violet', Color(0xFF7C5CFF)),
   AccentOption('Blue', Color(0xFF2F7CF6)),
   AccentOption('Pink', Color(0xFFEC5A9E)),

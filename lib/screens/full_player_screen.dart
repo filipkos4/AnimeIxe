@@ -3706,7 +3706,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
     await showModalBottomSheet<void>(
       context: context,
       sheetAnimationStyle: AppMotion.sheetStyle,
-      backgroundColor: const Color(0xFF17171F),
+      backgroundColor: const Color(0xFF141519),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -3818,7 +3818,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
       context: context,
       sheetAnimationStyle: AppMotion.sheetStyle,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF17171F),
+      backgroundColor: const Color(0xFF141519),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

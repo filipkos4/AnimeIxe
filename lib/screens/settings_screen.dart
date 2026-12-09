@@ -197,14 +197,14 @@ class SettingsScreen extends StatelessWidget {
                                 onTap: () => store.setAccentIndex(i),
                                 customBorder: const CircleBorder(),
                                 child: SizedBox(
-                                  width: 30,
+                                  width: 26,
                                   height: 30,
                                   child: Center(
                                     child: AnimatedContainer(
                                       duration: AppMotion.enter,
                                       curve: AppMotion.enterCurve,
-                                      width: 22,
-                                      height: 22,
+                                      width: 20,
+                                      height: 20,
                                       decoration: BoxDecoration(
                                         color: kAccentOptions[i].color,
                                         shape: BoxShape.circle,

@@ -73,7 +73,7 @@ Future<OAuthLoginResult> showOAuthLogin({
     context: context,
     sheetAnimationStyle: AppMotion.sheetStyle,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF17171F),
+    backgroundColor: const Color(0xFF141519),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
@@ -328,7 +328,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setDialog) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF1E1E2A),
+              backgroundColor: const Color(0xFF23252B),
               title: Text(
                 isMal ? 'Paste your MAL code' : 'Paste your AniList token',
                 style: const TextStyle(
@@ -355,7 +355,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                       hintText: 'Paste here',
                       hintStyle: const TextStyle(color: Colors.white38),
                       filled: true,
-                      fillColor: const Color(0xFF17171F),
+                      fillColor: const Color(0xFF141519),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
@@ -508,7 +508,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                     const Center(child: CircularProgressIndicator()),
                   if (_oauthError != null)
                     Container(
-                      color: const Color(0xFF17171F),
+                      color: const Color(0xFF141519),
                       padding: const EdgeInsets.all(20),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,

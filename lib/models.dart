@@ -411,7 +411,7 @@ List<Anime> mockCatalogue() {
       synopsis: 'Denji has a simple dream—to live a happy and peaceful life, spending time with a girl he likes. This is a far cry from reality, however, as Denji is forced by the yakuza into killing devils in order to pay off his...',
       posterUrl: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png',
       anilistId: 127230,
-      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF0A0A13)],
+      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF000000)],
       currentEpisode: 2,
       minutesLeft: 18,
     ),
@@ -571,7 +571,7 @@ List<Anime> mockCatalogue() {
       posterUrl:
           'https://image.tmdb.org/t/p/w500/phuYuzqWW9ru8EA3HVjE9W2Rr3M.jpg',
       anilistId: 21459,
-      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF0A0A13)],
+      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF000000)],
     ),
     const Anime(
       id: 'hunter-x-hunter',
@@ -727,7 +727,7 @@ List<Anime> mockCatalogue() {
       posterUrl:
           'https://image.tmdb.org/t/p/w500/AsfCVSHnFnUnbepLucvIB1N30Il.jpg',
       anilistId: 6702,
-      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF0A0A13)],
+      gradient: <Color>[Color(0xFF0B4D5C), Color(0xFF000000)],
     ),
     const Anime(
       id: 'gintama',

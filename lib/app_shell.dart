@@ -190,7 +190,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF17171F),
+          backgroundColor: const Color(0xFF141519),
           title: Text(
             'A new version is available — ${update.tag}',
             style: const TextStyle(
