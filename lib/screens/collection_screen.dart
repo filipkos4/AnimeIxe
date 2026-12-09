@@ -128,9 +128,9 @@ class _CollectionScreenState extends State<CollectionScreen> {
 
   static const List<({String label, String status})> _tabs =
       <({String label, String status})>[
-        (label: tr('Watching'), status: 'watching'),
-        (label: tr('Finished'), status: 'finished'),
-        (label: tr('To Be Watched'), status: 'plan'),
+        (label: 'Watching', status: 'watching'),
+        (label: 'Finished', status: 'finished'),
+        (label: 'To Be Watched', status: 'plan'),
       ];
 
   @override
@@ -230,7 +230,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
                           right: i == _tabs.length - 1 ? 0 : 3,
                         ),
                         child: _ListTab(
-                          label: '${_tabs[i].label} (${lists[i].length})',
+                          label: '${tr(_tabs[i].label)} (${lists[i].length})',
                           selected: i == _tab,
                           accent: accent,
                           onTap: () => setState(() => _tab = i),
