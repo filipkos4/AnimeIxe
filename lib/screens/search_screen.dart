@@ -64,6 +64,9 @@ class _SearchScreenState extends State<SearchScreen> {
   // tapped. A new query collapses everything back.
   bool _suggestionsExpanded = false;
   bool _seriesExpanded = false;
+
+  /// 2.7.0 (redesign): 0 = All, 1 = Series, 2 = Movies.
+  int _kind = 0;
   bool _moviesExpanded = false;
   // 2.4.10: last rendered recent-searches snapshot, so store
   // notifies (download ticks etc.) only rebuild this screen
@@ -306,7 +309,7 @@ class _SearchScreenState extends State<SearchScreen> {
       selected: _status,
       options: <PremiumPickerOption<String>>[
         for (final String s in _statuses)
-          PremiumPickerOption<String>(value: s, label: s),
+          PremiumPickerOption<String>(value: s, label: tr(s)),
       ],
     );
     if (picked == null) return;
@@ -321,7 +324,7 @@ class _SearchScreenState extends State<SearchScreen> {
       selected: _format,
       options: <PremiumPickerOption<String>>[
         for (final String f in _formats)
-          PremiumPickerOption<String>(value: f, label: f),
+          PremiumPickerOption<String>(value: f, label: tr(f)),
       ],
     );
     if (picked == null) return;
@@ -352,13 +355,14 @@ class _SearchScreenState extends State<SearchScreen> {
       padding: const EdgeInsets.only(bottom: 110),
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 56, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 56, 16, 14),
           child: Text(
-            'Search',
+            tr('Search'),
             style: TextStyle(
               color: primaryText,
-              fontSize: 20,
+              fontSize: 28,
               fontWeight: FontWeight.w900,
+              letterSpacing: -0.4,
             ),
           ),
         ),
@@ -408,18 +412,99 @@ class _SearchScreenState extends State<SearchScreen> {
               fillColor: isDark ? AppTheme.cardDark : AppTheme.cardLight,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
-                vertical: 14,
+                vertical: 13,
               ),
+              // 2.7.0: rounded field, accent outline while typing.
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: accent, width: 1.5),
               ),
             ),
           ),
         ),
         const SizedBox(height: 12),
+        // 2.7.0: kind segmented (All / Series / Movies) + the three
+        // filter chips on one scrolling row.
         SizedBox(
-          height: 40,
+          height: 36,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: <Widget>[
+              Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: isDark ? AppTheme.cardDark : AppTheme.cardLight,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    for (int k = 0; k < 3; k++)
+                      InkWell(
+                        onTap: () => setState(() => _kind = k),
+                        borderRadius: BorderRadius.circular(8),
+                        child: AnimatedContainer(
+                          duration: AppMotion.enter,
+                          curve: AppMotion.enterCurve,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: _kind == k ? accent : Colors.transparent,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            tr(<String>['All', 'Series', 'Movies'][k]),
+                            style: TextStyle(
+                              color: _kind == k
+                                  ? AppTheme.onAccent(accent)
+                                  : secondaryText,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              _FilterButton(
+                label: tr('Year'),
+                value: _year == null ? tr('All') : '$_year',
+                active: _year != null,
+                accent: accent,
+                onTap: () => _pickYear(context),
+              ),
+              const SizedBox(width: 8),
+              _FilterButton(
+                label: tr('Status'),
+                value: tr(_status),
+                active: _status != 'All',
+                accent: accent,
+                onTap: () => _pickStatus(context),
+              ),
+              const SizedBox(width: 8),
+              _FilterButton(
+                label: tr('Format'),
+                value: tr(_format),
+                active: _format != 'All',
+                accent: accent,
+                onTap: () => _pickFormat(context),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 34,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -437,67 +522,36 @@ class _SearchScreenState extends State<SearchScreen> {
                   setState(() => _genre = genre);
                   _onFilterChanged();
                 },
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(8),
                 child: AnimatedContainer(
                   duration: AppMotion.enter,
                   curve: AppMotion.enterCurve,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 9,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     color: selected
-                        ? accent
-                        : (isDark ? AppTheme.cardDark : AppTheme.cardLight),
-                    borderRadius: BorderRadius.circular(20),
+                        ? accent.withValues(alpha: 0.16)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: selected
+                          ? accent
+                          : (isDark
+                                ? const Color(0x24FFFFFF)
+                                : const Color(0x1F000000)),
+                    ),
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    genre,
+                    t(genre),
                     style: TextStyle(
-                      color: selected
-                          ? AppTheme.onAccent(accent)
-                          : secondaryText,
+                      color: selected ? accent : primaryText,
                       fontSize: 13,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
               );
             },
-          ),
-        ),
-        const SizedBox(height: 12),
-        // 0.2.11 filters: year / status / format pickers. Each opens
-        // the premium picker; 'All' clears that filter.
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: <Widget>[
-              _FilterButton(
-                label: tr('Year'),
-                value: _year == null ? 'All' : '$_year',
-                active: _year != null,
-                accent: accent,
-                onTap: () => _pickYear(context),
-              ),
-              const SizedBox(width: 8),
-              _FilterButton(
-                label: tr('Status'),
-                value: _status,
-                active: _status != 'All',
-                accent: accent,
-                onTap: () => _pickStatus(context),
-              ),
-              const SizedBox(width: 8),
-              _FilterButton(
-                label: tr('Format'),
-                value: _format,
-                active: _format != 'All',
-                accent: accent,
-                onTap: () => _pickFormat(context),
-              ),
-            ],
           ),
         ),
         const SizedBox(height: 16),
@@ -507,18 +561,10 @@ class _SearchScreenState extends State<SearchScreen> {
         // X removes one, Clear all empties the history.
         if (_query.trim().isEmpty && widget.store.recentSearches.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            // 2.7.0: plain list, no boxed card.
             child: Container(
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF13131B) : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF22222C)
-                      : const Color(0xFFE4E4DC),
-                ),
-              ),
-              padding: const EdgeInsets.fromLTRB(11, 0, 11, 6),
+              padding: EdgeInsets.zero,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -531,9 +577,9 @@ class _SearchScreenState extends State<SearchScreen> {
                           tr('RECENT SEARCHES'),
                           style: TextStyle(
                             color: secondaryText,
-                            fontSize: 10.5,
+                            fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 0.12,
+                            letterSpacing: 1.0,
                           ),
                         ),
                         InkWell(
@@ -580,7 +626,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: primaryText,
-                                  fontSize: 13.5,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -600,93 +646,6 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ),
                           ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        // 2.4 (approved design): compact suggestions box while
-        // typing — Top 3 rows only, small thumbs, title on one
-        // line, in a bordered box; the footer expands to all
-        // suggestions. Tap a row to open it directly.
-        if (_query.trim().length >= 2 && results.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-            child: Container(
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF13131B) : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF22222C)
-                      : const Color(0xFFE4E4DC),
-                ),
-              ),
-              padding: const EdgeInsets.fromLTRB(11, 0, 11, 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 2),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: <Widget>[
-                        Text(
-                          tr('SUGGESTIONS'),
-                          style: TextStyle(
-                            color: secondaryText,
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.12,
-                          ),
-                        ),
-                        Text(
-                          _suggestionsExpanded ? 'All' : 'Top 3',
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  for (final Anime anime
-                      in _suggestionsExpanded ? results : results.take(3))
-                    _SuggestionRow(
-                      anime: anime,
-                      onTap: () => _openSuggestion(anime),
-                    ),
-                  if (results.length > 3)
-                    InkWell(
-                      onTap: () => setState(
-                        () => _suggestionsExpanded = !_suggestionsExpanded,
-                      ),
-                      borderRadius: BorderRadius.circular(8),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: isDark
-                                  ? const Color(0xFF20202A)
-                                  : const Color(0xFFE4E4DC),
-                            ),
-                          ),
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        alignment: Alignment.center,
-                        child: Text(
-                          _suggestionsExpanded
-                              ? '↑ Show less'
-                              : '+${results.length - 3} more suggestions — '
-                                    'tap to view',
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                          ),
                         ),
                       ),
                     ),
@@ -737,30 +696,33 @@ class _SearchScreenState extends State<SearchScreen> {
             child: PosterGridSkeleton(),
           )
         else ...<Widget>[
-          // 2.4 (approved design): Netflix-style horizontal poster
-          // rows — Series upar, Movies neeche, each with its header
-          // (label + green count pill + hint) and a divider. A
-          // search with only one type shows only that section.
-          if (series.isNotEmpty)
-            _NetflixSection(
-              title: tr('Series'),
-              hint: 'Swipe →',
-              items: series,
-              expanded: _seriesExpanded,
-              onToggleExpanded: () =>
-                  setState(() => _seriesExpanded = !_seriesExpanded),
-              onOpen: _openSuggestion,
-            ),
-          if (movies.isNotEmpty)
-            _NetflixSection(
-              title: 'Movies',
-              hint: 'Movies only',
-              items: movies,
-              expanded: _moviesExpanded,
-              onToggleExpanded: () =>
-                  setState(() => _moviesExpanded = !_moviesExpanded),
-              onOpen: _openSuggestion,
-            ),
+          // 2.7.0 (redesign): one clean list — poster, title, meta,
+          // kind tag — filtered by the All / Series / Movies toggle.
+          ...() {
+            final List<Anime> shown = _kind == 1
+                ? series
+                : _kind == 2
+                ? movies
+                : results;
+            return <Widget>[
+              if (shown.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                  child: Text(
+                    (_query.isEmpty ? tr('POPULAR') : tr('RESULTS'))
+                        .toUpperCase(),
+                    style: TextStyle(
+                      color: secondaryText,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.0,
+                    ),
+                  ),
+                ),
+              for (final Anime anime in shown.take(60))
+                _ResultRow(anime: anime, onTap: () => _openSuggestion(anime)),
+            ];
+          }(),
         ],
         if (results.isEmpty && !_searching)
           AppEmptyState(
@@ -1164,6 +1126,89 @@ class _SuggestionRow extends StatelessWidget {
   }
 }
 
+/// 2.7.0 (redesign): one search result — poster, title, year +
+/// rating, and a SERIES / MOVIE tag.
+class _ResultRow extends StatelessWidget {
+  const _ResultRow({required this.anime, required this.onTap});
+
+  final Anime anime;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color accent = Theme.of(context).colorScheme.primary;
+    final Color primaryText = isDark
+        ? AppTheme.textPrimaryDark
+        : AppTheme.textPrimaryLight;
+    final Color secondaryText = isDark
+        ? AppTheme.textSecondaryDark
+        : AppTheme.textSecondaryLight;
+    final String meta = <String>[
+      if (anime.year > 0) '${anime.year}',
+      if (anime.episodeCount > 1) '${anime.episodeCount} ${tr('eps')}',
+      if (anime.rating > 0) '★ ${anime.rating.toStringAsFixed(1)}',
+    ].join(' · ');
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: Row(
+          children: <Widget>[
+            SizedBox(
+              width: 64,
+              height: 90,
+              child: PosterArt(anime: anime, borderRadius: 6, showTitle: false),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    anime.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: primaryText,
+                      fontSize: 15,
+                      height: 1.2,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  if (meta.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      meta,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: secondaryText,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 5),
+                  Text(
+                    anime.isMovie ? tr('MOVIE') : tr('SERIES'),
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// One filter pill (0.2.11): "Year · 2024" — tap opens the picker.
 /// Active filters (not 'All') carry the accent border.
 class _FilterButton extends StatelessWidget {
@@ -1191,22 +1236,23 @@ class _FilterButton extends StatelessWidget {
     final Color secondaryText = isDark
         ? AppTheme.textSecondaryDark
         : AppTheme.textSecondaryLight;
-    return Expanded(
-      child: InkWell(
+    return InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(10),
         child: AnimatedContainer(
           duration: AppMotion.enter,
           curve: AppMotion.enterCurve,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          alignment: Alignment.center,
           decoration: BoxDecoration(
             color: card,
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(10),
             border: active ? Border.all(color: accent, width: 1.5) : null,
           ),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Expanded(
+              Flexible(
                 child: Text(
                   '$label · $value',
                   maxLines: 1,
@@ -1218,6 +1264,7 @@ class _FilterButton extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(width: 4),
               Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: secondaryText,
@@ -1226,7 +1273,6 @@ class _FilterButton extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
