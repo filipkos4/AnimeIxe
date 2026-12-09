@@ -97,6 +97,23 @@ void main() {
       expect(variants[2].qualityLabel, '360p');
     });
 
+    test('separate audio rendition plays the master, not a variant', () {
+      const String withAudio =
+          '#EXTM3U\n'
+          '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="aud",NAME="Japanese",'
+          'DEFAULT=YES,URI="audio/index.m3u8"\n'
+          '#EXT-X-STREAM-INF:BANDWIDTH=2800000,RESOLUTION=1920x1080,'
+          'AUDIO="aud"\n'
+          '1080p/index.m3u8\n';
+      const String masterUrl = 'https://cdn.example.com/hls/master.m3u8';
+      final List<StreamVariant> variants =
+          MiruroResolver.parseMasterPlaylist(withAudio, masterUrl);
+      expect(variants.length, 1);
+      expect(variants[0].url, masterUrl);
+      expect(variants[0].qualityLabel, 'Auto');
+      expect(MiruroResolver.hasSeparateAudio(master), isFalse);
+    });
+
     test('non-master body returns empty', () {
       expect(
         MiruroResolver.parseMasterPlaylist(

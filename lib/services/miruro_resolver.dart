@@ -481,12 +481,38 @@ class MiruroResolver {
     }
   }
 
+  /// True when the master playlist carries audio in a separate
+  /// rendition (an #EXT-X-MEDIA TYPE=AUDIO line with a URI), so its
+  /// variant playlists hold video only. Pure — unit-tested.
+  static bool hasSeparateAudio(String body) {
+    for (final String raw in body.split('\n')) {
+      final String line = raw.trim();
+      if (line.startsWith('#EXT-X-MEDIA') &&
+          line.contains('TYPE=AUDIO') &&
+          line.contains('URI=')) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /// Parse a master playlist body into variants. Pure — unit-tested.
   static List<StreamVariant> parseMasterPlaylist(
     String body,
     String masterUrl,
   ) {
     if (!body.contains('#EXT-X-STREAM-INF')) return <StreamVariant>[];
+    // 1.0.1: separate audio rendition (#EXT-X-MEDIA:TYPE=AUDIO with
+    // its own URI). The variant playlists are then VIDEO ONLY —
+    // playing one directly gave a silent episode with no audio track
+    // at all (Audio panel: only Auto / Off). Play the master itself:
+    // mpv/ffmpeg join the audio rendition to the video. Manual
+    // quality is lost for such streams (mpv picks the best variant).
+    if (hasSeparateAudio(body)) {
+      return <StreamVariant>[
+        StreamVariant(url: masterUrl, qualityLabel: 'Auto'),
+      ];
+    }
     final List<StreamVariant> variants = <StreamVariant>[];
     final List<String> lines = body.split('\n');
     for (int i = 0; i < lines.length; i++) {
