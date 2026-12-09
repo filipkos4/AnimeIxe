@@ -1,7 +1,7 @@
 name: anibee
 description: "Yoru — personal iOS anime app (based on AniBee by Toji)."
 publish_to: 'none'
-version: 2.7.0+72
+version: 2.8.0+73
 
 environment:
   sdk: ^3.13.5
@@ -128,6 +128,7 @@ flutter:
           weight: 900
 
   assets:
+    - assets/genres/
     - assets/logo.jpg
     - assets/splash_mark.png
     - assets/launch_image.png

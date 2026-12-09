@@ -705,63 +705,49 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
   }
 
-  static const List<(String, Color, Color)> _genreTiles =
-      <(String, Color, Color)>[
-        ('Action', Color(0xFFE5484D), Color(0xFF7A1418)),
-        ('Romance', Color(0xFFEC5A9E), Color(0xFF6B1A44)),
-        ('Comedy', Color(0xFFF5A524), Color(0xFF7A4A00)),
-        ('Fantasy', Color(0xFF7C5CFF), Color(0xFF2E1B7A)),
-        ('Sci-Fi', Color(0xFF2F9CF6), Color(0xFF0B3A6B)),
-        ('Slice of Life', Color(0xFF34C759), Color(0xFF0E5626)),
-        ('Mystery', Color(0xFF6E7BFF), Color(0xFF1C2366)),
-        ('Sports', Color(0xFFF47521), Color(0xFF6E2A05)),
-        ('Horror', Color(0xFF8E8EA3), Color(0xFF26262F)),
-        ('Drama', Color(0xFFB45CFF), Color(0xFF431A6B)),
-      ];
+  static const List<String> _genreTiles = <String>[
+    'Action', 'Romance', 'Comedy', 'Fantasy', 'Sci-Fi',
+    'Slice of Life', 'Mystery', 'Sports', 'Horror', 'Drama',
+  ];
 
-  /// 2.6.0 genre tiles: big colour tiles, each opens a genre page.
   List<Widget> _genreSection(Color primaryText) {
     return <Widget>[
       _sectionTitle(t('Browse by genre'), primaryText),
       const SizedBox(height: 12),
       SizedBox(
-        height: 76,
+        height: 106,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           itemCount: _genreTiles.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
           itemBuilder: (BuildContext context, int i) {
-            final (String, Color, Color) g = _genreTiles[i];
+            final String genre = _genreTiles[i];
             return PressScale(
               child: GestureDetector(
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (BuildContext context) => _GenrePage(
-                      genre: g.$1,
+                      genre: genre,
                       anilist: widget.anilist,
                       onOpenAnime: widget.onOpenAnime,
                     ),
                   ),
                 ),
                 child: Container(
-                  width: 150,
+                  width: 212,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: <Color>[g.$2, g.$3],
-                    ),
+                    borderRadius: BorderRadius.circular(AppRadius.card),
+                    image: _genreArt(genre),
                   ),
                   alignment: Alignment.bottomLeft,
                   child: Text(
-                    t(g.$1),
+                    t(genre),
                     maxLines: 2,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 20,
                       height: 1.1,
                       fontWeight: FontWeight.w900,
                     ),
@@ -801,7 +787,9 @@ class _HomeScreenState extends State<HomeScreen> {
             children: <Widget>[
               // Hero carousel.
               SizedBox(
-                height: 540,
+                height: (MediaQuery.sizeOf(context).height * 0.62)
+                    .clamp(410.0, 620.0)
+                    .toDouble(),
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: _heroItems.length,
@@ -1168,14 +1156,11 @@ class _HeroPage extends StatelessWidget {
         : (anime.currentEpisode ?? anime.episodeCount) > 0
         ? 'EP ${anime.currentEpisode ?? anime.episodeCount}'
         : t('NEW');
-    // 2.6.0: live AniList titles may have no episode count yet
-    // (still airing) — never call .first on an empty list.
-    final List<Episode> eps = mockEpisodes(anime);
-    final String durationMin =
-        eps.isEmpty ? '24' : eps.first.duration.split(':').first;
-    final String meta =
-        'TV  •  ★ ${anime.rating.toStringAsFixed(1)}  •  $durationMin min';
-    final String genrePill = anime.genres.take(3).join('  •  ');
+    final String meta = <String>[
+      if (anime.year > 0) anime.year.toString(),
+      if (anime.rating > 0) '★ ${anime.rating.toStringAsFixed(1)}',
+      ...anime.genres.take(3).map(t),
+    ].join('  •  ');
 
     // 1.1.0 Crunchyroll-style hero: full-bleed art fading into the
     // black page, left-aligned title block, orange rectangular
@@ -1201,9 +1186,9 @@ class _HeroPage extends StatelessWidget {
           ),
         ),
         Positioned(
-          left: 16,
-          right: 16,
-          bottom: 14,
+          left: 20,
+          right: 20,
+          bottom: 18,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -1226,14 +1211,15 @@ class _HeroPage extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 26,
+                  letterSpacing: -1.2,
+                  fontSize: 36,
                   fontWeight: FontWeight.w900,
-                  height: 1.1,
+                  height: 1.03,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                genrePill.isEmpty ? meta : '$meta  •  $genrePill',
+                meta,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -1720,6 +1706,15 @@ class _AiringCard extends StatelessWidget {
 }
 
 
+DecorationImage _genreArt(String genre) {
+  final String slug = genre.toLowerCase().replaceAll(' ', '-');
+  return DecorationImage(
+    image: AssetImage('assets/genres/$slug.webp'),
+    fit: BoxFit.cover,
+    colorFilter: const ColorFilter.mode(Color(0x55000000), BlendMode.darken),
+  );
+}
+
 /// 2.6.0: all popular titles of one genre (from the Home genre tiles).
 class _GenrePage extends StatefulWidget {
   const _GenrePage({
@@ -1759,7 +1754,14 @@ class _GenrePageState extends State<_GenrePage> {
   Widget build(BuildContext context) {
     final List<Anime>? items = _items;
     return Scaffold(
-      appBar: AppBar(title: Text(t(widget.genre))),
+      appBar: AppBar(
+        toolbarHeight: 128,
+        foregroundColor: Colors.white,
+        title: Text(t(widget.genre), style: const TextStyle(fontWeight: FontWeight.w900)),
+        flexibleSpace: DecoratedBox(
+          decoration: BoxDecoration(image: _genreArt(widget.genre)),
+        ),
+      ),
       body: items == null
           ? const Center(child: CircularProgressIndicator())
           : items.isEmpty

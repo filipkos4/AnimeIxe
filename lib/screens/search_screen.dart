@@ -354,18 +354,30 @@ class _SearchScreenState extends State<SearchScreen> {
       scrollCacheExtent: const ScrollCacheExtent.pixels(900),
       padding: const EdgeInsets.only(bottom: 110),
       children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 56, 16, 14),
+        Container(
+          alignment: Alignment.bottomLeft,
+          padding: EdgeInsets.fromLTRB(
+            16, MediaQuery.paddingOf(context).top + 40, 16, 16,
+          ),
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('assets/genres/mystery.webp'),
+              alignment: Alignment.centerRight,
+              fit: BoxFit.cover,
+            ),
+          ),
           child: Text(
             tr('Search'),
-            style: TextStyle(
-              color: primaryText,
-              fontSize: 28,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 34,
               fontWeight: FontWeight.w900,
-              letterSpacing: -0.4,
+              letterSpacing: -1,
+              shadows: <Shadow>[Shadow(color: Colors.black, blurRadius: 8)],
             ),
           ),
         ),
+        const SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: TextField(

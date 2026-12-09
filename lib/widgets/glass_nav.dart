@@ -281,12 +281,24 @@ class GlassNavBar extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      ReiconIcon(
-                        i == currentIndex
-                            ? _items[i].filledIcon
-                            : _items[i].icon,
-                        size: 24,
-                        color: i == currentIndex ? accent : idle,
+                      AnimatedContainer(
+                        duration: AppMotion.enter,
+                        width: 42,
+                        height: 28,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i == currentIndex
+                              ? accent.withValues(alpha: 0.16)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(AppRadius.control),
+                        ),
+                        child: ReiconIcon(
+                          i == currentIndex
+                              ? _items[i].filledIcon
+                              : _items[i].icon,
+                          size: 22,
+                          color: i == currentIndex ? accent : idle,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
