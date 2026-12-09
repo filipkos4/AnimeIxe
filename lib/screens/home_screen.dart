@@ -13,6 +13,7 @@ import '../services/anilist_service.dart';
 import '../services/poster_cache.dart';
 import '../settings_store.dart';
 import '../theme.dart';
+import '../widgets/poster_tint.dart';
 import '../widgets/motion.dart';
 import '../widgets/polish.dart';
 import '../widgets/poster.dart';
@@ -778,6 +779,23 @@ class _HomeScreenState extends State<HomeScreen> {
     // top; the wordmark + bell float over it on a fading scrim.
     return Stack(
       children: <Widget>[
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: ValueListenableBuilder<int>(
+            valueListenable: _page,
+            builder: (BuildContext context, int page, Widget? _) {
+              final List<Anime> hero = _heroItems;
+              return PosterGlow(
+                posterUrl: hero.isEmpty
+                    ? null
+                    : hero[page % hero.length].posterUrl,
+                height: 900,
+              );
+            },
+          ),
+        ),
         Positioned.fill(
           child: ListView(
             // Build a little further ahead so fast scrolls don't
@@ -1169,19 +1187,28 @@ class _HeroPage extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        PosterArt(anime: anime, borderRadius: 0, showTitle: false),
+        ShaderMask(
+          // 3.0.0 (Apple TV redesign): the art itself fades out, so
+          // the poster-colour glow behind shows through.
+          shaderCallback: (Rect r) => const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: <Color>[Colors.white, Colors.white, Colors.transparent],
+            stops: <double>[0.0, 0.5, 1.0],
+          ).createShader(r),
+          blendMode: BlendMode.dstIn,
+          child: PosterArt(anime: anime, borderRadius: 0, showTitle: false),
+        ),
         Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: <Color>[
-                Colors.black.withValues(alpha: 0.25),
+                Colors.black.withValues(alpha: 0.3),
                 Colors.transparent,
-                Colors.black.withValues(alpha: 0.55),
-                AppTheme.bgDark,
               ],
-              stops: const <double>[0.0, 0.30, 0.62, 1.0],
+              stops: const <double>[0.0, 0.3],
             ),
           ),
         ),
@@ -1240,37 +1267,35 @@ class _HeroPage extends StatelessWidget {
                         color: onAccent,
                       ),
                       label: Text(
-                        t('START WATCHING'),
+                        t('Play'),
                         style: TextStyle(
                           color: onAccent,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.8,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: accent,
                         foregroundColor: onAccent,
-                        minimumSize: const Size(0, 46),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
+                        minimumSize: const Size(0, 48),
+                        // 3.0.0 (Apple TV): pill buttons.
+                        shape: const StadiumBorder(),
                       ),
                     ),
                   ),
                   const SizedBox(width: 10),
                   SizedBox(
-                    width: 46,
-                    height: 46,
+                    width: 48,
+                    height: 48,
                     child: OutlinedButton(
                       onPressed: onDetails,
                       style: OutlinedButton.styleFrom(
                         padding: EdgeInsets.zero,
-                        minimumSize: const Size(46, 46),
-                        foregroundColor: accent,
-                        side: BorderSide(color: accent, width: 2),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
+                        minimumSize: const Size(48, 48),
+                        foregroundColor: Colors.white,
+                        backgroundColor: Colors.white.withValues(alpha: 0.18),
+                        side: BorderSide.none,
+                        shape: const CircleBorder(),
                       ),
                       child: const Icon(Icons.info_outline_rounded, size: 22),
                     ),

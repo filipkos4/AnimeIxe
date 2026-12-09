@@ -33,10 +33,12 @@ with Feather. He writes in Croatian; answer in Croatian.
 
 ## Design (approved by the owner)
 
-- Crunchyroll-inspired but original: true black background, graphite
-  cards (`#141519`, `#23252B`), accent orange `#F47521` (default of
-  `kAccentOptions`), Inter font (bundled in `assets/fonts`), tight
-  corners (see `AppRadius` in `lib/theme.dart`).
+- 3.0.0 Apple TV style: true black page, neutral white chrome (default
+  accent `White` in `kAccentOptions`; other accents still selectable),
+  system SF font, rounded corners (`AppRadius`), pill Play buttons,
+  frosted bottom bar, and pages that glow in the poster's colour
+  (`lib/widgets/poster_tint.dart`: `PosterTint`, `PosterGlow`; hero art
+  fades out with a ShaderMask so the glow shows through).
 - Mockups live in a Claude Design canvas ("AniBee redizajn"); the app
   should match it. Icons come from `lib/widgets/line_icon.dart`
   (`YoruIcons`, SVG paths copied from the mockups).

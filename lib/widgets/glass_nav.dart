@@ -255,11 +255,17 @@ class GlassNavBar extends StatelessWidget {
   /// clear of the home indicator.
   Widget _buildBar(BuildContext context) {
     final double bottomInset = MediaQuery.of(context).padding.bottom;
-    final Color barColor = isDark ? const Color(0xF50A0A0B) : Colors.white;
+    final Color barColor = isDark
+        ? const Color(0xB3121214)
+        : const Color(0xCCFFFFFF);
     final Color idle = isDark
         ? AppTheme.textSecondaryDark
         : AppTheme.textSecondaryLight;
-    return Container(
+    // 3.0.0 (Apple TV redesign): frosted, translucent bar.
+    return ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: Container(
       padding: EdgeInsets.only(top: 8, bottom: bottomInset > 0 ? bottomInset - 6 : 10),
       decoration: BoxDecoration(
         color: barColor,
@@ -319,6 +325,8 @@ class GlassNavBar extends StatelessWidget {
               ),
             ),
         ],
+      ),
+        ),
       ),
     );
   }

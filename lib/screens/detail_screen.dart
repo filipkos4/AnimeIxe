@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../l10n.dart';
+import '../widgets/poster_tint.dart';
 import '../widgets/line_icon.dart';
 import '../widgets/motion.dart';
 import '../widgets/polish.dart';
@@ -1265,7 +1266,18 @@ class _DetailScreenState extends State<DetailScreen> {
       // synopsis and episode grid. Only the three store-driven
       // spots listen now: hero bookmark, My List status, episode
       // section (download/watched state).
-      body: ListView(
+      // 3.0.0 (Apple TV redesign): the page glows in the poster's
+      // colour behind the content.
+      body: Stack(
+        children: <Widget>[
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: PosterGlow(posterUrl: _anime.posterUrl, height: 900),
+          ),
+          Positioned.fill(
+            child: ListView(
         scrollCacheExtent: const ScrollCacheExtent.pixels(900),
         padding: const EdgeInsets.only(bottom: 110),
         children: <Widget>[
@@ -1334,20 +1346,17 @@ class _DetailScreenState extends State<DetailScreen> {
                     color: AppTheme.onAccent(accent),
                   ),
                   label: Text(
-                    t('START WATCHING'),
+                    tr('Play'),
                     style: TextStyle(
                       color: AppTheme.onAccent(accent),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 0.8,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: accent,
                     foregroundColor: AppTheme.onAccent(accent),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
-                    ),
+                    shape: const StadiumBorder(),
                   ),
                 ),
               ),
@@ -1914,6 +1923,9 @@ class _DetailScreenState extends State<DetailScreen> {
           ),
         ],
       ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1945,21 +1957,28 @@ class _PosterHero extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
-          PosterArt(anime: anime, borderRadius: 0, showTitle: false),
+          ShaderMask(
+            // 3.0.0 (Apple TV redesign): the art itself fades out, so
+            // the poster-colour glow behind shows through.
+            shaderCallback: (Rect r) => const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: <Color>[Colors.white, Colors.white, Colors.transparent],
+              stops: <double>[0.0, 0.5, 1.0],
+            ).createShader(r),
+            blendMode: BlendMode.dstIn,
+            child: PosterArt(anime: anime, borderRadius: 0, showTitle: false),
+          ),
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                // 2.2.0 (redesign): fade fully into the page.
                 colors: <Color>[
                   Colors.black.withValues(alpha: 0.35),
                   Colors.transparent,
-                  Theme.of(context).scaffoldBackgroundColor
-                      .withValues(alpha: 0.55),
-                  Theme.of(context).scaffoldBackgroundColor,
                 ],
-                stops: const <double>[0.0, 0.35, 0.72, 1.0],
+                stops: const <double>[0.0, 0.35],
               ),
             ),
           ),
