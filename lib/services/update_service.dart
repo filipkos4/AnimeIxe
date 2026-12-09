@@ -26,7 +26,7 @@ class UpdateAvailable {
 /// that records the skipped version.
 class UpdateService {
   static const String latestReleaseUrl =
-      'https://api.github.com/repos/sezkc16/anibee/releases/latest';
+      'https://api.github.com/repos/filipkos4/AnimeIxe/releases/latest';
 
   /// Pure version compare: 'v0.2.17' vs '0.2.17', '0.2' vs
   /// '0.2.0', build metadata ('+21') and pre-release suffixes
