@@ -167,6 +167,7 @@ class AppTheme {
   static ThemeData dark(Color accent) {
     return ThemeData(
       brightness: Brightness.dark,
+      fontFamily: 'Inter',
       scaffoldBackgroundColor: bgDark,
       colorScheme: ColorScheme.dark(
         primary: accent,
@@ -247,6 +248,7 @@ class AppTheme {
   static ThemeData light(Color accent) {
     return ThemeData(
       brightness: Brightness.light,
+      fontFamily: 'Inter',
       scaffoldBackgroundColor: bgLight,
       colorScheme: ColorScheme.light(
         primary: accent,

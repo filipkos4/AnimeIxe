@@ -376,9 +376,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             AnimatedPositioned(
               duration: GlassNavBar.morphDuration,
               curve: AppMotion.enterCurve,
-              left: _navShrunk ? 72 : 28,
-              right: _navShrunk ? 72 : 28,
-              bottom: 22,
+              // 2.2.0: modern full-width bar on the bottom edge.
+              left: 0,
+              right: 0,
+              bottom: 0,
               // ListenableBuilder so the pill restyles the moment the
               // Navigation Style is tapped in Settings.
               // RepaintBoundary: the glass blur/shader repaints in

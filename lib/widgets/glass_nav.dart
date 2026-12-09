@@ -108,8 +108,9 @@ class GlassNavBar extends StatelessWidget {
       duration: morphDuration,
       curve: AppMotion.enterCurve,
       builder: (BuildContext context, double height, Widget? _) {
-        if (navStyle != 'blurry') return _buildLiquidGlass(context, height);
-        return _buildBlurry(height);
+        // 2.2.0 (redesign): one modern full-width bar for every
+        // style setting; the pill styles below are kept unused.
+        return _buildBar(context);
       },
     );
   }
@@ -249,6 +250,67 @@ class GlassNavBar extends StatelessWidget {
   /// surface (0xFF181C20 dark / solid white light). The blur is
   /// kept for the frosted edge treatment; the surface itself is
   /// opaque (0.2.15) so no scrolling content shows behind the icons.
+  /// 2.2.0 modern bar: full-width solid black strip with a hairline
+  /// top border, icon + label per tab, accent for the active tab,
+  /// clear of the home indicator.
+  Widget _buildBar(BuildContext context) {
+    final double bottomInset = MediaQuery.of(context).padding.bottom;
+    final Color barColor = isDark ? const Color(0xF50A0A0B) : Colors.white;
+    final Color idle = isDark
+        ? AppTheme.textSecondaryDark
+        : AppTheme.textSecondaryLight;
+    return Container(
+      padding: EdgeInsets.only(top: 8, bottom: bottomInset > 0 ? bottomInset - 6 : 10),
+      decoration: BoxDecoration(
+        color: barColor,
+        border: Border(
+          top: BorderSide(
+            color: isDark ? const Color(0x1AFFFFFF) : const Color(0x14000000),
+          ),
+        ),
+      ),
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < _items.length; i++)
+            Expanded(
+              child: InkResponse(
+                onTap: () => onTap(i),
+                radius: 36,
+                child: SizedBox(
+                  height: 50,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      ReiconIcon(
+                        i == currentIndex
+                            ? _items[i].filledIcon
+                            : _items[i].icon,
+                        size: 24,
+                        color: i == currentIndex ? accent : idle,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        t(_items[i].label),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: i == currentIndex ? accent : idle,
+                          fontSize: 10.5,
+                          fontWeight: i == currentIndex
+                              ? FontWeight.w800
+                              : FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildBlurry(double height) {
     return _buildPill(height: height, blurred: true);
   }

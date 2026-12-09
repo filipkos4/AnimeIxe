@@ -1,7 +1,7 @@
 name: anibee
 description: "Yoru — personal iOS anime app (based on AniBee by Toji)."
 publish_to: 'none'
-version: 2.1.0+66
+version: 2.2.0+67
 
 environment:
   sdk: ^3.13.5
@@ -110,6 +110,22 @@ dependency_overrides:
 
 flutter:
   uses-material-design: true
+
+  # 2.2.0 (redesign): Inter everywhere (SIL OFL, assets/fonts).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.otf
+        - asset: assets/fonts/Inter-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.otf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.otf
+          weight: 800
+        - asset: assets/fonts/Inter-Black.otf
+          weight: 900
 
   assets:
     - assets/logo.jpg

@@ -1278,35 +1278,26 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
             child: Text(
-              _anime.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: primaryText,
-                fontSize: 20,
-                fontWeight: FontWeight.w900,
+                _anime.title,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: primaryText,
+                  fontSize: 28,
+                  height: 1.08,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.4,
+                ),
               ),
-            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Row(
               children: <Widget>[
-                Row(
-                  children: List<Widget>.generate(
-                    5,
-                    (int i) => Icon(
-                      Icons.star_rounded,
-                      size: 18,
-                      color: i < 4
-                          ? const Color(0xFFFFC531)
-                          : (isDark ? AppTheme.trackDark : AppTheme.trackLight),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
+                Icon(Icons.star_rounded, size: 18, color: accent),
+                const SizedBox(width: 4),
                 // 0.2.17: the meta text is NOT fixed-width — on a
                 // narrow screen (and in the wide test font) the
                 // bare Text overflowed the row. Ellipsize it.
@@ -1314,8 +1305,8 @@ class _DetailScreenState extends State<DetailScreen> {
                   child: Text(
                     // One decimal always (2.4.6: raw double showed
                     // "3.8274999999999997" on Two Heroes).
-                    '${_anime.rating.toStringAsFixed(1)} • ${_anime.year} • '
-                    '${_anime.episodeCount} eps • TV-13',
+                    '${_anime.rating.toStringAsFixed(1)}  ·  ${_anime.year}  ·  '
+                    '${_anime.episodeCount} ${tr('eps')}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: secondaryText, fontSize: 12),
@@ -1938,7 +1929,7 @@ class _PosterHero extends StatelessWidget {
     final double topPad = MediaQuery.paddingOf(context).top;
     final double buttonTop = topPad > 44 ? topPad + 4 : 48;
     return SizedBox(
-      height: 300,
+      height: 380,
       child: Stack(
         fit: StackFit.expand,
         children: <Widget>[
@@ -1948,12 +1939,15 @@ class _PosterHero extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
+                // 2.2.0 (redesign): fade fully into the page.
                 colors: <Color>[
                   Colors.black.withValues(alpha: 0.35),
                   Colors.transparent,
-                  Colors.transparent,
-                  Colors.black.withValues(alpha: 0.55),
+                  Theme.of(context).scaffoldBackgroundColor
+                      .withValues(alpha: 0.55),
+                  Theme.of(context).scaffoldBackgroundColor,
                 ],
+                stops: const <double>[0.0, 0.35, 0.72, 1.0],
               ),
             ),
           ),

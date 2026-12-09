@@ -260,27 +260,6 @@ class SettingsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SettingsDivider(),
-                    SettingsTile(
-                      title: tr('Navigation Style'),
-                      leading: _icon(Reicon.outline.layout, context),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          _NavStylePill(
-                            label: 'Liquid Glass',
-                            selected: store.navStyle == 'glass',
-                            onTap: () => store.setNavStyle('glass'),
-                          ),
-                          const SizedBox(width: 6),
-                          _NavStylePill(
-                            label: tr('Blurry'),
-                            selected: store.navStyle == 'blurry',
-                            onTap: () => store.setNavStyle('blurry'),
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
                 SettingsSection(
