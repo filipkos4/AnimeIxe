@@ -1,0 +1,51 @@
+# AniBee — unsigned iOS IPA on Codemagic (free: 500 macOS M2 min/month).
+# Same steps as .github/workflows/ios.yml: Go torrent engine (gomobile
+# bind) -> flutter build ios --no-codesign -> zip Payload into an
+# unsigned .ipa for ESign / SideStore. The IPA appears under the
+# build's Artifacts in Codemagic.
+
+workflows:
+  ios-unsigned:
+    name: AniBee iOS (Unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      flutter: 3.47.7
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+    scripts:
+      - name: Install Go (version from engine/go.mod)
+        script: |
+          GOVER=$(grep -m1 '^go ' engine/go.mod | cut -d ' ' -f 2)
+          curl -fsSL "https://go.dev/dl/go${GOVER}.darwin-arm64.tar.gz" -o /tmp/go.tgz
+          mkdir -p "$HOME/goroot"
+          tar -C "$HOME/goroot" -xzf /tmp/go.tgz
+          echo "PATH=$HOME/goroot/go/bin:$HOME/go/bin:$PATH" >> $CM_ENV
+      - name: Test Go torrent engine
+        script: |
+          cd engine
+          go test -tags "nosqlite nowebtorrent purego_utp" ./...
+      - name: Build Go torrent engine (gomobile)
+        script: |
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          cd engine
+          gomobile bind -target=ios/arm64 -iosversion=15.6 -tags "nosqlite nowebtorrent purego_utp" -ldflags="-s -w" -o ../ios/EnginePackage/Engine.xcframework .
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: Build unsigned IPA
+        script: |
+          flutter build ios --release --no-codesign
+          test -d build/ios/iphoneos/Runner.app/Frameworks/Engine.framework
+          mkdir -p Payload
+          mv build/ios/iphoneos/Runner.app Payload/
+          VERSION=$(grep '^version:' pubspec.yaml | cut -d ' ' -f 2 | cut -d '+' -f 1)
+          zip -qr "AniBee-${VERSION}-unsigned.ipa" Payload
+          ls -lh *.ipa
+    artifacts:
+      - AniBee-*-unsigned.ipa
