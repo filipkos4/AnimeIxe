@@ -82,7 +82,9 @@ class _EpisodeSectionState extends State<EpisodeSection> {
   void initState() {
     super.initState();
     _audioFilter = widget.audioFilter ?? 'Sub & Dub';
-    _gridMode = widget.anime.episodeCount > kGridThreshold;
+    // 2.5.0 (redesign): thumbnail cards are always the default;
+    // the number grid stays one tap away.
+    _gridMode = false;
     // Default range: the one holding the next unwatched episode.
     final int nextUp = (_lastWatched ?? 0) + 1;
     _rangeStart = ((nextUp - 1) ~/ kRangeSize) * kRangeSize + 1;
@@ -100,7 +102,6 @@ class _EpisodeSectionState extends State<EpisodeSection> {
     // fetch (0 → 8 aired) — the grid default follows the new
     // count instead of staying stuck on the empty-state default.
     if (widget.anime.episodeCount != oldWidget.anime.episodeCount) {
-      _gridMode = widget.anime.episodeCount > kGridThreshold;
       if (_rangeStart > _total) _rangeStart = 1;
     }
   }
@@ -247,7 +248,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                 ),
               ),
               Text(
-                '$_total Episodes',
+                '$_total ${tr('Episodes')}',
                 style: TextStyle(
                   color: accent,
                   fontSize: 13,
@@ -257,7 +258,9 @@ class _EpisodeSectionState extends State<EpisodeSection> {
             ],
           ),
         ),
-        if (_gridMode) _buildGridControls(isDark, card, primaryText),
+        // 2.5.0: range / find controls also for long series in cards.
+        if (_gridMode || _total > kRangeSize)
+          _buildGridControls(isDark, card, primaryText),
         // Sort / watched / grid-toggle controls (both modes).
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
@@ -746,9 +749,11 @@ class _EpisodeSectionState extends State<EpisodeSection> {
   }
 
   Widget _buildCards() {
-    final List<Episode> eps = _visibleEpisodes;
+    // 2.5.0: long series page through ranges (001-100 …) in cards too.
+    final List<Episode> eps =
+        _total > kRangeSize ? _rangeEpisodes : _visibleEpisodes;
     return Column(
-      key: ValueKey<String>('cards-$_descending-$_hideWatched'),
+      key: ValueKey<String>('cards-$_rangeStart-$_descending-$_hideWatched'),
       children: eps
           .map(
             (Episode ep) => EpisodeCard(
