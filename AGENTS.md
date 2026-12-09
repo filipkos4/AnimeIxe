@@ -63,6 +63,11 @@ with Feather. He writes in Croatian; answer in Croatian.
 
 ## Fixes worth knowing
 
+- Subtitles: the track picked in the player's Subtitles panel is
+  remembered by label (`SettingsStore.subtitleMemory`, 'off' = off) and
+  applied to every next episode before the Settings language
+  (`rememberedSubtitleTrack` in `lib/player/trailer_player.dart`).
+
 - Audio: every episode load resets the audio track to Auto
   (`TrailerPlayer.loadStream`), and HLS masters whose audio is a
   separate `#EXT-X-MEDIA TYPE=AUDIO` rendition are played as the master

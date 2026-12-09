@@ -1411,6 +1411,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
     await widget.trailer.loadStream(
       stream,
       subtitleLanguage: _store.subtitleLanguage,
+      subtitleMemory: _store.subtitleMemory,
     );
     _englishFetchTried = false;
     unawaited(_maybeFetchEnglishSubtitles(stream));
@@ -1515,6 +1516,13 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
     _englishFetchTried = true;
     final String lang = _store.subtitleLanguage;
     if (lang == 'off' || (lang != 'auto' && lang != 'en')) return;
+    // 3.2.0: the user turned subtitles off — don't add + select English.
+    if (_store.subtitleMemory == 'off') return;
+    // …or picked another language: keep that pick.
+    if (_store.subtitleMemory.isNotEmpty &&
+        !MiruroResolver.isEnglishLabel(_store.subtitleMemory)) {
+      return;
+    }
     if (stream.subtitles.any(
       (SubtitleInfo s) => MiruroResolver.isEnglishLabel(s.label),
     )) {
@@ -3002,6 +3010,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 accent: accent,
                 onTap: () async {
                   await _player.setSubtitleTrack(SubtitleTrack.no());
+                  // 3.2.0: remembered for the next episodes.
+                  unawaited(_store.setSubtitleMemory('off'));
                   if (mounted) setState(() {});
                 },
               ),
@@ -3018,6 +3028,14 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   accent: accent,
                   onTap: () async {
                     await _player.setSubtitleTrack(t);
+                    // 3.2.0: remember this pick (by label) for every
+                    // following episode.
+                    final String label = (t.title ?? '').trim().isNotEmpty
+                        ? t.title!.trim()
+                        : (t.language ?? '').trim();
+                    if (label.isNotEmpty) {
+                      unawaited(_store.setSubtitleMemory(label));
+                    }
                     if (mounted) setState(() {});
                     unawaited(_loadSubtitleDiagnostics());
                   },

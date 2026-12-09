@@ -359,6 +359,11 @@ class SettingsStore extends ChangeNotifier {
   /// The player auto-selects this language's track when available.
   String subtitleLanguage = 'auto';
 
+  /// 3.2.0: the subtitle the user last picked in the player, by its
+  /// label ('' = none yet, 'off' = subtitles off). Applied to every
+  /// following episode, before [subtitleLanguage].
+  String subtitleMemory = '';
+
   // --- Player: playback ---
   int doubleTapSeek = 10;
   double playbackSpeed = 1.0;
@@ -577,6 +582,7 @@ class SettingsStore extends ChangeNotifier {
     subAutoAdjust = _prefs.getBool('sub_auto_adjust') ?? true;
     subManualPercent = _prefs.getDouble('sub_manual_percent') ?? 0;
     subtitleLanguage = _prefs.getString('sub_language') ?? 'auto';
+    subtitleMemory = _prefs.getString('sub_memory') ?? '';
     doubleTapSeek = _prefs.getInt('double_tap_seek') ?? 10;
     playbackSpeed = _prefs.getDouble('playback_speed') ?? 1.0;
     gestures = _prefs.getBool('gestures') ?? true;
@@ -980,8 +986,18 @@ class SettingsStore extends ChangeNotifier {
 
   Future<void> setSubtitleLanguage(String language) async {
     subtitleLanguage = language;
+    // A new preferred language from Settings replaces the memory.
+    subtitleMemory = '';
     await _save('sub_language', language);
+    await _save('sub_memory', '');
     notifyListeners();
+  }
+
+  /// 3.2.0: remember the subtitle picked in the player.
+  Future<void> setSubtitleMemory(String memory) async {
+    if (subtitleMemory == memory) return;
+    subtitleMemory = memory;
+    await _save('sub_memory', memory);
   }
 
   // ------------------------------------------------- canonical identity

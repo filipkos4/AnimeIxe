@@ -77,6 +77,28 @@ SubtitleTrack? pickSubtitleTrack(List<SubtitleTrack> tracks, String language) {
   return tracks.first;
 }
 
+/// 3.2.0: the track the user picked last time, matched by its label
+/// (exact, then contained), then by language code. Null when
+/// [memory] is empty / 'off' or nothing matches.
+SubtitleTrack? rememberedSubtitleTrack(
+  List<SubtitleTrack> tracks,
+  String memory,
+) {
+  if (memory.isEmpty || memory == 'off') return null;
+  final String want = memory.trim().toLowerCase();
+  for (final SubtitleTrack t in tracks) {
+    if ((t.title ?? '').trim().toLowerCase() == want) return t;
+  }
+  for (final SubtitleTrack t in tracks) {
+    final String l = (t.title ?? '').trim().toLowerCase();
+    if (l.isNotEmpty && (l.contains(want) || want.contains(l))) return t;
+  }
+  for (final SubtitleTrack t in tracks) {
+    if ((t.language ?? '').trim().toLowerCase() == want) return t;
+  }
+  return null;
+}
+
 /// Default subtitle track for a freshly loaded stream: prefer English
 /// (matching the SUB selection) — sources list tracks in their own
 /// order and Arabic can come first, so taking `.first` wrongly showed
@@ -245,6 +267,7 @@ class TrailerPlayer extends ChangeNotifier {
   /// Preferred subtitle language for the loaded stream ('auto' |
   /// 'en' | 'hi' | 'ar' | 'off') — kept so retry() re-applies it.
   String _subtitleLanguage = 'auto';
+  String _subtitleMemory = '';
 
   /// 2.4.10: one-shot embedded-subtitle auto-selection for
   /// streams with no external subtitles (torrent MKV) — watches
@@ -384,6 +407,7 @@ class TrailerPlayer extends ChangeNotifier {
     ResolvedStream stream, {
     bool muted = false,
     String subtitleLanguage = 'auto',
+    String subtitleMemory = '',
   }) async {
     // 0.2.27: this load owns its generation — a newer load (or a
     // stop) invalidates it, so a slow open that finishes after the
@@ -393,6 +417,7 @@ class TrailerPlayer extends ChangeNotifier {
     _isStream = true;
     _streamHeaders = stream.headers;
     _subtitleLanguage = subtitleLanguage;
+    _subtitleMemory = subtitleMemory;
     // 0.2.12: the resolver can return the same label twice (e.g.
     // English from two subtitle endpoints) — dedup by normalized
     // label here, so the Subtitles panel never lists one language
@@ -503,10 +528,11 @@ class TrailerPlayer extends ChangeNotifier {
       _loadError = null;
       if (_streamSubtitles.isNotEmpty) {
         try {
-          final SubtitleTrack? picked = pickSubtitleTrack(
-            _streamSubtitles,
-            subtitleLanguage,
-          );
+          // 3.2.0: the remembered pick wins; 'off' stays off.
+          final SubtitleTrack? picked = subtitleMemory == 'off'
+              ? null
+              : (rememberedSubtitleTrack(_streamSubtitles, subtitleMemory) ??
+                    pickSubtitleTrack(_streamSubtitles, subtitleLanguage));
           await _player.setSubtitleTrack(picked ?? SubtitleTrack.no());
         } catch (_) {
           // Subtitles are best-effort; playback continues without them.
@@ -519,7 +545,11 @@ class TrailerPlayer extends ChangeNotifier {
         // previous episode stuck, so torrent subtitles silently
         // never showed. Reset to auto first, then apply the
         // preference when mpv reports the embedded tracks.
-        _armEmbeddedSubtitleSelection(generation, subtitleLanguage);
+        _armEmbeddedSubtitleSelection(
+          generation,
+          subtitleMemory == 'off' ? 'off' : subtitleLanguage,
+          memory: subtitleMemory,
+        );
       }
     } catch (e) {
       // 0.2.27: a stale load's failure is not this screen's
@@ -537,16 +567,33 @@ class TrailerPlayer extends ChangeNotifier {
   /// subtitles). One-shot per load: fires on the first track
   /// list that actually carries subtitle tracks, then cancels
   /// — later manual panel selections are never fought.
-  void _armEmbeddedSubtitleSelection(int generation, String language) {
+  void _armEmbeddedSubtitleSelection(
+    int generation,
+    String language, {
+    String memory = '',
+  }) {
     unawaited(_embeddedSubSub?.cancel());
     _embeddedSubSub = null;
     Future<void> apply(List<SubtitleTrack> tracks) async {
       if (generation != _loadGeneration) return;
-      final SubtitleTrack? choice = embeddedSubtitleChoice(
-        tracks,
-        language,
-        _player.state.track.subtitle.id,
+      // 3.2.0: the remembered pick first, then the language rule.
+      final SubtitleTrack? remembered = rememberedSubtitleTrack(
+        tracks
+            .where((SubtitleTrack t) => t.id != 'auto' && t.id != 'no')
+            .toList(),
+        memory,
       );
+      final SubtitleTrack? choice =
+          (remembered != null &&
+              remembered.id != _player.state.track.subtitle.id)
+          ? remembered
+          : remembered != null
+          ? null
+          : embeddedSubtitleChoice(
+              tracks,
+              language,
+              _player.state.track.subtitle.id,
+            );
       if (choice == null) {
         // No embedded tracks yet (or nothing to change): keep
         // waiting only while the track list is still empty of
@@ -670,6 +717,7 @@ class TrailerPlayer extends ChangeNotifier {
             .toList(),
       ),
       subtitleLanguage: _subtitleLanguage,
+      subtitleMemory: _subtitleMemory,
     );
   }
 
