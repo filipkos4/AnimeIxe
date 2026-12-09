@@ -232,6 +232,20 @@ class _HomeScreenState extends State<HomeScreen> {
     return out.take(13).toList();
   }
 
+  /// 2.1.0 (redesign): the Home poster rows, in order.
+  List<(String, List<Anime>)> get _rows {
+    final List<Anime> byRating = List<Anime>.of(_catalogue)
+      ..sort((Anime a, Anime b) => b.rating.compareTo(a.rating));
+    final List<Anime> byYear = List<Anime>.of(_catalogue)
+      ..sort((Anime a, Anime b) => b.year.compareTo(a.year));
+    return <(String, List<Anime>)>[
+      ('Trending', _catalogue.sublist(1, 13)),
+      ('Popular', _catalogue.sublist(13, 25)),
+      ('Top Rated', byRating.take(12).toList()),
+      ('Newest', byYear.take(12).toList()),
+    ];
+  }
+
   List<Anime> get _gridItems {
     List<Anime> list;
     switch (_tab) {
@@ -382,108 +396,11 @@ class _HomeScreenState extends State<HomeScreen> {
         : AppTheme.textSecondaryLight;
     final Color card = isDark ? AppTheme.cardDark : AppTheme.cardLight;
 
-    final List<Anime> gridItems = _gridItems;
-
-    // Header + genre chips are PINNED: they stay fixed at the top
-    // while only the content below scrolls (Anilili home behaviour).
-    return Column(
+    // 2.1.0 (redesign): the hero runs full-bleed from the very
+    // top; the wordmark + bell float over it on a fading scrim.
+    return Stack(
       children: <Widget>[
-        // Header: AniBee wordmark left, bell right. (0.2.25: the
-        // search button is removed — Search lives in the bottom
-        // nav tab. The bell stays.)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 56, 16, 12),
-          child: Row(
-            children: <Widget>[
-              Text.rich(
-                TextSpan(
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: 'Yo',
-                      style: TextStyle(
-                        color: primaryText,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    TextSpan(
-                      text: 'ru',
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              IconButton(
-                icon: ReiconIcon(
-                  Reicon.outline.bell,
-                  size: 24,
-                  color: secondaryText,
-                ),
-                tooltip: t('Notifications'),
-                onPressed: () {
-                  // 0.2.9: an empty state is not a warning — neutral
-                  // banner (grey info icon), never the yellow error.
-                  TopNotification.show(
-                    context,
-                    t('No notifications yet'),
-                    neutral: true,
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-        // Genre chips.
-        SizedBox(
-          height: 40,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            scrollCacheExtent: const ScrollCacheExtent.pixels(400),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: _genres.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (BuildContext context, int index) {
-              final String genre = _genres[index];
-              final bool selected = genre == _genre;
-              return InkWell(
-                onTap: () => setState(() => _genre = genre),
-                borderRadius: BorderRadius.circular(20),
-                child: AnimatedContainer(
-                  duration: AppMotion.enter,
-                  curve: AppMotion.enterCurve,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected ? accent : card,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    t(genre),
-                    style: TextStyle(
-                      color: selected
-                          ? AppTheme.onAccent(accent)
-                          : (isDark
-                                ? AppTheme.textSecondaryDark
-                                : AppTheme.textSecondaryLight),
-                      fontSize: 13,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-        const SizedBox(height: 12),
-        Expanded(
+        Positioned.fill(
           child: ListView(
             // Build a little further ahead so fast scrolls don't
             // hit unbuilt poster rows mid-fling.
@@ -492,7 +409,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: <Widget>[
               // Hero carousel.
               SizedBox(
-                height: 470,
+                height: 540,
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: _heroItems.length,
@@ -611,86 +528,44 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-              // NEWEST / POPULAR / TRENDING / TOP RATED tab bar.
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  children: <Widget>[
-                    for (int i = 0; i < _tabs.length; i++)
-                      Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: i == 0 ? 0 : 3,
-                            right: i == _tabs.length - 1 ? 0 : 3,
-                          ),
-                          child: InkWell(
-                            onTap: () => setState(() => _tab = i),
-                            borderRadius: BorderRadius.circular(6),
-                            child: AnimatedContainer(
-                              duration: AppMotion.enter,
-                              curve: AppMotion.enterCurve,
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                color: i == _tab ? accent : Colors.transparent,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                t(_tabs[i]),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: i == _tab
-                                      ? AppTheme.onAccent(accent)
-                                      : secondaryText,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
+              // 2.1.0 (redesign): horizontal poster rows replace the
+              // old tab bar + grid — Trending, Popular, Top Rated,
+              // Newest — each with a bold title-case header.
+              for (final row in _rows) ...<Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    t(row.$1),
+                    style: TextStyle(
+                      color: primaryText,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              // Poster grid with score badges. FadeSwap: tab/genre
-              // switches fade+rise instead of snapping.
-              FadeSwap(
-                child: gridItems.isEmpty
-                    ? AppEmptyState(
-                        key: ValueKey<String>('empty-$_tab-$_genre'),
-                        compact: true,
-                        icon: Icons.movie_filter_outlined,
-                        title: t('Nothing here yet'),
-                        body:
-                            t('Try another genre — there is nothing here yet.'),
-                      )
-                    : Padding(
-                        key: ValueKey<String>('grid-$_tab-$_genre'),
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
-                                mainAxisSpacing: 16,
-                                crossAxisSpacing: 12,
-                                childAspectRatio: 0.62,
-                              ),
-                          itemCount: gridItems.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            final Anime anime = gridItems[index];
-                            return _GridCard(
-                              anime: anime,
-                              onTap: () => widget.onOpenAnime(anime),
-                            );
-                          },
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 212,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(400),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: row.$2.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (BuildContext context, int index) {
+                      final Anime anime = row.$2[index];
+                      return SizedBox(
+                        width: 120,
+                        child: _GridCard(
+                          anime: anime,
+                          onTap: () => widget.onOpenAnime(anime),
                         ),
-                      ),
-              ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 24),
+              ],
               // AIRING SOON (0.2.10): upcoming episodes for followed
               // titles, soonest first, with a live countdown. Same
               // header style as MOVIES; the bell asks the iOS
@@ -826,6 +701,71 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ],
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: <Color>[
+                  Colors.black.withValues(alpha: 0.65),
+                  Colors.black.withValues(alpha: 0.0),
+                ],
+              ),
+            ),
+            child:
+Padding(
+              padding: const EdgeInsets.fromLTRB(16, 56, 16, 12),
+              child: Row(
+                children: <Widget>[
+                  Text.rich(
+                    TextSpan(
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: 'Yo',
+                          style: TextStyle(
+                            color: primaryText,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'ru',
+                          style: TextStyle(
+                            color: accent,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: ReiconIcon(
+                      Reicon.outline.bell,
+                      size: 24,
+                      color: secondaryText,
+                    ),
+                    tooltip: t('Notifications'),
+                    onPressed: () {
+                      // 0.2.9: an empty state is not a warning — neutral
+                      // banner (grey info icon), never the yellow error.
+                      TopNotification.show(
+                        context,
+                        t('No notifications yet'),
+                        neutral: true,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ],

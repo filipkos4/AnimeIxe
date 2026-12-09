@@ -4699,7 +4699,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             tooltip: tr('Back 10 seconds'),
             onTap: () => unawaited(_seekBy(-10, showFlash: true)),
           ),
-          const SizedBox(width: 28),
+          const SizedBox(width: 44),
           // 0.2.19: while casting, the center button mirrors the TV
           // state — the local player's stream is frozen.
           StreamBuilder<bool>(
@@ -4709,17 +4709,27 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             initialData: _casting ? _castState.playing : _player.state.playing,
             builder: (BuildContext context, AsyncSnapshot<bool> snap) {
               final bool playing = snap.data ?? false;
-              return _RoundButton(
-                icon: playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                size: 60,
-                iconSize: 34,
-                accent: accent,
-                tooltip: playing ? 'Pause' : 'Play',
-                onTap: _togglePlay,
+              // 2.1.0 (redesign): solid accent disc, dark glyph.
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  color: accent,
+                  shape: BoxShape.circle,
+                ),
+                child: _RoundButton(
+                  icon: playing
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                  size: 72,
+                  iconSize: 40,
+                  accent: AppTheme.onAccent(accent),
+                  accentIcon: true,
+                  tooltip: playing ? tr('Pause') : tr('Play'),
+                  onTap: _togglePlay,
+                ),
               );
             },
           ),
-          const SizedBox(width: 28),
+          const SizedBox(width: 44),
           _RoundButton(
             icon: Icons.forward_10_rounded,
             size: 48,
