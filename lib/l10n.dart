@@ -61,6 +61,8 @@ const Map<String, String> _hr = <String, String>{
   'Continue Watching': 'Nastavi gledati',
   'Airing Soon': 'Uskoro izlazi',
   'Movies': 'Filmovi',
+  'Mark as watched': 'Označi kao pogledano',
+  'Mark as unwatched': 'Označi kao nepogledano',
   'RESULTS': 'REZULTATI',
   'SERIES': 'SERIJA',
   'Airing': 'Emitira se',

@@ -49,6 +49,9 @@ with Feather. He writes in Croatian; answer in Croatian.
   (`AniListService.fetchBrowse / fetchRecommendations / fetchSchedule`),
   bundled `mockCatalogue()` as offline fallback.
 - Episodes default to thumbnail cards; long series page through ranges.
+- Long-press an episode (card or grid cell) → Play / Mark as watched /
+  Mark as unwatched / download. Manual "unwatched" lives in
+  `SettingsStore.unwatchedEpisodes` and beats every inferred watched state.
 
 ## Language
 

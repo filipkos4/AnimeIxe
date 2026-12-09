@@ -1032,55 +1032,6 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-/// Small pill for the Navigation Style choice (Liquid Glass / Blurry).
-class _NavStylePill extends StatelessWidget {
-  const _NavStylePill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color accent = Theme.of(context).colorScheme.primary;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: AnimatedContainer(
-        duration: AppMotion.enter,
-        curve: AppMotion.enterCurve,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: selected
-              ? accent
-              : (isDark ? AppTheme.trackDark : const Color(0xFFE8E8EF)),
-          borderRadius: BorderRadius.circular(6),
-          border: selected
-              ? null
-              : Border.all(color: Colors.white.withValues(alpha: 0.14)),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected
-                ? AppTheme.onAccent(accent)
-                : (isDark
-                      ? AppTheme.textSecondaryDark
-                      : AppTheme.textSecondaryLight),
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _AccountTile extends StatelessWidget {
   const _AccountTile({
     required this.name,

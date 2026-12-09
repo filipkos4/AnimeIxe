@@ -75,8 +75,9 @@ class _EpisodeSectionState extends State<EpisodeSection> {
 
   int? get _lastWatched => widget.store.progressEpisodes[widget.anime.id];
 
+  // 3.1.0: one watched rule everywhere (honours manual marks).
   bool _isWatched(Episode ep) =>
-      _lastWatched != null && ep.number <= _lastWatched!;
+      widget.store.isEpisodeCompleted(widget.anime, ep);
 
   @override
   void initState() {
@@ -513,6 +514,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
     final Color sheetBg = isDark ? AppTheme.cardDark : AppTheme.cardLight;
     final String key = '${widget.anime.id}:${ep.number}';
     final String? status = widget.store.downloadStatus[key];
+    final bool watched = widget.store.isEpisodeCompleted(widget.anime, ep);
     final String? choice = await showModalBottomSheet<String>(
       context: context,
       sheetAnimationStyle: AppMotion.sheetStyle,
@@ -560,6 +562,27 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                   ),
                 ),
                 onTap: () => Navigator.of(context).pop('play'),
+              ),
+              // 3.1.0: manual watched state.
+              ListTile(
+                leading: Icon(
+                  watched
+                      ? Icons.undo_rounded
+                      : Icons.check_circle_rounded,
+                  color: accent,
+                  size: 22,
+                ),
+                title: Text(
+                  watched
+                      ? tr('Mark as unwatched')
+                      : tr('Mark as watched'),
+                  style: TextStyle(
+                    color: primaryText,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                onTap: () => Navigator.of(context).pop('watched'),
               ),
               if (status == 'downloaded')
                 ListTile(
@@ -616,6 +639,13 @@ class _EpisodeSectionState extends State<EpisodeSection> {
       widget.onPlay(ep);
     } else if (choice == 'download') {
       widget.onToggleDownload(ep);
+    } else if (choice == 'watched') {
+      await widget.store.setEpisodeWatched(
+        widget.anime,
+        ep,
+        watched: !watched,
+      );
+      if (mounted) setState(() {});
     }
   }
 
@@ -761,6 +791,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
               episode: ep,
               store: widget.store,
               onTap: () => widget.onPlay(ep),
+              onLongPress: () => _showEpisodeOptions(ep),
               onToggleDownload: () => widget.onToggleDownload(ep),
             ),
           )

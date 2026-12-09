@@ -1,7 +1,7 @@
 name: anibee
 description: "Yoru — personal iOS anime app (based on AniBee by Toji)."
 publish_to: 'none'
-version: 3.0.0+74
+version: 3.1.0+75
 
 environment:
   sdk: ^3.13.5
@@ -26,16 +26,6 @@ dependencies:
   flutter_svg: ^2.2.3
   reicon_flutter: ^1.0.1
 
-  # 0.2.13: REAL Liquid Glass nav — the same forked package Zeus
-  # uses (liquid_glass_bottom_nav 0.0.14, vendored from
-  # ~/workspace/zeus-v101/packages/liquid_glass_bottom_nav — see
-  # packages/liquid_glass_bottom_nav/FORK.md: only the OpenGL ES
-  # Y-flip guard for engine >= 3.44 differs from pub.dev). 0.2.12
-  # only copied the package's blur/surface VALUES into a hand-rolled
-  # pill, so the phone saw plain transparency, not liquid glass —
-  # the look comes from the package's shader refraction, not values.
-  liquid_glass_bottom_nav:
-    path: packages/liquid_glass_bottom_nav
 
   shared_preferences: ^2.5.4
   local_auth: ^3.0.2
@@ -110,22 +100,6 @@ dependency_overrides:
 
 flutter:
   uses-material-design: true
-
-  # 2.2.0 (redesign): Inter everywhere (SIL OFL, assets/fonts).
-  fonts:
-    - family: Inter
-      fonts:
-        - asset: assets/fonts/Inter-Regular.otf
-        - asset: assets/fonts/Inter-Medium.otf
-          weight: 500
-        - asset: assets/fonts/Inter-SemiBold.otf
-          weight: 600
-        - asset: assets/fonts/Inter-Bold.otf
-          weight: 700
-        - asset: assets/fonts/Inter-ExtraBold.otf
-          weight: 800
-        - asset: assets/fonts/Inter-Black.otf
-          weight: 900
 
   assets:
     - assets/genres/

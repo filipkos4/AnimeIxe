@@ -25,6 +25,7 @@ class EpisodeCard extends StatelessWidget {
     required this.episode,
     required this.store,
     required this.onTap,
+    this.onLongPress,
     this.onToggleDownload,
     this.selected = false,
   });
@@ -33,6 +34,9 @@ class EpisodeCard extends StatelessWidget {
   final Episode episode;
   final SettingsStore store;
   final VoidCallback onTap;
+
+  /// 3.1.0: long-press opens the episode options (watched, download).
+  final VoidCallback? onLongPress;
   final VoidCallback? onToggleDownload;
   final bool selected;
 
@@ -60,6 +64,7 @@ class EpisodeCard extends StatelessWidget {
           scale: 0.99,
           child: InkWell(
             onTap: onTap,
+            onLongPress: onLongPress,
             borderRadius: BorderRadius.circular(6),
             child: Container(
               decoration: BoxDecoration(

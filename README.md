@@ -80,8 +80,8 @@ Objava novog izdanja na GitHub (treba `gh`: `brew install gh && gh auth login`):
 
 ## Dizajn
 
-- Pozadina potpuno crna, kartice `#141519` / `#23252B`, naglasak `#F47521`
-- Font **Inter**, oštri kutovi, vlastite linijske ikone
+- Pozadina potpuno crna, neutralno bijelo sučelje, stranice svijetle u boji postera
+- Appleov sistemski font, zaobljeni kutovi, staklena traka, boja prema posteru (Apple TV stil)
 - Upute za AI alate (Claude Code, Codex): [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md)
 
 ## Zasluge
@@ -90,4 +90,3 @@ Objava novog izdanja na GitHub (treba `gh`: `brew install gh && gh auth login`):
 - Podaci: [AniList](https://anilist.co) · preskakanje uvoda: [AniSkip](https://aniskip.com)
 - Player: [media_kit](https://github.com/media-kit/media-kit) (libmpv)
 - Torrent engine: [anacrolix/torrent](https://github.com/anacrolix/torrent)
-- Font: [Inter](https://rsms.me/inter/) (SIL Open Font License)

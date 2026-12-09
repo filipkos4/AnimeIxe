@@ -403,6 +403,10 @@ class SettingsStore extends ChangeNotifier {
   /// list shows it as completed (checkmark / watched tick).
   Set<String> completedEpisodes = <String>{};
 
+  /// 3.1.0: episodes the user marked "not watched" — beats every
+  /// inferred watched state (resume fraction, a later episode started).
+  Set<String> unwatchedEpisodes = <String>{};
+
   /// Completed = watched to the end: position >= 90% of duration.
   /// Same threshold the player uses to clear the resume (pos within
   /// the last 20 s of a ~24 min episode is ~98% — the 0.9 bar also
@@ -608,6 +612,8 @@ class SettingsStore extends ChangeNotifier {
     }
     completedEpisodes =
         _prefs.getStringList('completed_eps')?.toSet() ?? <String>{};
+    unwatchedEpisodes =
+        _prefs.getStringList('unwatched_eps')?.toSet() ?? <String>{};
     final String? recordsJson = _prefs.getString('download_records');
     if (recordsJson != null) {
       try {
@@ -1266,10 +1272,37 @@ class SettingsStore extends ChangeNotifier {
   }
 
   Future<void> markEpisodeCompleted(String key) async {
+    // 3.1.0: finishing an episode again lifts a manual "unwatched".
+    if (unwatchedEpisodes.remove(key)) {
+      await _prefs.setStringList('unwatched_eps', unwatchedEpisodes.toList());
+    }
     if (completedEpisodes.add(key)) {
       await _prefs.setStringList('completed_eps', completedEpisodes.toList());
       notifyListeners();
     }
+  }
+
+  /// 3.1.0: long-press "Mark as watched / unwatched" on an episode.
+  Future<void> setEpisodeWatched(
+    Anime anime,
+    Episode episode, {
+    required bool watched,
+  }) async {
+    final String key = resumeKeyFor(anime, episode.number);
+    final String legacy = '${anime.id}:${episode.number}';
+    if (watched) {
+      unwatchedEpisodes.remove(key);
+      unwatchedEpisodes.remove(legacy);
+      completedEpisodes.add(key);
+    } else {
+      completedEpisodes.remove(key);
+      completedEpisodes.remove(legacy);
+      unwatchedEpisodes.add(key);
+      await clearResumeSeconds(key);
+    }
+    await _prefs.setStringList('completed_eps', completedEpisodes.toList());
+    await _prefs.setStringList('unwatched_eps', unwatchedEpisodes.toList());
+    notifyListeners();
   }
 
   Future<void> clearEpisodeCompleted(String key) async {
@@ -1332,6 +1365,10 @@ class SettingsStore extends ChangeNotifier {
   ///   of the same title (the app's existing "watched" rule).
   bool isEpisodeCompleted(Anime anime, Episode episode) {
     final String key = resumeKeyFor(anime, episode.number);
+    if (unwatchedEpisodes.contains(key) ||
+        unwatchedEpisodes.contains('${anime.id}:${episode.number}')) {
+      return false;
+    }
     if (completedEpisodes.contains(key) ||
         completedEpisodes.contains('${anime.id}:${episode.number}')) {
       return true;

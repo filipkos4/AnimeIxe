@@ -61,13 +61,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const List<String> _tabs = <String>[
-    'NEWEST',
-    'POPULAR',
-    'TRENDING',
-    'TOP RATED',
-  ];
-
   final PageController _pageController = PageController();
   Timer? _autoTimer;
 
@@ -79,8 +72,6 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Minute tick for airing countdowns — isolated the same way
   /// (was a whole-Home setState every minute).
   final ValueNotifier<int> _countdownTick = ValueNotifier<int>(0);
-  String _genre = 'All';
-  int _tab = 2; // TRENDING, like the reference.
 
   /// MOVIES row (0.2.9, last section on Home): starts on the bundled
   /// list so the row is never blank, then swaps in the live AniList
@@ -237,16 +228,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ? _liveTrending.sublist(0, 6)
       : _catalogue.sublist(0, 6);
 
-  List<String> get _genres {
-    final List<String> out = <String>['All'];
-    for (final Anime a in _catalogue) {
-      for (final String g in a.genres) {
-        if (!out.contains(g)) out.add(g);
-      }
-    }
-    return out.take(13).toList();
-  }
-
   /// 2.1.0 (redesign): the Home poster rows, in order.
   List<(String, List<Anime>)> get _rows {
     final List<Anime> byRating = List<Anime>.of(_catalogue)
@@ -263,27 +244,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ('Newest',
           _liveNewest.isNotEmpty ? _liveNewest : byYear.take(12).toList()),
     ];
-  }
-
-  List<Anime> get _gridItems {
-    List<Anime> list;
-    switch (_tab) {
-      case 0: // NEWEST
-        list = List<Anime>.of(_catalogue)
-          ..sort((Anime a, Anime b) => b.year.compareTo(a.year));
-      case 1: // POPULAR
-        list = _catalogue.sublist(13, 25);
-      case 3: // TOP RATED
-        list = List<Anime>.of(_catalogue)
-          ..sort((Anime a, Anime b) => b.rating.compareTo(a.rating));
-      case 2: // TRENDING
-      default:
-        list = _catalogue.sublist(1, 13);
-    }
-    if (_genre != 'All') {
-      list = list.where((Anime a) => a.genres.contains(_genre)).toList();
-    }
-    return list;
   }
 
   /// 2.4.1: warm the disk cache for the posters Home is about to
@@ -775,6 +735,9 @@ class _HomeScreenState extends State<HomeScreen> {
         : AppTheme.textSecondaryLight;
     final Color card = isDark ? AppTheme.cardDark : AppTheme.cardLight;
 
+    // 3.1.0: build the row lists once per frame (sorting twice).
+    final List<(String, List<Anime>)> rows = _rows;
+
     // 2.1.0 (redesign): the hero runs full-bleed from the very
     // top; the wordmark + bell float over it on a fading scrim.
     return Stack(
@@ -931,7 +894,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ..._myListSection(primaryText),
               ..._top10Section(primaryText, accent),
               ..._todaySection(primaryText, secondaryText, accent),
-              ..._posterRow(_rows[0].$1, _rows[0].$2, primaryText),
+              ..._posterRow(rows[0].$1, rows[0].$2, primaryText),
               if (_forYou.isNotEmpty && _forYouTitle != null)
                 ..._posterRow(
                   '${t('Because you watched')} $_forYouTitle',
@@ -939,10 +902,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   primaryText,
                   translate: false,
                 ),
-              ..._posterRow(_rows[1].$1, _rows[1].$2, primaryText),
+              ..._posterRow(rows[1].$1, rows[1].$2, primaryText),
               ..._genreSection(primaryText),
-              ..._posterRow(_rows[2].$1, _rows[2].$2, primaryText),
-              ..._posterRow(_rows[3].$1, _rows[3].$2, primaryText),
+              ..._posterRow(rows[2].$1, rows[2].$2, primaryText),
+              ..._posterRow(rows[3].$1, rows[3].$2, primaryText),
               // AIRING SOON (0.2.10): upcoming episodes for followed
               // titles, soonest first, with a live countdown. Same
               // header style as MOVIES; the bell asks the iOS
