@@ -302,7 +302,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 color: card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -368,7 +368,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -471,19 +471,19 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                   vertical: 11,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: Theme.of(context).colorScheme.primary,
                   ),
@@ -762,7 +762,7 @@ class _ControlButton extends StatelessWidget {
       message: tooltip,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         child: AnimatedContainer(
           duration: AppMotion.enter,
           curve: AppMotion.enterCurve,
@@ -770,7 +770,7 @@ class _ControlButton extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: card,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(6),
             border: active ? Border.all(color: accent, width: 1.5) : null,
           ),
           child: Icon(
@@ -814,12 +814,12 @@ class _RangeBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -853,7 +853,7 @@ class _DropdownBox extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
       decoration: BoxDecoration(
         color: card,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: child,
     );

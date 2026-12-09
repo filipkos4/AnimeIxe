@@ -53,7 +53,7 @@ class SourcesScreen extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 10),
                       decoration: BoxDecoration(
                         color: isDark ? AppTheme.cardDark : AppTheme.cardLight,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: ListTile(
                         leading: Row(
@@ -66,7 +66,7 @@ class SourcesScreen extends StatelessWidget {
                               height: 36,
                               decoration: BoxDecoration(
                                 color: accent.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               alignment: Alignment.center,
                               child: Text(

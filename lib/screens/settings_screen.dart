@@ -1025,7 +1025,7 @@ class _NavStylePill extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: AnimatedContainer(
         duration: AppMotion.enter,
         curve: AppMotion.enterCurve,
@@ -1034,7 +1034,7 @@ class _NavStylePill extends StatelessWidget {
           color: selected
               ? accent
               : (isDark ? AppTheme.trackDark : const Color(0xFFE8E8EF)),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
           border: selected
               ? null
               : Border.all(color: Colors.white.withValues(alpha: 0.14)),
@@ -1085,7 +1085,7 @@ class _AccountTile extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: color,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(6),
             ),
             alignment: Alignment.center,
             child: ReiconIcon(icon, size: 20, color: Colors.white),
@@ -1128,7 +1128,7 @@ class _AccountTile extends StatelessWidget {
               backgroundColor: color,
               foregroundColor: AppTheme.onAccent(color),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(6),
               ),
             ),
             child: Text(buttonLabel),

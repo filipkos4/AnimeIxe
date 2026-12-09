@@ -491,7 +491,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: <Widget>[
               // Hero carousel.
               SizedBox(
-                height: 360,
+                height: 470,
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: _heroItems.length,
@@ -634,14 +634,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: InkWell(
                             onTap: () => setState(() => _tab = i),
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(6),
                             child: AnimatedContainer(
                               duration: AppMotion.enter,
                               curve: AppMotion.enterCurve,
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               decoration: BoxDecoration(
                                 color: i == _tab ? accent : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               alignment: Alignment.center,
                               child: Text(
@@ -891,195 +891,124 @@ class _HeroPage extends StatelessWidget {
         'TV  •  ★ ${anime.rating.toStringAsFixed(1)}  •  $durationMin min';
     final String genrePill = anime.genres.take(3).join('  •  ');
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(
-          fit: StackFit.expand,
-          children: <Widget>[
-            PosterArt(anime: anime, borderRadius: 0, showTitle: false),
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: <Color>[
-                    Colors.black.withValues(alpha: 0.30),
-                    Colors.transparent,
-                    Colors.transparent,
-                    Colors.black.withValues(alpha: 0.78),
-                  ],
-                  stops: const <double>[0.0, 0.35, 0.6, 1.0],
+    // 1.1.0 Crunchyroll-style hero: full-bleed art fading into the
+    // black page, left-aligned title block, orange rectangular
+    // START WATCHING + outlined info button.
+    final Color onAccent = AppTheme.onAccent(accent);
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        PosterArt(anime: anime, borderRadius: 0, showTitle: false),
+        Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: <Color>[
+                Colors.black.withValues(alpha: 0.25),
+                Colors.transparent,
+                Colors.black.withValues(alpha: 0.55),
+                AppTheme.bgDark,
+              ],
+              stops: const <double>[0.0, 0.30, 0.62, 1.0],
+            ),
+          ),
+        ),
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: 14,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                epBadge,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: accent,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.6,
                 ),
               ),
-            ),
-            // EP badge top-left.
-            Positioned(
-              top: 12,
-              left: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const Icon(
-                      Icons.schedule_rounded,
-                      color: Colors.white,
-                      size: 14,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      epBadge,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
+              const SizedBox(height: 6),
+              Text(
+                anime.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w900,
+                  height: 1.1,
                 ),
               ),
-            ),
-            // Page indicator top-right.
-            Positioned(
-              top: 12,
-              right: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  '${index + 1}/$total',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                  ),
+              const SizedBox(height: 8),
+              Text(
+                genrePill.isEmpty ? meta : '$meta  •  $genrePill',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppTheme.textSecondaryDark,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-            // Title block, centered at the bottom.
-            Positioned(
-              left: 16,
-              right: 16,
-              bottom: 16,
-              child: Column(
+              const SizedBox(height: 14),
+              Row(
                 children: <Widget>[
-                  Text(
-                    meta,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    anime.title,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.45),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      genrePill,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: onWatchNow,
+                      icon: Icon(
+                        Icons.play_arrow_rounded,
+                        size: 22,
+                        color: onAccent,
+                      ),
+                      label: Text(
+                        'START WATCHING',
+                        style: TextStyle(
+                          color: onAccent,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: accent,
+                        foregroundColor: onAccent,
+                        minimumSize: const Size(0, 46),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      ElevatedButton.icon(
-                        onPressed: onDetails,
-                        icon: const Icon(Icons.info_outline_rounded, size: 18),
-                        label: const Text(
-                          'Details',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.55),
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 12,
-                          ),
+                  const SizedBox(width: 10),
+                  SizedBox(
+                    width: 46,
+                    height: 46,
+                    child: OutlinedButton(
+                      onPressed: onDetails,
+                      style: OutlinedButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(46, 46),
+                        foregroundColor: accent,
+                        side: BorderSide(color: accent, width: 2),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      ElevatedButton.icon(
-                        onPressed: onWatchNow,
-                        icon: const Icon(
-                          Icons.play_arrow_rounded,
-                          size: 20,
-                          color: Colors.black,
-                        ),
-                        label: const Text(
-                          'Watch Now',
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: Colors.black,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(24),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 12,
-                          ),
-                        ),
-                      ),
-                    ],
+                      child: const Icon(Icons.info_outline_rounded, size: 22),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -1140,7 +1069,7 @@ class _ContinueWatchingCard extends StatelessWidget {
           width: 280,
           height: 158,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(6),
             child: Stack(
               fit: StackFit.expand,
               children: <Widget>[
@@ -1263,7 +1192,7 @@ class _GridCard extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
                 child: Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
@@ -1358,7 +1287,7 @@ class _MovieCard extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
                 child: Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
@@ -1465,7 +1394,7 @@ class _AiringCard extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
                 child: PosterArt(
                   anime: anime,
                   borderRadius: 0,

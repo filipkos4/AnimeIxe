@@ -211,7 +211,7 @@ class _DownloadsList extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: card,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
               children: <Widget>[
@@ -344,13 +344,13 @@ class _DownloadsList extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
               color: card,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: InkWell(
               onTap: onPlayDownload == null
                   ? null
                   : () => onPlayDownload!(entry.key),
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Row(
@@ -358,7 +358,7 @@ class _DownloadsList extends StatelessWidget {
                   children: <Widget>[
                     // Poster thumbnail (rounded), gradient fallback.
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(6),
                       child: SizedBox(
                         width: 56,
                         height: 80,

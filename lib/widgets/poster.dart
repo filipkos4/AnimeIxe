@@ -182,7 +182,7 @@ class PosterCard extends StatelessWidget {
                     child: Container(
                       width: cardWidth,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(6),
                         border: Border.all(
                           color: isDark
                               ? Colors.white.withValues(alpha: 0.08)
@@ -190,7 +190,7 @@ class PosterCard extends StatelessWidget {
                         ),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(6),
                         child: PosterArt(anime: anime),
                       ),
                     ),

@@ -357,7 +357,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                       filled: true,
                       fillColor: const Color(0xFF141519),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(6),
                         borderSide: BorderSide.none,
                       ),
                     ),

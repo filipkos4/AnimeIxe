@@ -155,14 +155,14 @@ class _PremiumPickerRow<T> extends StatelessWidget {
       scale: 0.98,
       child: InkWell(
         onTap: () => Navigator.of(context).pop(option.value),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           decoration: BoxDecoration(
             color: isSelected
                 ? accent.withValues(alpha: 0.16)
                 : Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(6),
             border: isSelected
                 ? Border.all(color: accent.withValues(alpha: 0.45))
                 : Border.all(color: Colors.transparent),

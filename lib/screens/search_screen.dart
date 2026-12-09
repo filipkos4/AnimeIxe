@@ -410,7 +410,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 vertical: 14,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: BorderSide.none,
               ),
             ),
@@ -510,7 +510,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Container(
               decoration: BoxDecoration(
                 color: isDark ? const Color(0xFF13131B) : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(
                   color: isDark
                       ? const Color(0xFF22222C)
@@ -616,7 +616,7 @@ class _SearchScreenState extends State<SearchScreen> {
             child: Container(
               decoration: BoxDecoration(
                 color: isDark ? const Color(0xFF13131B) : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(
                   color: isDark
                       ? const Color(0xFF22222C)
@@ -952,7 +952,7 @@ class _NetflixCard extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(6),
                     child: PosterArt(
                       anime: anime,
                       borderRadius: 10,
@@ -1045,7 +1045,7 @@ class _MoreCard extends StatelessWidget {
           height: 162,
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF12121A) : AppTheme.cardLight,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: isDark ? const Color(0xFF33333F) : const Color(0xFFD8D8CE),
               width: 1.5,
@@ -1108,7 +1108,7 @@ class _SuggestionRow extends StatelessWidget {
     return InkWell(
       key: ValueKey<String>('suggestion-${anime.id}'),
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: Container(
         decoration: BoxDecoration(
           border: Border(
@@ -1193,14 +1193,14 @@ class _FilterButton extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(6),
         child: AnimatedContainer(
           duration: AppMotion.enter,
           curve: AppMotion.enterCurve,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
           decoration: BoxDecoration(
             color: card,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(6),
             border: active ? Border.all(color: accent, width: 1.5) : null,
           ),
           child: Row(

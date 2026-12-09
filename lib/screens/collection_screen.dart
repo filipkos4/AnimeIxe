@@ -298,7 +298,7 @@ class _ListTab extends StatelessWidget {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: AnimatedContainer(
         duration: AppMotion.enter,
         curve: AppMotion.enterCurve,
@@ -307,7 +307,7 @@ class _ListTab extends StatelessWidget {
           color: selected
               ? accent
               : (isDark ? AppTheme.cardDark : AppTheme.cardLight),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
         ),
         alignment: Alignment.center,
         child: Text(
@@ -397,7 +397,7 @@ class _EmptyList extends StatelessWidget {
                 Theme.of(context).colorScheme.primary,
               ),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(6),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 24),
             ),

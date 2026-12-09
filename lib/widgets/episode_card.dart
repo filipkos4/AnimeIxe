@@ -60,15 +60,15 @@ class EpisodeCard extends StatelessWidget {
           scale: 0.99,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(6),
             child: Container(
               decoration: BoxDecoration(
                 color: card,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
                 border: selected ? Border.all(color: accent, width: 1.5) : null,
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(6),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,7 +83,7 @@ class EpisodeCard extends StatelessWidget {
                             children: <Widget>[
                               ClipRRect(
                                 borderRadius: const BorderRadius.horizontal(
-                                  left: Radius.circular(12),
+                                  left: Radius.circular(6),
                                 ),
                                 child: SizedBox(
                                   width: 104,

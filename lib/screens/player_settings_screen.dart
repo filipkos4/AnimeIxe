@@ -36,7 +36,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                 child: Container(
                   height: 150,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,

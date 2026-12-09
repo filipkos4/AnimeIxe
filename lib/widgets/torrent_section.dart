@@ -395,7 +395,7 @@ class _TorrentSectionState extends State<TorrentSection> {
                           unawaited(select(widget.seasons[i]));
                         }
                       },
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(6),
                       child: AnimatedContainer(
                         duration: AppMotion.enter,
                         curve: AppMotion.enterCurve,
@@ -407,7 +407,7 @@ class _TorrentSectionState extends State<TorrentSection> {
                           color: widget.seasons[i].id == widget.anime.anilistId
                               ? accent
                               : card,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           'Season ${i + 1}',
@@ -466,12 +466,12 @@ class _TorrentSectionState extends State<TorrentSection> {
         ),
         InkWell(
           onTap: () => unawaited(_openSheet(null)),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(6),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: card,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
               children: <Widget>[
@@ -558,19 +558,19 @@ class _TorrentSectionState extends State<TorrentSection> {
                   vertical: 11,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(6),
                   borderSide: BorderSide(
                     color: Theme.of(context).colorScheme.primary,
                   ),
@@ -707,12 +707,12 @@ class _RangeBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1156,12 +1156,12 @@ class _TorrentRow extends StatelessWidget {
         partial != null && partial!.downloadedBytes >= partial!.fileSize;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: cardColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1419,7 +1419,7 @@ class _TitleDownloadProgress extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
               decoration: BoxDecoration(
                 color: cardColor,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: accent.withValues(alpha: 0.4)),
               ),
               child: Column(
@@ -1521,7 +1521,7 @@ class _ActiveSessionCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           color: cardColor,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: accent.withValues(alpha: 0.4)),
         ),
         child: ValueListenableBuilder<TorrentProgress>(

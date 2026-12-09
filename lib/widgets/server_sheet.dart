@@ -453,14 +453,14 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(6),
       child: AnimatedContainer(
         duration: AppMotion.enter,
         curve: AppMotion.enterCurve,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? accent : const Color(0xFF23232F),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(6),
         ),
         alignment: Alignment.center,
         child: Text(
@@ -495,14 +495,14 @@ class _DebridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(6),
       child: AnimatedContainer(
         duration: AppMotion.enter,
         curve: AppMotion.enterCurve,
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
         decoration: BoxDecoration(
           color: selected ? accent : const Color(0xFF23232F),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -584,14 +584,14 @@ class _ServerCard extends StatelessWidget {
     final Color iconColor = selected ? AppTheme.onAccent(accent) : accent;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(6),
       child: AnimatedContainer(
         duration: AppMotion.enter,
         curve: AppMotion.enterCurve,
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
         decoration: BoxDecoration(
           color: selected ? accent : const Color(0xFF23232F),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(6),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

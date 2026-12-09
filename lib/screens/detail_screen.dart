@@ -1323,84 +1323,76 @@ class _DetailScreenState extends State<DetailScreen> {
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-            child: Row(
-              children: <Widget>[
-                // PLAY first (leftmost), same height as the genre
-                // pills — compact, fits the row. Hidden while no
-                // episodes exist (0.2.13: an unreleased season
-                // must not offer a PLAY that opens nothing).
-                if (_episodes.isNotEmpty)
-                  InkWell(
-                    onTap: () => _openFullPlayer(),
-                    borderRadius: BorderRadius.circular(10),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: accent,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            size: 18,
-                            color: AppTheme.onAccent(accent),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            'PLAY',
-                            style: TextStyle(
-                              color: AppTheme.onAccent(accent),
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ],
-                      ),
+          // 1.1.0 Crunchyroll-style: full-width orange START
+          // WATCHING bar, genre chips on their own row below.
+          // Hidden while no episodes exist (0.2.13: an unreleased
+          // season must not offer a PLAY that opens nothing).
+          if (_episodes.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: () => _openFullPlayer(),
+                  icon: Icon(
+                    Icons.play_arrow_rounded,
+                    size: 24,
+                    color: AppTheme.onAccent(accent),
+                  ),
+                  label: Text(
+                    'START WATCHING',
+                    style: TextStyle(
+                      color: AppTheme.onAccent(accent),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.8,
                     ),
                   ),
-                if (_episodes.isNotEmpty) const SizedBox(width: 8),
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: <Widget>[
-                        ..._anime.genres.map(
-                          (String g) => Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isDark
-                                    ? AppTheme.cardDark
-                                    : AppTheme.cardLight,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Text(
-                                g,
-                                style: TextStyle(
-                                  color: primaryText,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: AppTheme.onAccent(accent),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
                     ),
                   ),
                 ),
-              ],
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: <Widget>[
+                  ..._anime.genres.map(
+                    (String g) => Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? AppTheme.cardDark2
+                              : AppTheme.cardLight,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        child: Text(
+                          g.toUpperCase(),
+                          style: TextStyle(
+                            color: secondaryText,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           // MY LIST — Collection status picker (Watching / Finished /
@@ -1409,7 +1401,7 @@ class _DetailScreenState extends State<DetailScreen> {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
             child: InkWell(
               onTap: _pickListStatus,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -1417,7 +1409,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 ),
                 decoration: BoxDecoration(
                   color: isDark ? AppTheme.cardDark : AppTheme.cardLight,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
                   children: <Widget>[
@@ -1492,7 +1484,7 @@ class _DetailScreenState extends State<DetailScreen> {
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
                 color: isDark ? AppTheme.cardDark : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
               ),
               child: Row(
                 children: <Widget>[
@@ -1500,7 +1492,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     Expanded(
                       child: InkWell(
                         onTap: () => setState(() => _detailTab = tab),
-                        borderRadius: BorderRadius.circular(11),
+                        borderRadius: BorderRadius.circular(6),
                         child: AnimatedContainer(
                           duration: AppMotion.enter,
                           curve: AppMotion.enterCurve,
@@ -1509,7 +1501,7 @@ class _DetailScreenState extends State<DetailScreen> {
                             color: _detailTab == tab
                                 ? accent
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(11),
+                            borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             tab == 0 ? 'Online Streaming' : 'Torrent Stream',
@@ -1545,7 +1537,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           children: <Widget>[
                             InkWell(
                               onTap: _showServerSheet,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(6),
                               child: Container(
                                 height: 40,
                                 padding: const EdgeInsets.symmetric(
@@ -1555,7 +1547,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                   color: isDark
                                       ? AppTheme.cardDark
                                       : AppTheme.cardLight,
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -1591,7 +1583,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                 color: isDark
                                     ? AppTheme.cardDark
                                     : AppTheme.cardLight,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -1599,7 +1591,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                   for (final String v in <String>['Sub', 'Dub'])
                                     InkWell(
                                       onTap: () => setState(() => _subDub = v),
-                                      borderRadius: BorderRadius.circular(10),
+                                      borderRadius: BorderRadius.circular(6),
                                       child: AnimatedContainer(
                                         duration: AppMotion.enter,
                                         curve: AppMotion.enterCurve,
@@ -1765,7 +1757,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                                         ? AppTheme.cardDark
                                                         : AppTheme.cardLight),
                                               borderRadius:
-                                                  BorderRadius.circular(10),
+                                                  BorderRadius.circular(6),
                                             ),
                                             child: Text(
                                               'Season ${i + 1}',
