@@ -692,6 +692,95 @@ class AniListService {
         .toList();
   }
 
+  static const String _homeFields =
+      'id idMal title{romaji english} synonyms coverImage{large extraLarge}'
+      ' format episodes seasonYear averageScore genres description';
+
+  /// 2.6.0 (Home): one page of anime for a Home row. [sort] is an
+  /// AniList MediaSort (TRENDING_DESC, POPULARITY_DESC, SCORE_DESC,
+  /// START_DATE_DESC); [filter] adds raw arguments, e.g.
+  /// `,status:RELEASING` or `,genre:"Action"`. Empty on failure.
+  Future<List<Anime>> fetchBrowse({
+    required String sort,
+    String filter = '',
+    int perPage = 15,
+  }) async {
+    final String q =
+        r'query($p:Int,$n:Int){Page(page:$p,perPage:$n)'
+        '{media(type:ANIME,isAdult:false,sort:$sort$filter)'
+        '{$_homeFields}}}';
+    final Map<String, dynamic>? data = await _postSafe(q, <String, Object?>{
+      'p': 1,
+      'n': perPage,
+    });
+    final List<dynamic> media =
+        (data?['Page'] as Map<String, dynamic>?)?['media'] as List<dynamic>? ??
+        <dynamic>[];
+    return media
+        .map((dynamic e) => animeFromMedia(e as Map<String, dynamic>))
+        .whereType<Anime>()
+        .toList();
+  }
+
+  /// 2.6.0 (Home "For you"): AniList recommendations for one title.
+  Future<List<Anime>> fetchRecommendations(int anilistId) async {
+    final String q =
+        r'query($id:Int){Media(id:$id,type:ANIME)'
+        '{recommendations(sort:RATING_DESC,perPage:15)'
+        '{nodes{mediaRecommendation{$_homeFields isAdult}}}}}';
+    final Map<String, dynamic>? data = await _postSafe(q, <String, Object?>{
+      'id': anilistId,
+    });
+    final List<dynamic> nodes =
+        ((data?['Media'] as Map<String, dynamic>?)?['recommendations']
+                as Map<String, dynamic>?)?['nodes']
+            as List<dynamic>? ??
+        <dynamic>[];
+    final List<Anime> out = <Anime>[];
+    for (final dynamic n in nodes) {
+      final Map<String, dynamic>? m =
+          (n as Map<String, dynamic>)['mediaRecommendation']
+              as Map<String, dynamic>?;
+      if (m == null || m['isAdult'] == true) continue;
+      final Anime? a = animeFromMedia(m);
+      if (a != null) out.add(a);
+    }
+    return out;
+  }
+
+  /// 2.6.0 (Home "Airing today"): episodes airing between [from]
+  /// and [to] (unix seconds), soonest first.
+  Future<List<({Anime anime, int episode, int airingAt})>> fetchSchedule({
+    required int from,
+    required int to,
+  }) async {
+    final String q =
+        r'query($a:Int,$b:Int){Page(perPage:40)'
+        r'{airingSchedules(airingAt_greater:$a,airingAt_lesser:$b,sort:TIME)'
+        '{airingAt episode media{$_homeFields isAdult}}}}';
+    final Map<String, dynamic>? data = await _postSafe(q, <String, Object?>{
+      'a': from,
+      'b': to,
+    });
+    final List<dynamic> rows =
+        (data?['Page'] as Map<String, dynamic>?)?['airingSchedules']
+            as List<dynamic>? ??
+        <dynamic>[];
+    final List<({Anime anime, int episode, int airingAt})> out =
+        <({Anime anime, int episode, int airingAt})>[];
+    for (final dynamic r in rows) {
+      final Map<String, dynamic> row = r as Map<String, dynamic>;
+      final Map<String, dynamic>? m = row['media'] as Map<String, dynamic>?;
+      if (m == null || m['isAdult'] == true) continue;
+      final Anime? a = animeFromMedia(m);
+      final int? ep = (row['episode'] as num?)?.toInt();
+      final int? at = (row['airingAt'] as num?)?.toInt();
+      if (a == null || ep == null || at == null) continue;
+      out.add((anime: a, episode: ep, airingAt: at));
+    }
+    return out;
+  }
+
   /// Per-episode thumbnails for one AniList id (0.2.9): the
   /// `streamingEpisodes` field carries a thumbnail per episode
   /// (titles like "Episode 1"). Returns episode number →

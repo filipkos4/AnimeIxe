@@ -6,6 +6,7 @@ import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../l10n.dart';
 import '../models.dart';
+import 'collection_screen.dart';
 import '../services/airing_notifications.dart';
 import '../services/airing_service.dart';
 import '../services/anilist_service.dart';
@@ -86,6 +87,16 @@ class _HomeScreenState extends State<HomeScreen> {
   /// it ignores the genre chips and the tab bar.
   List<Anime> _movies = mockMovies();
 
+  /// 2.6.0: live AniList rows (empty until loaded → bundled lists).
+  List<Anime> _liveTrending = <Anime>[];
+  List<Anime> _livePopular = <Anime>[];
+  List<Anime> _liveTop = <Anime>[];
+  List<Anime> _liveNewest = <Anime>[];
+  List<({Anime anime, int episode, int airingAt})> _today =
+      <({Anime anime, int episode, int airingAt})>[];
+  List<Anime> _forYou = <Anime>[];
+  String? _forYouTitle;
+
   /// AIRING SOON (0.2.10): upcoming episodes for followed titles
   /// (AniList list when connected, Continue Watching ids, else
   /// trending airing). Hidden when empty.
@@ -102,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     unawaited(_loadMovies());
+    unawaited(_loadLiveRows());
     unawaited(_loadAiring());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _precacheHomePosters();
@@ -220,7 +232,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Anime> get _catalogue => mockCatalogue();
 
-  List<Anime> get _heroItems => _catalogue.sublist(0, 6);
+  List<Anime> get _heroItems => _liveTrending.length >= 6
+      ? _liveTrending.sublist(0, 6)
+      : _catalogue.sublist(0, 6);
 
   List<String> get _genres {
     final List<String> out = <String>['All'];
@@ -239,10 +253,14 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<Anime> byYear = List<Anime>.of(_catalogue)
       ..sort((Anime a, Anime b) => b.year.compareTo(a.year));
     return <(String, List<Anime>)>[
-      ('Trending', _catalogue.sublist(1, 13)),
-      ('Popular', _catalogue.sublist(13, 25)),
-      ('Top Rated', byRating.take(12).toList()),
-      ('Newest', byYear.take(12).toList()),
+      ('Trending',
+          _liveTrending.isNotEmpty ? _liveTrending : _catalogue.sublist(1, 13)),
+      ('Popular',
+          _livePopular.isNotEmpty ? _livePopular : _catalogue.sublist(13, 25)),
+      ('Top Rated',
+          _liveTop.isNotEmpty ? _liveTop : byRating.take(12).toList()),
+      ('Newest',
+          _liveNewest.isNotEmpty ? _liveNewest : byYear.take(12).toList()),
     ];
   }
 
@@ -277,6 +295,68 @@ class _HomeScreenState extends State<HomeScreen> {
         if (anime.posterUrl != null) anime.posterUrl!,
     ];
     unawaited(PosterCache.instance.precacheUrls(urls));
+  }
+
+  /// 2.6.0: live Home rows from AniList, all in parallel. A failed
+  /// query leaves its row on the bundled list.
+  Future<void> _loadLiveRows() async {
+    final DateTime now = DateTime.now();
+    final int dayStart =
+        DateTime(now.year, now.month, now.day).millisecondsSinceEpoch ~/ 1000;
+    final AniListService al = widget.anilist;
+    final List<Future<List<Anime>>> lists = <Future<List<Anime>>>[
+      al.fetchBrowse(sort: 'TRENDING_DESC', perPage: 15),
+      al.fetchBrowse(
+        sort: 'POPULARITY_DESC',
+        filter: ',status:RELEASING',
+        perPage: 15,
+      ),
+      al.fetchBrowse(sort: 'SCORE_DESC', perPage: 15),
+      al.fetchBrowse(
+        sort: 'START_DATE_DESC',
+        filter: ',status_in:[RELEASING,FINISHED],format_in:[TV,ONA]',
+        perPage: 15,
+      ),
+    ];
+    final Future<List<({Anime anime, int episode, int airingAt})>> today =
+        al.fetchSchedule(from: dayStart, to: dayStart + 86400);
+    final List<List<Anime>> got = await Future.wait(lists);
+    final List<({Anime anime, int episode, int airingAt})> sched = await today;
+    if (!mounted) return;
+    setState(() {
+      if (got[0].isNotEmpty) _liveTrending = got[0];
+      if (got[1].isNotEmpty) _livePopular = got[1];
+      if (got[2].isNotEmpty) _liveTop = got[2];
+      if (got[3].isNotEmpty) _liveNewest = got[3];
+      _today = sched;
+    });
+    unawaited(PosterCache.instance.precacheUrls(<String>[
+      for (final List<Anime> l in got)
+        for (final Anime a in l)
+          if (a.posterUrl != null) a.posterUrl!,
+    ]));
+    unawaited(_loadForYou());
+  }
+
+  /// 2.6.0 "For you": recommendations for the most recent title in
+  /// Continue Watching that has an AniList id.
+  Future<void> _loadForYou() async {
+    WatchEntry? seed;
+    for (final WatchEntry e in widget.store.watchHistory) {
+      if (e.anilistId != null) {
+        seed = e;
+        break;
+      }
+    }
+    if (seed == null) return;
+    final List<Anime> recs = await widget.anilist.fetchRecommendations(
+      seed.anilistId!,
+    );
+    if (!mounted || recs.isEmpty) return;
+    setState(() {
+      _forYou = recs;
+      _forYouTitle = seed!.title;
+    });
   }
 
   /// Live popular movies from AniList (0.2.9). A failed or empty
@@ -382,6 +462,318 @@ class _HomeScreenState extends State<HomeScreen> {
     } else {
       await widget.store.setListStatus(anime, picked);
     }
+  }
+
+  /// 2.6.0: bold section title used by every Home row.
+  Widget _sectionTitle(String text, Color primaryText) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: primaryText,
+          fontSize: 19,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
+  }
+
+  /// A titled horizontal poster row (2.1.0 look).
+  List<Widget> _posterRow(
+    String title,
+    List<Anime> items,
+    Color primaryText, {
+    bool translate = true,
+  }) {
+    if (items.isEmpty) return const <Widget>[];
+    return <Widget>[
+      _sectionTitle(translate ? t(title) : title, primaryText),
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 212,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          scrollCacheExtent: const ScrollCacheExtent.pixels(400),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: items.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (BuildContext context, int index) {
+            final Anime anime = items[index];
+            return SizedBox(
+              width: 120,
+              child: _GridCard(
+                anime: anime,
+                onTap: () => widget.onOpenAnime(anime),
+              ),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 24),
+    ];
+  }
+
+  /// 2.6.0 "My List": titles marked Watching or To Be Watched.
+  List<Widget> _myListSection(Color primaryText) {
+    final List<Anime> catalogue = CollectionScreen.mergeCatalogue(
+      mockCatalogue(),
+      widget.store.syncedAnimeList,
+    );
+    final List<Anime> mine = <Anime>[
+      ...catalogue.where((Anime a) => widget.store.statusOf(a) == 'watching'),
+      ...catalogue.where((Anime a) => widget.store.statusOf(a) == 'plan'),
+    ];
+    return _posterRow('My List', mine, primaryText);
+  }
+
+  /// 2.6.0 "Top 10 today": big outlined rank numbers beside posters.
+  List<Widget> _top10Section(Color primaryText, Color accent) {
+    final List<Anime> top = (_liveTrending.isNotEmpty
+            ? _liveTrending
+            : _catalogue.sublist(1, 13))
+        .take(10)
+        .toList();
+    if (top.isEmpty) return const <Widget>[];
+    return <Widget>[
+      _sectionTitle(t('Top 10 today'), primaryText),
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 180,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: top.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 6),
+          itemBuilder: (BuildContext context, int i) {
+            final Anime anime = top[i];
+            return PressScale(
+              child: GestureDetector(
+                onTap: () => widget.onOpenAnime(anime),
+                child: SizedBox(
+                  width: i == 9 ? 196 : 170,
+                  child: Stack(
+                    children: <Widget>[
+                      Positioned(
+                        left: 0,
+                        bottom: -14,
+                        child: Text(
+                          '${i + 1}',
+                          style: TextStyle(
+                            fontSize: 118,
+                            height: 1,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -8,
+                            foreground: Paint()
+                              ..style = PaintingStyle.stroke
+                              ..strokeWidth = 3
+                              ..color = accent,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: 118,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: PosterArt(
+                            anime: anime,
+                            borderRadius: 0,
+                            showTitle: false,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 24),
+    ];
+  }
+
+  /// 2.6.0 "Airing today": today's episodes with local air times.
+  List<Widget> _todaySection(
+    Color primaryText,
+    Color secondaryText,
+    Color accent,
+  ) {
+    if (_today.isEmpty) return const <Widget>[];
+    return <Widget>[
+      _sectionTitle(t('Airing today'), primaryText),
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 232,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: _today.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (BuildContext context, int i) {
+            final ({Anime anime, int episode, int airingAt}) e = _today[i];
+            final DateTime at = DateTime.fromMillisecondsSinceEpoch(
+              e.airingAt * 1000,
+            );
+            final bool aired = at.isBefore(DateTime.now());
+            final String time =
+                '${at.hour.toString().padLeft(2, '0')}:'
+                '${at.minute.toString().padLeft(2, '0')}';
+            return PressScale(
+              child: GestureDetector(
+                onTap: () => widget.onOpenAnime(e.anime),
+                child: SizedBox(
+                  width: 120,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Expanded(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: <Widget>[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: PosterArt(
+                                anime: e.anime,
+                                borderRadius: 0,
+                                showTitle: false,
+                              ),
+                            ),
+                            Positioned(
+                              left: 6,
+                              top: 6,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 3,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: aired
+                                      ? Colors.black.withValues(alpha: 0.7)
+                                      : accent,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  time,
+                                  style: TextStyle(
+                                    color: aired
+                                        ? Colors.white
+                                        : AppTheme.onAccent(accent),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        e.anime.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: primaryText,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        '${t('Episode')} ${e.episode}',
+                        style: TextStyle(
+                          color: secondaryText,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 24),
+    ];
+  }
+
+  static const List<(String, Color, Color)> _genreTiles =
+      <(String, Color, Color)>[
+        ('Action', Color(0xFFE5484D), Color(0xFF7A1418)),
+        ('Romance', Color(0xFFEC5A9E), Color(0xFF6B1A44)),
+        ('Comedy', Color(0xFFF5A524), Color(0xFF7A4A00)),
+        ('Fantasy', Color(0xFF7C5CFF), Color(0xFF2E1B7A)),
+        ('Sci-Fi', Color(0xFF2F9CF6), Color(0xFF0B3A6B)),
+        ('Slice of Life', Color(0xFF34C759), Color(0xFF0E5626)),
+        ('Mystery', Color(0xFF6E7BFF), Color(0xFF1C2366)),
+        ('Sports', Color(0xFFF47521), Color(0xFF6E2A05)),
+        ('Horror', Color(0xFF8E8EA3), Color(0xFF26262F)),
+        ('Drama', Color(0xFFB45CFF), Color(0xFF431A6B)),
+      ];
+
+  /// 2.6.0 genre tiles: big colour tiles, each opens a genre page.
+  List<Widget> _genreSection(Color primaryText) {
+    return <Widget>[
+      _sectionTitle(t('Browse by genre'), primaryText),
+      const SizedBox(height: 12),
+      SizedBox(
+        height: 76,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: _genreTiles.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (BuildContext context, int i) {
+            final (String, Color, Color) g = _genreTiles[i];
+            return PressScale(
+              child: GestureDetector(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (BuildContext context) => _GenrePage(
+                      genre: g.$1,
+                      anilist: widget.anilist,
+                      onOpenAnime: widget.onOpenAnime,
+                    ),
+                  ),
+                ),
+                child: Container(
+                  width: 150,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: <Color>[g.$2, g.$3],
+                    ),
+                  ),
+                  alignment: Alignment.bottomLeft,
+                  child: Text(
+                    t(g.$1),
+                    maxLines: 2,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      height: 1.1,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      const SizedBox(height: 24),
+    ];
   }
 
   @override
@@ -528,44 +920,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 },
               ),
-              // 2.1.0 (redesign): horizontal poster rows replace the
-              // old tab bar + grid — Trending, Popular, Top Rated,
-              // Newest — each with a bold title-case header.
-              for (final row in _rows) ...<Widget>[
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    t(row.$1),
-                    style: TextStyle(
-                      color: primaryText,
-                      fontSize: 19,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
+              // 2.6.0 Home order: My List, Top 10, Airing today,
+              // Trending, For you, Popular, Genres, Top Rated, Newest.
+              ..._myListSection(primaryText),
+              ..._top10Section(primaryText, accent),
+              ..._todaySection(primaryText, secondaryText, accent),
+              ..._posterRow(_rows[0].$1, _rows[0].$2, primaryText),
+              if (_forYou.isNotEmpty && _forYouTitle != null)
+                ..._posterRow(
+                  '${t('Because you watched')} $_forYouTitle',
+                  _forYou,
+                  primaryText,
+                  translate: false,
                 ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 212,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    scrollCacheExtent: const ScrollCacheExtent.pixels(400),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: row.$2.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: 10),
-                    itemBuilder: (BuildContext context, int index) {
-                      final Anime anime = row.$2[index];
-                      return SizedBox(
-                        width: 120,
-                        child: _GridCard(
-                          anime: anime,
-                          onTap: () => widget.onOpenAnime(anime),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 24),
-              ],
+              ..._posterRow(_rows[1].$1, _rows[1].$2, primaryText),
+              ..._genreSection(primaryText),
+              ..._posterRow(_rows[2].$1, _rows[2].$2, primaryText),
+              ..._posterRow(_rows[3].$1, _rows[3].$2, primaryText),
               // AIRING SOON (0.2.10): upcoming episodes for followed
               // titles, soonest first, with a live countdown. Same
               // header style as MOVIES; the bell asks the iOS
@@ -794,10 +1165,14 @@ class _HeroPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final String epBadge = anime.nextEpisode != null
         ? 'EP ${anime.nextEpisode} ${(anime.nextEpisodeIn ?? '').toUpperCase()}'
-        : 'EP ${anime.currentEpisode ?? anime.episodeCount}';
-    final String durationMin = mockEpisodes(anime).first.duration
-        .split(':')
-        .first;
+        : (anime.currentEpisode ?? anime.episodeCount) > 0
+        ? 'EP ${anime.currentEpisode ?? anime.episodeCount}'
+        : t('NEW');
+    // 2.6.0: live AniList titles may have no episode count yet
+    // (still airing) — never call .first on an empty list.
+    final List<Episode> eps = mockEpisodes(anime);
+    final String durationMin =
+        eps.isEmpty ? '24' : eps.first.duration.split(':').first;
     final String meta =
         'TV  •  ★ ${anime.rating.toStringAsFixed(1)}  •  $durationMin min';
     final String genrePill = anime.genres.take(3).join('  •  ');
@@ -1340,6 +1715,69 @@ class _AiringCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// 2.6.0: all popular titles of one genre (from the Home genre tiles).
+class _GenrePage extends StatefulWidget {
+  const _GenrePage({
+    required this.genre,
+    required this.anilist,
+    required this.onOpenAnime,
+  });
+
+  final String genre;
+  final AniListService anilist;
+  final ValueChanged<Anime> onOpenAnime;
+
+  @override
+  State<_GenrePage> createState() => _GenrePageState();
+}
+
+class _GenrePageState extends State<_GenrePage> {
+  List<Anime>? _items;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final List<Anime> got = await widget.anilist.fetchBrowse(
+      sort: 'POPULARITY_DESC',
+      filter: ',genre:"${widget.genre}"',
+      perPage: 45,
+    );
+    if (!mounted) return;
+    setState(() => _items = got);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Anime>? items = _items;
+    return Scaffold(
+      appBar: AppBar(title: Text(t(widget.genre))),
+      body: items == null
+          ? const Center(child: CircularProgressIndicator())
+          : items.isEmpty
+          ? Center(child: Text(t('Nothing here yet')))
+          : GridView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 10,
+                childAspectRatio: 0.56,
+              ),
+              itemCount: items.length,
+              itemBuilder: (BuildContext context, int i) => _GridCard(
+                anime: items[i],
+                onTap: () => widget.onOpenAnime(items[i]),
+              ),
+            ),
     );
   }
 }
