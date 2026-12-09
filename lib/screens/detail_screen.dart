@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../l10n.dart';
+import '../widgets/line_icon.dart';
 import '../widgets/motion.dart';
 import '../widgets/polish.dart';
 
@@ -1546,17 +1547,16 @@ class _DetailScreenState extends State<DetailScreen> {
                                   color: isDark
                                       ? AppTheme.cardDark
                                       : AppTheme.cardLight,
-                                  borderRadius: BorderRadius.circular(6),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isDark
+                                        ? const Color(0x1FFFFFFF)
+                                        : const Color(0x14000000),
+                                  ),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: <Widget>[
-                                    ReiconIcon(
-                                      Reicon.outline.download,
-                                      size: 18,
-                                      color: accent,
-                                    ),
-                                    const SizedBox(width: 8),
                                     Text(
                                       _store.preferredServer,
                                       style: TextStyle(
@@ -1566,9 +1566,10 @@ class _DetailScreenState extends State<DetailScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 6),
-                                    ReiconIcon(
-                                      Reicon.outline.chevronDown,
-                                      size: 16,
+                                    LineIcon(
+                                      'm6 9 6 6 6-6',
+                                      size: 14,
+                                      strokeWidth: 2.4,
                                       color: secondaryText,
                                     ),
                                   ],
@@ -1578,11 +1579,12 @@ class _DetailScreenState extends State<DetailScreen> {
                             const SizedBox(width: 8),
                             Container(
                               height: 40,
+                              padding: const EdgeInsets.all(3),
                               decoration: BoxDecoration(
                                 color: isDark
                                     ? AppTheme.cardDark
                                     : AppTheme.cardLight,
-                                borderRadius: BorderRadius.circular(6),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -1594,7 +1596,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                       child: AnimatedContainer(
                                         duration: AppMotion.enter,
                                         curve: AppMotion.enterCurve,
-                                        height: 40,
+                                        height: 34,
                                         alignment: Alignment.center,
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 12,
@@ -1604,7 +1606,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                               ? accent
                                               : Colors.transparent,
                                           borderRadius: BorderRadius.circular(
-                                            10,
+                                            8,
                                           ),
                                         ),
                                         child: Text(
@@ -1614,7 +1616,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                                 ? AppTheme.onAccent(accent)
                                                 : secondaryText,
                                             fontSize: 12,
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w900,
                                           ),
                                         ),
                                       ),
@@ -1653,10 +1655,13 @@ class _DetailScreenState extends State<DetailScreen> {
                                   : Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: <Widget>[
-                                        Icon(
-                                          Icons.check_circle_rounded,
-                                          size: 16,
-                                          color: AppTheme.success,
+                                        Container(
+                                          width: 8,
+                                          height: 8,
+                                          decoration: const BoxDecoration(
+                                            color: AppTheme.success,
+                                            shape: BoxShape.circle,
+                                          ),
                                         ),
                                         const SizedBox(width: 6),
                                         // 0.2.17: same as the Reconnecting

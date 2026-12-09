@@ -24,6 +24,7 @@ import '../services/miruro_resolver.dart';
 import '../services/torrent_service.dart';
 import '../settings_store.dart';
 import '../theme.dart';
+import '../widgets/line_icon.dart';
 import '../widgets/episode_card.dart';
 import '../widgets/motion.dart';
 import '../widgets/polish.dart';
@@ -4701,10 +4702,11 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                                     ),
                                   ),
                                   const SizedBox(width: 6),
-                                  Icon(
-                                    Icons.fast_forward_rounded,
+                                  LineIcon(
+                                    YoruIcons.skip,
                                     size: 18,
                                     color: accent,
+                                    filled: true,
                                   ),
                                 ],
                               ),
@@ -4729,11 +4731,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          _RoundButton(
-            icon: Icons.replay_10_rounded,
-            size: 48,
-            iconSize: 26,
-            accent: accent,
+          _SeekTenButton(
+            path: YoruIcons.replay,
             tooltip: tr('Back 10 seconds'),
             onTap: () => unawaited(_seekBy(-10, showFlash: true)),
           ),
@@ -4754,11 +4753,10 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   shape: BoxShape.circle,
                 ),
                 child: _RoundButton(
-                  icon: playing
-                      ? Icons.pause_rounded
-                      : Icons.play_arrow_rounded,
+                  svg: playing ? YoruIcons.pause : YoruIcons.play,
+                  svgFilled: true,
                   size: 72,
-                  iconSize: 40,
+                  iconSize: 36,
                   accent: AppTheme.onAccent(accent),
                   accentIcon: true,
                   tooltip: playing ? tr('Pause') : tr('Play'),
@@ -4768,11 +4766,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             },
           ),
           const SizedBox(width: 44),
-          _RoundButton(
-            icon: Icons.forward_10_rounded,
-            size: 48,
-            iconSize: 26,
-            accent: accent,
+          _SeekTenButton(
+            path: YoruIcons.forward,
             tooltip: tr('Forward 10 seconds'),
             onTap: () => unawaited(_seekBy(10, showFlash: true)),
           ),
@@ -4834,10 +4829,11 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
         child: Row(
           children: <Widget>[
             IconButton(
-              icon: const Icon(
-                Icons.arrow_back_rounded,
+              icon: const LineIcon(
+                YoruIcons.back,
                 color: Colors.white,
-                size: 26,
+                size: 24,
+                strokeWidth: 2.4,
               ),
               onPressed: () => Navigator.of(context).pop(),
             ),
@@ -4869,8 +4865,9 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white70,
+                        color: Color(0xB3FFFFFF),
                         fontSize: 13,
+                        fontWeight: FontWeight.w500,
                         shadows: <Shadow>[
                           Shadow(
                             color: Colors.black54,
@@ -4885,7 +4882,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               ),
             ),
             _RoundButton(
-              icon: Icons.list_rounded,
+              svg: YoruIcons.list,
               size: 40,
               iconSize: 22,
               accent: accent,
@@ -4894,7 +4891,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             ),
             const SizedBox(width: 8),
             _RoundButton(
-              icon: Icons.picture_in_picture_alt_rounded,
+              svg: YoruIcons.pip,
               size: 40,
               iconSize: 22,
               accent: accent,
@@ -4912,9 +4909,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             // when connected. While connecting the button is
             // disabled (the spinner lives in the button itself).
             _RoundButton(
-              icon: _casting
-                  ? Icons.cast_connected_rounded
-                  : Icons.cast_rounded,
+              svg: YoruIcons.cast,
               size: 40,
               iconSize: 22,
               accent: accent,
@@ -4975,6 +4970,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
+                        fontWeight: FontWeight.w600,
                         shadows: <Shadow>[
                           Shadow(
                             color: Colors.black54,
@@ -5022,6 +5018,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
+                        fontWeight: FontWeight.w600,
                         shadows: <Shadow>[
                           Shadow(
                             color: Colors.black54,
@@ -5046,59 +5043,59 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                     child: Row(
                       children: <Widget>[
                         _ControlChip(
-                          icon: Icons.closed_caption_rounded,
+                          path: YoruIcons.subtitles,
                           label: tr('Subtitles'),
                           accent: accent,
                           active: subtitlesOn,
                           onTap: _showSubtitlesPanel,
                         ),
                         _ControlChip(
-                          icon: Icons.graphic_eq_rounded,
+                          path: YoruIcons.audio,
                           label: tr('Audio'),
                           accent: accent,
                           onTap: _showAudioPanel,
                         ),
                         _ControlChip(
-                          icon: Icons.hd_rounded,
+                          path: YoruIcons.quality,
                           label: tr('Quality'),
                           accent: accent,
                           onTap: _showQualityPanel,
                         ),
                         _ControlChip(
-                          icon: Icons.dns_rounded,
+                          path: YoruIcons.server,
                           label: tr('Server'),
                           accent: accent,
                           onTap: _showSourcesPanel,
                         ),
                         _ControlChip(
-                          icon: Icons.speed_rounded,
+                          path: YoruIcons.speed,
                           label: rateLabel,
                           accent: accent,
                           active: _rate != 1.0,
                           onTap: _cycleSpeed,
                         ),
                         _ControlChip(
-                          icon: Icons.volume_up_rounded,
+                          path: YoruIcons.volume,
                           label: tr('Volume'),
                           accent: accent,
                           onTap: _showVolumeSheet,
                         ),
                         _ControlChip(
-                          icon: Icons.bedtime_rounded,
-                          label: tr('Sleep timer'),
+                          path: YoruIcons.timer,
+                          label: tr('Timer'),
                           accent: accent,
                           active: _sleepMode != _SleepMode.off,
                           onTap: _showSleepPanel,
                         ),
                         _ControlChip(
-                          icon: Icons.aspect_ratio_rounded,
+                          path: YoruIcons.aspect,
                           label: _aspectLabel,
                           accent: accent,
                           active: _videoFit != BoxFit.contain,
                           onTap: _cycleAspect,
                         ),
                         _ControlChip(
-                          icon: Icons.lock_rounded,
+                          path: YoruIcons.lock,
                           label: tr('Lock controls'),
                           accent: accent,
                           onTap: () {
@@ -5118,7 +5115,12 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       minimumSize: const Size(0, 40),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                     ),
-                    icon: const Icon(Icons.skip_next_rounded, size: 22),
+                    icon: const LineIcon(
+                      YoruIcons.next,
+                      size: 22,
+                      color: Colors.white,
+                      filled: true,
+                    ),
                     label: Text(
                       tr('Next episode'),
                       style: const TextStyle(
@@ -5153,18 +5155,61 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
 /// only the visible circle goes. The icon turns the Settings accent
 /// color when the control is active (e.g. subtitles on) — the player
 /// color follows the accent picker, never a hardcoded color.
+/// 2.4.0 (redesign): the ±10 s centre button — a circular arrow
+/// with "10" inside, as in the design.
+class _SeekTenButton extends StatelessWidget {
+  const _SeekTenButton({
+    required this.path,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final String path;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 32,
+        child: SizedBox(
+          width: 52,
+          height: 52,
+          child: Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              LineIcon(path, size: 36, color: Colors.white, strokeWidth: 1.8),
+              const Text(
+                '10',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// 2.3.0 (redesign): one labelled player control — icon + short
 /// label, accent when [active].
 class _ControlChip extends StatelessWidget {
   const _ControlChip({
-    required this.icon,
+    required this.path,
     required this.label,
     required this.accent,
     required this.onTap,
     this.active = false,
   });
 
-  final IconData icon;
+  final String path;
   final String label;
   final Color accent;
   final VoidCallback? onTap;
@@ -5181,7 +5226,7 @@ class _ControlChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(icon, size: 20, color: color),
+            LineIcon(path, size: 20, color: color),
             const SizedBox(width: 6),
             Text(
               label,
@@ -5201,6 +5246,8 @@ class _ControlChip extends StatelessWidget {
 class _RoundButton extends StatelessWidget {
   const _RoundButton({
     this.icon,
+    this.svg,
+    this.svgFilled = false,
     this.label,
     required this.size,
     this.iconSize = 22,
@@ -5214,6 +5261,10 @@ class _RoundButton extends StatelessWidget {
   });
 
   final IconData? icon;
+
+  /// 2.4.0: [LineIcon] path data; drawn instead of [icon] when set.
+  final String? svg;
+  final bool svgFilled;
   final String? label;
   final double size;
   final double iconSize;
@@ -5257,6 +5308,13 @@ class _RoundButton extends StatelessWidget {
                     ),
                   ],
                 ),
+              )
+            : svg != null
+            ? LineIcon(
+                svg!,
+                size: iconSize,
+                color: iconColor,
+                filled: svgFilled,
               )
             : _ShadowIcon(icon: icon!, size: iconSize, color: iconColor),
       ),
