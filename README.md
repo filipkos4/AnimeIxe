@@ -1,69 +1,93 @@
-# AniBee
+<p align="center">
+  <img src="assets/logo.jpg" width="128" height="128" alt="Yoru ikona">
+</p>
 
-Personal iOS-only anime app. Miruro-linked, AniList-powered. Not for
-distribution — built for one user, sideloaded with ESign.
+<h1 align="center">Yoru</h1>
 
-- **Home**: hero banner, Continue Watching, Trending, Top Airing.
-- **Detail**: banner plays the **trailer preview inline via libmpv**
-  (media_kit); a button on the side of the banner (or tapping the banner)
-  opens the same player full-screen. Server picker sits **above** the
-  synopsis. Episodes list with per-episode download buttons.
-- **Collection**: My List (saved) + Continue Watching.
-- **Search**: title search + genre chips.
-- **Settings**: Accounts (AniList + MyAnimeList), Appearance (theme
-  Dark/Light/System + accent color chooser), Player settings (subtitles:
-  font/size/color/background/position/delay, double-tap seek, gestures,
-  speed, hardware decoding), Skip Intro (AniSkip), Servers (preferred
-  server, fallback providers, Sources list with reorder), Downloads
-  (quality, Wi-Fi only), Debrid (TorBox + Real-Debrid API keys),
-  App Lock (4-digit PIN + Face ID).
+<p align="center">
+  Osobna anime aplikacija za iPhone — crna, narančasta, brza.<br>
+  <sub>夜 (yoru) = noć</sub>
+</p>
 
-Design: Frost Glass style, dark mode default, **solid** dark cards in dark
-mode (no glassy panels), liquid glass **only** on the bottom navigation
-pill. Display name **AniBee**, bundle id `com.toji.anibee`. The in-app
-logo loads from `https://raw.githubusercontent.com/sezkc16/anibee/main/assets/logo.jpg`
-with the bundled `assets/logo.jpg` as fallback (home-screen icon stays
-bundled — iOS rule).
+---
 
-## Milestone 1 (this build)
+## Što je Yoru
 
-UI shell + navigation + settings state + inline trailer player, on mock
-data. Services (Miruro on-device resolve, AniList GraphQL, AniSkip,
-MyAnimeList) are stubbed in `lib/services/stubs.dart`. The trailer is the
-public Big Buck Bunny sample (`kPlaceholderTrailerUrl`) so the inline /
-full-player flow is testable; milestone 2 replaces it with the real
-trailer resolver and episode streams.
+Yoru je moja osobna iOS aplikacija za gledanje animea, napravljena na
+temelju [AniBee](https://github.com/sezkc16/anibee) aplikacije (autor
+Toji) i potpuno redizajnirana. Podaci o animeima dolaze s
+[AniList](https://anilist.co), a epizode se puštaju online ili preko
+torrenta.
 
-## Build
+Nije za distribuciju — gradim je za sebe i instaliram preko Feathera /
+ESigna.
 
-Push to `main` → GitHub Actions builds the unsigned IPA
-(`.github/workflows/ios.yml`, Flutter 3.47.7, Xcode latest-stable).
-Sign the IPA with ESign and install.
+## Mogućnosti
 
-## Remote fix system (M1)
+**Početna**
+- Velik banner s animeima u trendu i gumbom **GLEDAJ**
+- Nastavi gledati, Moja lista, **Top 10 danas** s velikim brojevima
+- **Danas izlazi** — epizode koje izlaze danas, s točnim vremenom
+- **Jer si gledao…** — preporuke prema onome što gledaš
+- U trendu, Popularno, Najbolje ocijenjeno, Najnovije, Filmovi — uživo s AniList-a
+- Ilustrirani **žanrovi**
 
-Provider definitions (domains, endpoints, mirrors) live in ONE public JSON:
-`https://raw.githubusercontent.com/sezkc16/anibee-config/main/providers.json`
-(repo: `sezkc16/anibee-config`, public — the app repo is private, so its
-raw URL would 404 without auth).
+**Pretraga**
+- Sve / Serije / Filmovi, filteri Godina · Status · Format, žanrovi
+- Čist popis rezultata s posterom, ocjenom i brojem epizoda
 
-- The app fetches it on launch (5 s timeout), caches the last-good copy,
-  and falls back to the bundled `assets/providers.json` when offline.
-- `lib/services/provider_config.dart` — loader, mirror rotation
-  (next Miruro mirror on failure), provider fallback (Miruro down → next
-  enabled provider). Settings > About shows `Provider config vN • remote|cached|bundled`.
-- **One JSON fix updates every install:** domain/endpoint change → edit
-  `providers.json`, bump `version`, every AniBee install picks it up on
-  next launch, no app update. Big changes (redesign, stricter Cloudflare)
-  still need an app update.
+**Stranica animea**
+- Velik naslov, gumb **GLEDAJ**, sezone
+- Epizode kao kartice sa slikom (ili kućice s brojevima), SUB / DUB
+- Kartica **Torrenti** za gledanje dok se preuzima
 
-## Episode list (M1)
+**Player** (libmpv)
+- Velik narančasti gumb za pauzu, ±10 s, **Preskoči intro** (AniSkip)
+- Titlovi, Zvuk, Kvaliteta, Server, brzina, glasnoća, timer za spavanje
+- Slika u slici, Chromecast, automatski sljedeća epizoda
 
-- Long anime (> 24 episodes): 5-column NUMBER grid (AniWaves style) —
-  Sub & Dub filter, range dropdown (001-100, 101-200...), "Find number"
-  search, grid/list toggle. See `lib/widgets/episode_list.dart`.
-- Short anime: Miruro-style CARDS — thumbnail with "EP n" badge, title,
-  2-line synopsis, date, subtitle icon; sort, watched/eye toggle, grid
-  toggle; next-episode countdown bar at the bottom when ongoing.
-- Sources stay plain default order (Miruro, AniKoto, AllAnime...),
-  user-reorderable — no episode-count ranking.
+**Ostalo**
+- Jezik: **Hrvatski** / English / Automatski
+- Preuzimanje epizoda za gledanje bez interneta
+- AniList i MyAnimeList sinkronizacija, TorBox / Real-Debrid
+- Zaključavanje aplikacije (PIN + Face ID)
+- Uvoz sigurnosnih kopija iz AniBee
+
+## Instalacija
+
+1. Otvori **[Releases](../../releases/latest)** i preuzmi
+   `Yoru-<verzija>-unsigned.ipa`.
+2. Otvori je u **Featheru** ili **ESignu**, potpiši i instaliraj.
+3. Yoru se instalira pored originalnog AniBee (bundle ID
+   `com.filipkos.yoru`). Podatke prebaciš preko *Export backup* u AniBee
+   → *Postavke → Uvezi kopiju* u Yoruu.
+
+## Build na Macu
+
+Treba: Xcode, Flutter 3.47.7, Go, CocoaPods.
+
+```bash
+git checkout -- . && git pull && ./build_ipa_mac.sh
+```
+
+Rezultat: `Yoru-<verzija>-unsigned.ipa` u mapi projekta.
+
+Objava novog izdanja na GitHub (treba `gh`: `brew install gh && gh auth login`):
+
+```bash
+./release_mac.sh
+```
+
+## Dizajn
+
+- Pozadina potpuno crna, kartice `#141519` / `#23252B`, naglasak `#F47521`
+- Font **Inter**, oštri kutovi, vlastite linijske ikone
+- Upute za AI alate (Claude Code, Codex): [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md)
+
+## Zasluge
+
+- Originalna aplikacija: **AniBee** — Toji ([sezkc16/anibee](https://github.com/sezkc16/anibee))
+- Podaci: [AniList](https://anilist.co) · preskakanje uvoda: [AniSkip](https://aniskip.com)
+- Player: [media_kit](https://github.com/media-kit/media-kit) (libmpv)
+- Torrent engine: [anacrolix/torrent](https://github.com/anacrolix/torrent)
+- Font: [Inter](https://rsms.me/inter/) (SIL Open Font License)
