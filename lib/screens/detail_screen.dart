@@ -1470,40 +1470,47 @@ class _DetailScreenState extends State<DetailScreen> {
           // Streaming | Torrent Stream, side by side below the
           // synopsis. Banner/title/PLAY/genres/synopsis stay
           // fixed above; only the tab content swaps.
+          // 2.3.0 (redesign): underline tabs instead of the old
+          // filled segmented control.
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-            child: Container(
-              padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+            child: DecoratedBox(
               decoration: BoxDecoration(
-                color: isDark ? AppTheme.cardDark : AppTheme.cardLight,
-                borderRadius: BorderRadius.circular(6),
+                border: Border(
+                  bottom: BorderSide(color: Theme.of(context).dividerColor),
+                ),
               ),
               child: Row(
                 children: <Widget>[
                   for (int tab = 0; tab < 2; tab++)
-                    Expanded(
+                    Padding(
+                      padding: const EdgeInsets.only(right: 24),
                       child: InkWell(
                         onTap: () => setState(() => _detailTab = tab),
-                        borderRadius: BorderRadius.circular(6),
                         child: AnimatedContainer(
                           duration: AppMotion.enter,
                           curve: AppMotion.enterCurve,
-                          padding: const EdgeInsets.symmetric(vertical: 11),
+                          padding: const EdgeInsets.only(top: 6, bottom: 10),
                           decoration: BoxDecoration(
-                            color: _detailTab == tab
-                                ? accent
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(6),
+                            border: Border(
+                              bottom: BorderSide(
+                                color: _detailTab == tab
+                                    ? accent
+                                    : Colors.transparent,
+                                width: 3,
+                              ),
+                            ),
                           ),
                           child: Text(
-                            tab == 0 ? 'Online Streaming' : 'Torrent Stream',
-                            textAlign: TextAlign.center,
+                            tab == 0 ? tr('Episodes') : tr('Torrents'),
                             style: TextStyle(
                               color: _detailTab == tab
-                                  ? AppTheme.onAccent(accent)
+                                  ? primaryText
                                   : secondaryText,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                              fontWeight: _detailTab == tab
+                                  ? FontWeight.w900
+                                  : FontWeight.w700,
                             ),
                           ),
                         ),

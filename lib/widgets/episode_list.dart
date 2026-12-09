@@ -303,7 +303,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 color: card,
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -369,7 +369,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -472,19 +472,19 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                   vertical: 11,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(
                     color: isDark ? AppTheme.trackDark : AppTheme.trackLight,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide(
                     color: Theme.of(context).colorScheme.primary,
                   ),
@@ -633,9 +633,9 @@ class _EpisodeSectionState extends State<EpisodeSection> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 5,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 1.6,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 1.35,
       ),
       itemCount: eps.length,
       itemBuilder: (BuildContext context, int i) {
@@ -657,13 +657,24 @@ class _EpisodeSectionState extends State<EpisodeSection> {
             widget.onPlay(ep);
           },
           onLongPress: () => _showEpisodeOptions(ep),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
+          // 2.3.0 (redesign): outlined cells; watched ones are dimmed
+          // with an accent underline, the current one is filled.
           child: AnimatedContainer(
             duration: AppMotion.enter,
             curve: AppMotion.enterCurve,
             decoration: BoxDecoration(
-              color: highlighted ? accent : card,
-              borderRadius: BorderRadius.circular(8),
+              color: highlighted
+                  ? accent
+                  : (watched ? card.withValues(alpha: 0.5) : card),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: highlighted
+                    ? accent
+                    : (isDark
+                          ? const Color(0x1FFFFFFF)
+                          : const Color(0x14000000)),
+              ),
             ),
             child: Stack(
               children: <Widget>[
@@ -674,11 +685,24 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                       color: highlighted
                           ? AppTheme.onAccent(accent)
                           : (watched ? secondaryText : primaryText),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
+                if (watched && !highlighted)
+                  Positioned(
+                    left: 14,
+                    right: 14,
+                    bottom: 6,
+                    child: Container(
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: accent,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
                 if (completed)
                   Positioned(
                     top: 3,
@@ -763,7 +787,7 @@ class _ControlButton extends StatelessWidget {
       message: tooltip,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(10),
         child: AnimatedContainer(
           duration: AppMotion.enter,
           curve: AppMotion.enterCurve,
@@ -771,7 +795,7 @@ class _ControlButton extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: card,
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(10),
             border: active ? Border.all(color: accent, width: 1.5) : null,
           ),
           child: Icon(
@@ -815,12 +839,12 @@ class _RangeBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(10),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -854,7 +878,7 @@ class _DropdownBox extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
       decoration: BoxDecoration(
         color: card,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: child,
     );

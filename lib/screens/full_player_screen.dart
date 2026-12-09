@@ -4585,6 +4585,27 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
     return RepaintBoundary(
       child: Stack(
         children: <Widget>[
+          // 2.3.0 (redesign): soft top + bottom scrim so the controls
+          // read on any frame without per-glyph shadows.
+          const Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color(0xB3000000),
+                      Color(0x00000000),
+                      Color(0x00000000),
+                      Color(0xD9000000),
+                    ],
+                    stops: <double>[0.0, 0.28, 0.55, 1.0],
+                  ),
+                ),
+              ),
+            ),
+          ),
           Positioned(top: 0, left: 0, right: 0, child: _buildTopBar(accent)),
           // Exact vertical center of the screen.
           Center(child: _buildCenterControls(accent)),
@@ -4658,17 +4679,34 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                                 _pokeControls();
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: accent,
-                                foregroundColor: AppTheme.onAccent(accent),
+                                backgroundColor: const Color(0xCC141519),
+                                foregroundColor: Colors.white,
+                                minimumSize: const Size(0, 44),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                ),
+                                side: const BorderSide(color: Colors.white24),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(10),
                                 ),
                               ),
-                              child: Text(
-                                skipLabel,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Text(
+                                    tr(skipLabel).toUpperCase(),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.6,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    Icons.fast_forward_rounded,
+                                    size: 18,
+                                    color: accent,
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -4815,8 +4853,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
                         shadows: <Shadow>[
                           Shadow(
                             color: Colors.black54,
@@ -4827,7 +4865,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       ),
                     ),
                     Text(
-                      'Episode ${_currentEpisode.number} · ${_currentEpisode.title}',
+                      '${tr('Episode')} ${_currentEpisode.number} · ${_currentEpisode.title}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -4952,9 +4990,9 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                           activeTrackColor: accent,
                           inactiveTrackColor: Colors.white24,
                           thumbColor: accent,
-                          trackHeight: 3,
+                          trackHeight: 4,
                           thumbShape: const RoundSliderThumbShape(
-                            enabledThumbRadius: 6,
+                            enabledThumbRadius: 7,
                           ),
                           overlayShape: const RoundSliderOverlayShape(
                             overlayRadius: 12,
@@ -4997,106 +5035,99 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 );
               },
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
+            // 2.3.0 (redesign): labelled controls instead of a strip
+            // of tiny round icons; Next Episode stands apart on the right.
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
               children: <Widget>[
-                _RoundButton(
-                  icon: Icons.closed_caption_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  active: subtitlesOn,
-                  tooltip: tr('Subtitles'),
-                  onTap: _showSubtitlesPanel,
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: <Widget>[
+                        _ControlChip(
+                          icon: Icons.closed_caption_rounded,
+                          label: tr('Subtitles'),
+                          accent: accent,
+                          active: subtitlesOn,
+                          onTap: _showSubtitlesPanel,
+                        ),
+                        _ControlChip(
+                          icon: Icons.graphic_eq_rounded,
+                          label: tr('Audio'),
+                          accent: accent,
+                          onTap: _showAudioPanel,
+                        ),
+                        _ControlChip(
+                          icon: Icons.hd_rounded,
+                          label: tr('Quality'),
+                          accent: accent,
+                          onTap: _showQualityPanel,
+                        ),
+                        _ControlChip(
+                          icon: Icons.dns_rounded,
+                          label: tr('Server'),
+                          accent: accent,
+                          onTap: _showSourcesPanel,
+                        ),
+                        _ControlChip(
+                          icon: Icons.speed_rounded,
+                          label: rateLabel,
+                          accent: accent,
+                          active: _rate != 1.0,
+                          onTap: _cycleSpeed,
+                        ),
+                        _ControlChip(
+                          icon: Icons.volume_up_rounded,
+                          label: tr('Volume'),
+                          accent: accent,
+                          onTap: _showVolumeSheet,
+                        ),
+                        _ControlChip(
+                          icon: Icons.bedtime_rounded,
+                          label: tr('Sleep timer'),
+                          accent: accent,
+                          active: _sleepMode != _SleepMode.off,
+                          onTap: _showSleepPanel,
+                        ),
+                        _ControlChip(
+                          icon: Icons.aspect_ratio_rounded,
+                          label: _aspectLabel,
+                          accent: accent,
+                          active: _videoFit != BoxFit.contain,
+                          onTap: _cycleAspect,
+                        ),
+                        _ControlChip(
+                          icon: Icons.lock_rounded,
+                          label: tr('Lock controls'),
+                          accent: accent,
+                          onTap: () {
+                            setState(() => _controlsLocked = true);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.music_note_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  tooltip: tr('Audio'),
-                  onTap: _showAudioPanel,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.storage_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  tooltip: tr('Server'),
-                  onTap: _showSourcesPanel,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.tune_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  tooltip: tr('Quality'),
-                  onTap: _showQualityPanel,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.volume_up_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  tooltip: tr('Volume'),
-                  onTap: _showVolumeSheet,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  label: rateLabel,
-                  size: 32,
-                  accent: accent,
-                  tooltip: tr('Playback speed'),
-                  onTap: _cycleSpeed,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.lock_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  tooltip: tr('Lock controls'),
-                  onTap: () {
-                    setState(() => _controlsLocked = true);
-                  },
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.bedtime_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  active: _sleepMode != _SleepMode.off,
-                  tooltip: tr('Sleep timer'),
-                  onTap: _showSleepPanel,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.aspect_ratio_rounded,
-                  size: 32,
-                  iconSize: 17,
-                  accent: accent,
-                  active: _videoFit != BoxFit.contain,
-                  tooltip: 'Aspect ratio ($_aspectLabel)',
-                  onTap: _cycleAspect,
-                ),
-                const SizedBox(width: 4),
-                _RoundButton(
-                  icon: Icons.skip_next_rounded,
-                  size: 32,
-                  iconSize: 19,
-                  accent: accent,
-                  tooltip: tr('Next episode'),
-                  enabled: _nextEpisode != null,
-                  onTap: _nextEpisode == null
-                      ? null
-                      : () => _selectEpisode(_nextEpisode!),
-                ),
+                if (_nextEpisode != null) ...<Widget>[
+                  const SizedBox(width: 8),
+                  TextButton.icon(
+                    onPressed: () => _selectEpisode(_nextEpisode!),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(0, 40),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                    ),
+                    icon: const Icon(Icons.skip_next_rounded, size: 22),
+                    label: Text(
+                      tr('Next episode'),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ],
@@ -5122,6 +5153,51 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
 /// only the visible circle goes. The icon turns the Settings accent
 /// color when the control is active (e.g. subtitles on) — the player
 /// color follows the accent picker, never a hardcoded color.
+/// 2.3.0 (redesign): one labelled player control — icon + short
+/// label, accent when [active].
+class _ControlChip extends StatelessWidget {
+  const _ControlChip({
+    required this.icon,
+    required this.label,
+    required this.accent,
+    required this.onTap,
+    this.active = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color accent;
+  final VoidCallback? onTap;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = active ? accent : Colors.white;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(icon, size: 20, color: color),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _RoundButton extends StatelessWidget {
   const _RoundButton({
     this.icon,
