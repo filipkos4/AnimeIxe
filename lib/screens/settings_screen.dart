@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import '../l10n.dart';
 import '../widgets/motion.dart';
 
 import 'package:file_picker/file_picker.dart';
@@ -163,17 +164,40 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'APPEARANCE',
+                  title: t('APPEARANCE'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'Theme',
+                      title: t('Language'),
+                      leading: _icon(Reicon.outline.globe, context),
+                      trailing: Text(
+                        t(
+                          L10n.choices
+                              .firstWhere(
+                                (c) =>
+                                    c.$1 == store.appLanguage,
+                                orElse: () => L10n.choices.first,
+                              )
+                              .$2,
+                        ),
+                        style: TextStyle(
+                          color: primaryText,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      showChevron: true,
+                      onTap: () => _pickLanguage(context),
+                    ),
+                    const SettingsDivider(),
+                    SettingsTile(
+                      title: t('Theme'),
                       leading: _icon(Reicon.outline.moon, context),
                       trailing: Text(
-                        switch (store.themeMode) {
+                        t(switch (store.themeMode) {
                           ThemeMode.dark => 'Dark',
                           ThemeMode.light => 'Light',
                           ThemeMode.system => 'System',
-                        },
+                        }),
                         style: TextStyle(
                           color: primaryText,
                           fontSize: 14,
@@ -185,7 +209,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Accent color',
+                      title: t('Accent color'),
                       leading: _icon(Reicon.outline.palette, context),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -836,25 +860,47 @@ class SettingsScreen extends StatelessWidget {
     }
   }
 
+  Future<void> _pickLanguage(BuildContext context) async {
+    final String? picked = await showPremiumPicker<String>(
+      context: context,
+      title: t('Language'),
+      subtitle: t('The app restarts on the Home screen in the new language.'),
+      selected: store.appLanguage,
+      options: <PremiumPickerOption<String>>[
+        for (final c in L10n.choices)
+          PremiumPickerOption<String>(
+            value: c.$1,
+            label: t(c.$2),
+            icon: c.$1 == 'auto'
+                ? Icons.phone_iphone_rounded
+                : Icons.translate_rounded,
+          ),
+      ],
+    );
+    if (picked != null && picked != store.appLanguage) {
+      await store.setAppLanguage(picked);
+    }
+  }
+
   Future<void> _pickTheme(BuildContext context) async {
     final ThemeMode? picked = await showPremiumPicker<ThemeMode>(
       context: context,
-      title: 'Theme',
+      title: t('Theme'),
       selected: store.themeMode,
-      options: const <PremiumPickerOption<ThemeMode>>[
+      options: <PremiumPickerOption<ThemeMode>>[
         PremiumPickerOption(
           value: ThemeMode.dark,
-          label: 'Dark',
+          label: t('Dark'),
           icon: Icons.dark_mode_rounded,
         ),
         PremiumPickerOption(
           value: ThemeMode.light,
-          label: 'Light',
+          label: t('Light'),
           icon: Icons.light_mode_rounded,
         ),
         PremiumPickerOption(
           value: ThemeMode.system,
-          label: 'System',
+          label: t('System'),
           icon: Icons.devices_rounded,
         ),
       ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:reicon_flutter/reicon_flutter.dart';
 
+import '../l10n.dart';
 import '../models.dart';
 import '../services/airing_notifications.dart';
 import '../services/airing_service.dart';
@@ -192,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!widget.store.anilistConnected) {
       TopNotification.show(
         context,
-        'Connect AniList to get airing alerts',
+        t('Connect AniList to get airing alerts'),
         neutral: true,
       );
       return;
@@ -205,13 +206,13 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       TopNotification.show(
         context,
-        'Airing alerts on — 15 min before each episode',
+        t('Airing alerts on — 15 min before each episode'),
         success: true,
       );
     } else {
       TopNotification.show(
         context,
-        'Notifications are off — enable them in iOS Settings',
+        t('Notifications are off — enable them in iOS Settings'),
         neutral: true,
       );
     }
@@ -284,20 +285,20 @@ class _HomeScreenState extends State<HomeScreen> {
         // Theme dialog (0.2.39): was hardcoded dark + white text,
         // which clashed in light mode.
         return AlertDialog(
-          title: const Text('Clear Continue Watching?'),
-          content: const Text(
-            'This removes all your saved watch progress from the Home row.',
+          title: Text(t('Clear Continue Watching?')),
+          content: Text(
+            t('This removes all your saved watch progress from the Home row.'),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: Text(t('Cancel')),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text(
-                'Clear All',
-                style: TextStyle(
+              child: Text(
+                t('Clear All'),
+                style: const TextStyle(
                   color: Colors.redAccent,
                   fontWeight: FontWeight.w700,
                 ),
@@ -326,18 +327,18 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       title: anime.title,
       selected: current,
-      options: const <PremiumPickerOption<String>>[
+      options: <PremiumPickerOption<String>>[
         // 0.2.34: open the Detail screen (episode list) without
         // playing — tapping a Continue Watching card resumes
         // playback, so this is the only way to reach the list
         // from Continue Watching.
-        PremiumPickerOption(value: _openAnime, label: 'Open Anime'),
-        PremiumPickerOption(value: 'watching', label: 'Move to Watching'),
-        PremiumPickerOption(value: 'finished', label: 'Move to Finished'),
-        PremiumPickerOption(value: 'plan', label: 'Move to To Be Watched'),
+        PremiumPickerOption(value: _openAnime, label: t('Open Anime')),
+        PremiumPickerOption(value: 'watching', label: t('Move to Watching')),
+        PremiumPickerOption(value: 'finished', label: t('Move to Finished')),
+        PremiumPickerOption(value: 'plan', label: t('Move to To Be Watched')),
         PremiumPickerOption(
           value: '',
-          label: 'Remove from list',
+          label: t('Remove from list'),
           destructive: true,
         ),
         // 0.2.17: per-item removal from Continue Watching. Until
@@ -348,7 +349,7 @@ class _HomeScreenState extends State<HomeScreen> {
         // the row immediately and stays gone after a restart.
         PremiumPickerOption(
           value: _removeFromContinueWatching,
-          label: 'Remove from Continue Watching',
+          label: t('Remove from Continue Watching'),
           destructive: true,
         ),
       ],
@@ -423,13 +424,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   size: 24,
                   color: secondaryText,
                 ),
-                tooltip: 'Notifications',
+                tooltip: t('Notifications'),
                 onPressed: () {
                   // 0.2.9: an empty state is not a warning — neutral
                   // banner (grey info icon), never the yellow error.
                   TopNotification.show(
                     context,
-                    'No notifications yet',
+                    t('No notifications yet'),
                     neutral: true,
                   );
                 },
@@ -461,11 +462,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: selected ? accent : card,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    genre,
+                    t(genre),
                     style: TextStyle(
                       color: selected
                           ? AppTheme.onAccent(accent)
@@ -555,22 +556,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Row(
                           children: <Widget>[
-                            Container(
-                              width: 4,
-                              height: 18,
-                              decoration: BoxDecoration(
-                                color: accent,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
                             Text(
-                              'CONTINUE WATCHING',
+                              t('Continue Watching'),
                               style: TextStyle(
                                 color: primaryText,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.5,
+                                fontSize: 19,
+                                fontWeight: FontWeight.w900,
                               ),
                             ),
                             const Spacer(),
@@ -581,8 +572,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 size: 18,
                                 color: Colors.redAccent,
                               ),
-                              label: const Text(
-                                'Clear All',
+                              label: Text(
+                                t('Clear All'),
                                 style: TextStyle(
                                   color: Colors.redAccent,
                                   fontSize: 13,
@@ -645,7 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                _tabs[i],
+                                t(_tabs[i]),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -672,9 +663,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         key: ValueKey<String>('empty-$_tab-$_genre'),
                         compact: true,
                         icon: Icons.movie_filter_outlined,
-                        title: 'No $_genre titles here yet',
+                        title: t('Nothing here yet'),
                         body:
-                            'Try another genre — there is nothing here yet.',
+                            t('Try another genre — there is nothing here yet.'),
                       )
                     : Padding(
                         key: ValueKey<String>('grid-$_tab-$_genre'),
@@ -712,22 +703,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Row(
                     children: <Widget>[
-                      Container(
-                        width: 4,
-                        height: 18,
-                        decoration: BoxDecoration(
-                          color: accent,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
                       Text(
-                        'AIRING SOON',
+                        t('Airing Soon'),
                         style: TextStyle(
                           color: primaryText,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.5,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
                       const Spacer(),
@@ -737,7 +718,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           size: 20,
                           color: secondaryText,
                         ),
-                        tooltip: 'Airing alerts',
+                        tooltip: t('Airing alerts'),
                         onPressed: _onAiringBell,
                       ),
                     ],
@@ -813,22 +794,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   children: <Widget>[
-                    Container(
-                      width: 4,
-                      height: 18,
-                      decoration: BoxDecoration(
-                        color: accent,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
                     Text(
-                      'MOVIES',
+                      t('Movies'),
                       style: TextStyle(
                         color: primaryText,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5,
+                        fontSize: 19,
+                        fontWeight: FontWeight.w900,
                       ),
                     ),
                   ],
@@ -968,7 +939,7 @@ class _HeroPage extends StatelessWidget {
                         color: onAccent,
                       ),
                       label: Text(
-                        'START WATCHING',
+                        t('START WATCHING'),
                         style: TextStyle(
                           color: onAccent,
                           fontWeight: FontWeight.w900,
@@ -1051,9 +1022,9 @@ class _ContinueWatchingCard extends StatelessWidget {
 
   String _left(int minutesLeft) {
     if (minutesLeft >= 60) {
-      return '${minutesLeft ~/ 60}h ${minutesLeft % 60}m left';
+      return '${minutesLeft ~/ 60}h ${minutesLeft % 60}m ${t('left')}';
     }
-    return '${minutesLeft}m left';
+    return '${minutesLeft}m ${t('left')}';
   }
 
   @override
@@ -1136,7 +1107,7 @@ class _ContinueWatchingCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Episode ${entry.episode} · Resume · ${_left(entry.minutesLeft)}',
+                              '${t('Episode')} ${entry.episode} · ${t('Resume')} · ${_left(entry.minutesLeft)}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

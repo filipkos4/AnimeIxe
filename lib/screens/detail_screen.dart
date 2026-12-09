@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../l10n.dart';
 import '../widgets/motion.dart';
 import '../widgets/polish.dart';
 
@@ -1341,7 +1342,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     color: AppTheme.onAccent(accent),
                   ),
                   label: Text(
-                    'START WATCHING',
+                    t('START WATCHING'),
                     style: TextStyle(
                       color: AppTheme.onAccent(accent),
                       fontSize: 15,
@@ -1380,7 +1381,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           borderRadius: BorderRadius.circular(3),
                         ),
                         child: Text(
-                          g.toUpperCase(),
+                          t(g).toUpperCase(),
                           style: TextStyle(
                             color: secondaryText,
                             fontSize: 11,

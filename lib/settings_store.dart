@@ -328,6 +328,9 @@ class SettingsStore extends ChangeNotifier {
   ThemeMode themeMode = ThemeMode.dark;
   int accentIndex = 0;
 
+  /// 1.3.0 app language: 'auto' (iPhone language) | 'hr' | 'en'.
+  String appLanguage = 'auto';
+
   /// Bottom nav pill style: 'glass' (Liquid Glass, default) or 'blurry'
   /// (frosted blur). Applied to the nav pill immediately on change.
   String navStyle = 'blurry';
@@ -552,6 +555,7 @@ class SettingsStore extends ChangeNotifier {
       _ => ThemeMode.dark,
     };
     accentIndex = _prefs.getInt('accent_index') ?? 0;
+    appLanguage = _prefs.getString('app_language') ?? 'auto';
     navStyle = _prefs.getString('nav_style') ?? 'blurry';
     subFont = _prefs.getString('sub_font') ?? 'Inter Semibold';
     subSize = _prefs.getDouble('sub_size') ?? 18;
@@ -867,6 +871,12 @@ class SettingsStore extends ChangeNotifier {
       ThemeMode.system => 'system',
       ThemeMode.dark => 'dark',
     });
+    notifyListeners();
+  }
+
+  Future<void> setAppLanguage(String language) async {
+    appLanguage = language;
+    await _save('app_language', language);
     notifyListeners();
   }
 

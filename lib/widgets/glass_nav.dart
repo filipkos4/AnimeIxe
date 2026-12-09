@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:liquid_glass_bottom_nav/liquid_glass_bottom_nav.dart';
 import 'package:reicon_flutter/reicon_flutter.dart';
 
+import '../l10n.dart';
 import '../theme.dart';
 import 'motion.dart';
 import 'reicon_icon.dart';
@@ -160,7 +161,7 @@ class GlassNavBar extends StatelessWidget {
         for (int i = 0; i < _items.length; i++)
           LiquidGlassNavItem(
             id: _items[i].label,
-            label: _items[i].label,
+            label: t(_items[i].label),
             // No explicit colour — ReiconIcon falls back to the
             // package's IconTheme, so the package drives the
             // active (accent) / inactive colours. Selected tab
@@ -407,7 +408,7 @@ class _NavButton extends StatelessWidget {
                   fontSize: 10,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
-                child: Text(item.label),
+                child: Text(t(item.label)),
               ),
             ],
           ],

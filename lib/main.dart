@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 
 import 'app_shell.dart';
+import 'l10n.dart';
 import 'screens/lock_screen.dart';
 import 'services/app_services.dart';
 import 'services/error_log.dart';
@@ -108,6 +109,7 @@ class AniBeeApp extends StatefulWidget {
 class _AniBeeAppState extends State<AniBeeApp> {
   late int _accentIndex = widget.store.accentIndex;
   late ThemeMode _themeMode = widget.store.themeMode;
+  late String _language = widget.store.appLanguage;
 
   @override
   void initState() {
@@ -127,10 +129,12 @@ class _AniBeeAppState extends State<AniBeeApp> {
   /// store notify — download progress ticks included.
   void _onStoreChanged() {
     if (widget.store.accentIndex != _accentIndex ||
-        widget.store.themeMode != _themeMode) {
+        widget.store.themeMode != _themeMode ||
+        widget.store.appLanguage != _language) {
       setState(() {
         _accentIndex = widget.store.accentIndex;
         _themeMode = widget.store.themeMode;
+        _language = widget.store.appLanguage;
       });
     }
   }
@@ -138,16 +142,22 @@ class _AniBeeAppState extends State<AniBeeApp> {
   @override
   Widget build(BuildContext context) {
     final Color accent = kAccentOptions[_accentIndex].color;
+    // 1.3.0: apply the language before building; the KeyedSubtree
+    // below rebuilds every screen (fresh from Home) when it changes.
+    L10n.apply(_language);
     return MaterialApp(
       title: 'AniBee',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(accent),
       darkTheme: AppTheme.dark(accent),
       themeMode: _themeMode,
-      home: _RootGate(
-        store: widget.store,
-        configService: widget.configService,
-        services: widget.services,
+      home: KeyedSubtree(
+        key: ValueKey<String>('lang-${L10n.code}'),
+        child: _RootGate(
+          store: widget.store,
+          configService: widget.configService,
+          services: widget.services,
+        ),
       ),
     );
   }
