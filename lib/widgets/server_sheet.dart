@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -189,10 +190,10 @@ class _ServerSheetBodyState extends State<ServerSheetBody> {
           const SizedBox(height: 16),
         ],
         if (widget.compact) const SizedBox(height: 8),
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
           child: Text(
-            'Server for this episode',
+            tr('Server for this episode'),
             style: TextStyle(
               color: Colors.white,
               fontSize: 18,
@@ -229,8 +230,8 @@ class _ServerSheetBodyState extends State<ServerSheetBody> {
             children: <Widget>[
               ReiconIcon(Reicon.outline.bolt, size: 16, color: accent),
               const SizedBox(width: 6),
-              const Text(
-                'Fast servers usually start quickest',
+              Text(
+                tr('Fast servers usually start quickest'),
                 style: TextStyle(color: Colors.white70, fontSize: 12),
               ),
             ],
@@ -241,10 +242,10 @@ class _ServerSheetBodyState extends State<ServerSheetBody> {
         // when the user has saved a key for that service.
         if (widget.store.torboxApiKey != null ||
             widget.store.realDebridApiKey != null) ...<Widget>[
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'DEBRID — CACHED TORRENTS',
+              tr('DEBRID — CACHED TORRENTS'),
               style: TextStyle(
                 color: Colors.white70,
                 fontSize: 12,
@@ -361,14 +362,14 @@ class _ServerSheetBodyState extends State<ServerSheetBody> {
         // list in the side panel.
         Expanded(
           child: cards.isEmpty
-              ? const Center(
+              ? Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Icon(Icons.dns_outlined, size: 32, color: Colors.white54),
                       SizedBox(height: 12),
                       Text(
-                        'No servers for this language yet',
+                        tr('No servers for this language yet'),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white70, fontSize: 13),
                       ),
@@ -547,7 +548,7 @@ class _DebridCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                'CACHED',
+                tr('CACHED'),
                 style: TextStyle(
                   color: selected
                       ? AppTheme.onAccent(accent).withValues(alpha: 0.8)

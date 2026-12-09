@@ -63,7 +63,9 @@ class EpisodeCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(6),
             child: Container(
               decoration: BoxDecoration(
-                color: card,
+                // 1.4.0: list rows sit on the page (no card tile),
+                // 16:9 thumbnails — the redesign's episode list.
+                color: selected ? card : Colors.transparent,
                 borderRadius: BorderRadius.circular(6),
                 border: selected ? Border.all(color: accent, width: 1.5) : null,
               ),
@@ -77,8 +79,8 @@ class EpisodeCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         SizedBox(
-                          width: 104,
-                          height: 82,
+                          width: 136,
+                          height: 77,
                           child: Stack(
                             children: <Widget>[
                               ClipRRect(
@@ -86,8 +88,8 @@ class EpisodeCard extends StatelessWidget {
                                   left: Radius.circular(6),
                                 ),
                                 child: SizedBox(
-                                  width: 104,
-                                  height: 82,
+                                  width: 136,
+                                  height: 77,
                                   // 0.2.9: per-episode thumbnail from
                                   // AniList streamingEpisodes. The
                                   // poster stays underneath — while the
@@ -103,7 +105,7 @@ class EpisodeCard extends StatelessWidget {
                                           fit: BoxFit.cover,
                                           // 104x82 thumb: decode ~312px
                                           // wide (3x), not full still.
-                                          cacheWidth: 312,
+                                          cacheWidth: 408,
                                           // No shimmer here: the poster
                                           // underneath already shows
                                           // while the thumb loads.
@@ -123,7 +125,7 @@ class EpisodeCard extends StatelessWidget {
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colors.black.withValues(alpha: 0.65),
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: BorderRadius.circular(3),
                                   ),
                                   child: Text(
                                     'EP ${episode.number}',

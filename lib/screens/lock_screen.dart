@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -229,8 +230,8 @@ class _LockScreenState extends State<LockScreen> {
             ],
             if (_wrongAttempts >= 5) ...<Widget>[
               const SizedBox(height: 8),
-              const Text(
-                'Too many wrong attempts. Wait before trying again.',
+              Text(
+                tr('Too many wrong attempts. Wait before trying again.'),
                 style: TextStyle(color: Colors.redAccent, fontSize: 13),
               ),
             ],

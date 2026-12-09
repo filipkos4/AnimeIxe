@@ -401,7 +401,7 @@ class _DetailScreenState extends State<DetailScreen> {
     if (!mounted) return;
     if (next == null) {
       setState(() => _selectingSeason = false);
-      TopNotification.show(context, 'Season failed to load — try again.');
+      TopNotification.show(context, tr('Season failed to load — try again.'));
       return;
     }
     // 0.2.30: carry the chain position into the new entry — the
@@ -554,16 +554,16 @@ class _DetailScreenState extends State<DetailScreen> {
     final String? choice = await showAppDialog<String>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Couldn\'t load episode'),
+        title: Text(tr('Couldn\'t load episode')),
         content: Text(message),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop('retry'),
-            child: const Text('Retry'),
+            child: Text(tr('Retry')),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: Text(tr('Close')),
           ),
         ],
       ),
@@ -681,7 +681,7 @@ class _DetailScreenState extends State<DetailScreen> {
     if (local != null) {
       stream = ResolvedStream(
         url: local,
-        label: 'Torrent • Downloaded',
+        label: tr('Torrent • Downloaded'),
         source: 'Torrent',
         torrentInfoHash: result.infoHash,
         torrentMagnet: result.magnet,
@@ -1079,7 +1079,7 @@ class _DetailScreenState extends State<DetailScreen> {
         unawaited(_prefetchNextEpisode(episode.number));
         return ResolvedStream(
           url: local,
-          label: 'Torrent • Downloaded',
+          label: tr('Torrent • Downloaded'),
           source: 'Torrent',
           torrentInfoHash: result.infoHash,
           torrentMagnet: result.magnet,
@@ -1190,12 +1190,12 @@ class _DetailScreenState extends State<DetailScreen> {
     final String? current = _store.statusOf(_anime);
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'My List',
+      title: tr('My List'),
       selected: current,
-      options: const <PremiumPickerOption<String>>[
-        PremiumPickerOption(value: 'plan', label: 'To Be Watched'),
-        PremiumPickerOption(value: 'watching', label: 'Watching'),
-        PremiumPickerOption(value: 'finished', label: 'Finished'),
+      options: <PremiumPickerOption<String>>[
+        PremiumPickerOption(value: 'plan', label: tr('To Be Watched')),
+        PremiumPickerOption(value: 'watching', label: tr('Watching')),
+        PremiumPickerOption(value: 'finished', label: tr('Finished')),
         PremiumPickerOption(
           value: '',
           label: 'Remove from list',
@@ -1236,12 +1236,12 @@ class _DetailScreenState extends State<DetailScreen> {
     );
     if (!mounted) return;
     if (_store.downloadStatus[key] == 'failed') {
-      TopNotification.show(context, 'Download failed — tap again to retry.');
+      TopNotification.show(context, tr('Download failed — tap again to retry.'));
     } else if (!started && _store.downloadStatus[key] == 'paused') {
       // 0.2.11: Wi-Fi-only blocked the start on mobile data.
       TopNotification.show(
         context,
-        'Wi-Fi only is on — downloads will not work on mobile data.',
+        tr('Wi-Fi only is on — downloads will not work on mobile data.'),
         detail: 'Tap again once you are on Wi-Fi.',
       );
     }
@@ -1417,7 +1417,7 @@ class _DetailScreenState extends State<DetailScreen> {
                     Icon(Icons.bookmark_rounded, color: accent, size: 20),
                     const SizedBox(width: 12),
                     Text(
-                      'My List',
+                      tr('My List'),
                       style: TextStyle(
                         color: primaryText,
                         fontWeight: FontWeight.w700,
@@ -1451,7 +1451,7 @@ class _DetailScreenState extends State<DetailScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: Text(
-              'SYNOPSIS',
+              tr('SYNOPSIS'),
               style: TextStyle(
                 color: secondaryText,
                 fontSize: 12,
@@ -1667,7 +1667,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                         // screens (wide test font).
                                         Flexible(
                                           child: Text(
-                                            'Connected',
+                                            tr('Connected'),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
@@ -1705,7 +1705,7 @@ class _DetailScreenState extends State<DetailScreen> {
                               Row(
                                 children: <Widget>[
                                   Text(
-                                    'SEASON',
+                                    tr('SEASON'),
                                     style: TextStyle(
                                       color: secondaryText,
                                       fontSize: 12,
@@ -1788,7 +1788,7 @@ class _DetailScreenState extends State<DetailScreen> {
                             children: <Widget>[
                               Expanded(
                                 child: Text(
-                                  'Seasons failed to load — try again.',
+                                  tr('Seasons failed to load — try again.'),
                                   style: TextStyle(
                                     color: secondaryText,
                                     fontSize: 13,
@@ -1800,7 +1800,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                   unawaited(_loadSeasons());
                                 },
                                 child: Text(
-                                  'Retry',
+                                  tr('Retry'),
                                   style: TextStyle(
                                     color: accent,
                                     fontWeight: FontWeight.w700,
@@ -1825,7 +1825,7 @@ class _DetailScreenState extends State<DetailScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'Loading seasons…',
+                                tr('Loading seasons…'),
                                 style: TextStyle(
                                   color: secondaryText,
                                   fontSize: 13,
@@ -1863,12 +1863,12 @@ class _DetailScreenState extends State<DetailScreen> {
                     ],
                   )
                 : (_episodes.isEmpty
-                      ? const AppEmptyState(
+                      ? AppEmptyState(
                           key: ValueKey<String>('torrent-empty'),
                           compact: true,
                           icon: Icons.schedule_rounded,
-                          title: 'No episodes yet',
-                          body: 'Torrent links will appear here once episodes are available.',
+                          title: tr('No episodes yet'),
+                          body: tr('Torrent links will appear here once episodes are available.'),
                         )
                       : TorrentSection(
                           // Torrent Stream tab (0.2.37): the 0.2.36 torrent

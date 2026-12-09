@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -285,10 +286,10 @@ class _SearchScreenState extends State<SearchScreen> {
     final int nowYear = DateTime.now().year;
     final int? picked = await showPremiumPicker<int>(
       context: context,
-      title: 'Year',
+      title: tr('Year'),
       selected: _year ?? 0,
       options: <PremiumPickerOption<int>>[
-        const PremiumPickerOption<int>(value: 0, label: 'All years'),
+        PremiumPickerOption<int>(value: 0, label: tr('All years')),
         for (int y = nowYear; y >= 2000; y--)
           PremiumPickerOption<int>(value: y, label: '$y'),
       ],
@@ -301,7 +302,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> _pickStatus(BuildContext context) async {
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Status',
+      title: tr('Status'),
       selected: _status,
       options: <PremiumPickerOption<String>>[
         for (final String s in _statuses)
@@ -316,7 +317,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> _pickFormat(BuildContext context) async {
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Format',
+      title: tr('Format'),
       selected: _format,
       options: <PremiumPickerOption<String>>[
         for (final String f in _formats)
@@ -370,7 +371,7 @@ class _SearchScreenState extends State<SearchScreen> {
             textInputAction: TextInputAction.search,
             style: TextStyle(color: primaryText),
             decoration: InputDecoration(
-              hintText: 'Search anime...',
+              hintText: tr('Search anime...'),
               hintStyle: TextStyle(color: secondaryText),
               prefixIcon: Icon(
                 Icons.search_rounded,
@@ -394,7 +395,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   // a search is in flight).
                   : _query.isNotEmpty
                   ? IconButton(
-                      tooltip: 'Clear search',
+                      tooltip: tr('Clear search'),
                       onPressed: _clearQuery,
                       icon: Icon(
                         Icons.clear_rounded,
@@ -474,7 +475,7 @@ class _SearchScreenState extends State<SearchScreen> {
           child: Row(
             children: <Widget>[
               _FilterButton(
-                label: 'Year',
+                label: tr('Year'),
                 value: _year == null ? 'All' : '$_year',
                 active: _year != null,
                 accent: accent,
@@ -482,7 +483,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               const SizedBox(width: 8),
               _FilterButton(
-                label: 'Status',
+                label: tr('Status'),
                 value: _status,
                 active: _status != 'All',
                 accent: accent,
@@ -490,7 +491,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               const SizedBox(width: 8),
               _FilterButton(
-                label: 'Format',
+                label: tr('Format'),
                 value: _format,
                 active: _format != 'All',
                 accent: accent,
@@ -527,7 +528,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
                         Text(
-                          'RECENT SEARCHES',
+                          tr('RECENT SEARCHES'),
                           style: TextStyle(
                             color: secondaryText,
                             fontSize: 10.5,
@@ -545,7 +546,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               vertical: 2,
                             ),
                             child: Text(
-                              'Clear all',
+                              tr('Clear all'),
                               style: TextStyle(
                                 color: accent,
                                 fontSize: 11,
@@ -633,7 +634,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
                         Text(
-                          'SUGGESTIONS',
+                          tr('SUGGESTIONS'),
                           style: TextStyle(
                             color: secondaryText,
                             fontSize: 10.5,
@@ -723,7 +724,7 @@ class _SearchScreenState extends State<SearchScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             child: Text(
-              'Couldn\'t reach AniList — showing local results.',
+              tr('Couldn\'t reach AniList — showing local results.'),
               style: TextStyle(color: secondaryText, fontSize: 12),
             ),
           ),
@@ -742,7 +743,7 @@ class _SearchScreenState extends State<SearchScreen> {
           // search with only one type shows only that section.
           if (series.isNotEmpty)
             _NetflixSection(
-              title: 'Series',
+              title: tr('Series'),
               hint: 'Swipe →',
               items: series,
               expanded: _seriesExpanded,
@@ -762,10 +763,10 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
         ],
         if (results.isEmpty && !_searching)
-          const AppEmptyState(
+          AppEmptyState(
             icon: Icons.search_off_rounded,
-            title: 'No anime found. Try another search.',
-            body: 'Check the spelling, or clear the genre filter.',
+            title: tr('No anime found. Try another search.'),
+            body: tr('Check the spelling, or clear the genre filter.'),
           ),
       ],
     );
@@ -973,7 +974,7 @@ class _NetflixCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          'MOVIE',
+                          tr('MOVIE'),
                           style: TextStyle(
                             color: AppTheme.onAccent(accent),
                             fontSize: 9.5,

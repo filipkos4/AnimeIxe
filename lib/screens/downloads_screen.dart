@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:async';
 
 import '../widgets/motion.dart';
@@ -108,10 +109,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
               .toList();
           _maybeScanStorage(entries);
           final Widget list = entries.isEmpty
-              ? const Center(
+              ? Center(
                   child: AppEmptyState(
                     icon: Icons.download_for_offline_outlined,
-                    title: 'No downloads yet',
+                    title: tr('No downloads yet'),
                     body:
                         'Tap the download button on any episode — or Download on a torrent — '
                         'to save it for offline viewing.',
@@ -617,7 +618,7 @@ class _DownloadsList extends StatelessWidget {
     final bool? confirmed = await showAppDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: const Text('Delete download?'),
+        title: Text(tr('Delete download?')),
         content: Text(
           'This deletes the saved file for '
           '"${record?['title'] ?? 'this download'}".',
@@ -629,7 +630,7 @@ class _DownloadsList extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(tr('Delete')),
           ),
         ],
       ),

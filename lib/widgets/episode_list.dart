@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../models.dart';
@@ -166,7 +167,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
   Future<void> _showRangeSheet() async {
     final int? picked = await showPremiumPicker<int>(
       context: context,
-      title: 'Episode range',
+      title: tr('Episode range'),
       selected: _rangeStart,
       options: <PremiumPickerOption<int>>[
         for (final int s in _rangeStarts)
@@ -204,7 +205,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: <Widget>[
                 Text(
-                  'EPISODES',
+                  tr('EPISODES'),
                   style: TextStyle(
                     color: secondaryText,
                     fontSize: 12,
@@ -213,7 +214,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                   ),
                 ),
                 Text(
-                  'No episodes yet',
+                  tr('No episodes yet'),
                   style: TextStyle(
                     color: accent,
                     fontSize: 13,
@@ -237,7 +238,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text(
-                'EPISODES',
+                tr('EPISODES'),
                 style: TextStyle(
                   color: secondaryText,
                   fontSize: 12,
@@ -462,7 +463,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
               onSubmitted: _findEpisode,
               style: TextStyle(color: primaryText, fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Find number',
+                hintText: tr('Find number'),
                 hintStyle: TextStyle(color: secondaryText, fontSize: 13),
                 filled: true,
                 fillColor: card,
@@ -548,7 +549,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                   size: 22,
                 ),
                 title: Text(
-                  'Play',
+                  tr('Play'),
                   style: TextStyle(
                     color: primaryText,
                     fontSize: 14,
@@ -565,7 +566,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                     size: 22,
                   ),
                   title: Text(
-                    'Remove download',
+                    tr('Remove download'),
                     style: TextStyle(
                       color: primaryText,
                       fontSize: 14,
@@ -582,7 +583,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                     size: 22,
                   ),
                   title: Text(
-                    'Cancel download',
+                    tr('Cancel download'),
                     style: TextStyle(
                       color: primaryText,
                       fontSize: 14,
@@ -598,7 +599,7 @@ class _EpisodeSectionState extends State<EpisodeSection> {
                     color: accent,
                     size: 22,
                   ),
-                  title: Text('Download', style: TextStyle(color: primaryText)),
+                  title: Text(tr('Download'), style: TextStyle(color: primaryText)),
                   onTap: () => Navigator.of(context).pop('download'),
                 ),
               const SizedBox(height: 8),

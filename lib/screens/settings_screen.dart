@@ -102,7 +102,7 @@ class SettingsScreen extends StatelessWidget {
                   listenable: configService,
                   builder: (BuildContext context, Widget? _) {
                     return SettingsSection(
-                      title: 'ACCOUNTS',
+                      title: tr('ACCOUNTS'),
                       children: <Widget>[
                         _AccountTile(
                           name: 'AniList',
@@ -140,10 +140,10 @@ class SettingsScreen extends StatelessWidget {
                   },
                 ),
                 SettingsSection(
-                  title: 'NOTIFICATIONS',
+                  title: tr('NOTIFICATIONS'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'Airing episode alerts',
+                      title: tr('Airing episode alerts'),
                       subtitle: store.anilistConnected
                           ? 'Notify 15 minutes before a followed anime airs'
                           : 'Connect AniList to enable',
@@ -262,7 +262,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Navigation Style',
+                      title: tr('Navigation Style'),
                       leading: _icon(Reicon.outline.layout, context),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -274,7 +274,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           _NavStylePill(
-                            label: 'Blurry',
+                            label: tr('Blurry'),
                             selected: store.navStyle == 'blurry',
                             onTap: () => store.setNavStyle('blurry'),
                           ),
@@ -284,10 +284,10 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'PLAYER',
+                  title: tr('PLAYER'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'Player settings',
+                      title: tr('Player settings'),
                       leading: _icon(Reicon.outline.play, context),
                       showChevron: true,
                       onTap: () => Navigator.of(context).push(
@@ -299,7 +299,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Skip Intro',
+                      title: tr('Skip Intro'),
                       leading: _icon(Reicon.outline.fastForward, context),
                       trailing: Switch(
                         value: store.skipIntro,
@@ -308,8 +308,8 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Autoplay next episode',
-                      subtitle: 'Plays the next episode when one ends',
+                      title: tr('Autoplay next episode'),
+                      subtitle: tr('Plays the next episode when one ends'),
                       leading: _icon(Reicon.outline.arrowRight, context),
                       trailing: Switch(
                         value: store.autoplayNext,
@@ -319,10 +319,10 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'SERVERS',
+                  title: tr('SERVERS'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'Preferred server',
+                      title: tr('Preferred server'),
                       leading: _icon(Reicon.outline.server, context),
                       trailing: Text(
                         store.preferredServer,
@@ -337,7 +337,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Fallback providers',
+                      title: tr('Fallback providers'),
                       leading: _icon(Reicon.outline.refresh, context),
                       trailing: Switch(
                         value: store.fallbackProviders,
@@ -346,7 +346,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Sources',
+                      title: tr('Sources'),
                       leading: _icon(Reicon.outline.globe, context),
                       showChevron: true,
                       onTap: () => Navigator.of(context).push(
@@ -359,7 +359,7 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'DOWNLOADS',
+                  title: tr('DOWNLOADS'),
                   children: <Widget>[
                     SettingsTile(
                       title: 'Downloads',
@@ -377,7 +377,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Download quality',
+                      title: tr('Download quality'),
                       leading: _icon(Reicon.outline.film, context),
                       trailing: Text(
                         store.downloadQuality,
@@ -392,7 +392,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Wi-Fi only',
+                      title: tr('Wi-Fi only'),
                       leading: _icon(Reicon.outline.wifi, context),
                       trailing: Switch(
                         value: store.wifiOnly,
@@ -401,7 +401,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Auto-delete watched downloads',
+                      title: tr('Auto-delete watched downloads'),
                       leading: _icon(Reicon.outline.trash, context),
                       trailing: Switch(
                         value: store.autoDeleteDownloads,
@@ -413,17 +413,17 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'BACKUP',
+                  title: tr('BACKUP'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'Export backup',
+                      title: tr('Export backup'),
                       leading: _icon(Reicon.outline.upload, context),
                       showChevron: true,
                       onTap: () => _exportBackup(context),
                     ),
                     const SettingsDivider(),
                     SettingsTile(
-                      title: 'Import backup',
+                      title: tr('Import backup'),
                       leading: _icon(Reicon.outline.download, context),
                       showChevron: true,
                       onTap: () => _importBackup(context),
@@ -471,10 +471,10 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
                 SettingsSection(
-                  title: 'APP LOCK',
+                  title: tr('APP LOCK'),
                   children: <Widget>[
                     SettingsTile(
-                      title: 'App Lock',
+                      title: tr('App Lock'),
                       leading: _icon(Reicon.outline.lock, context),
                       trailing: Switch(
                         value: store.appLockEnabled,
@@ -494,7 +494,7 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       const SettingsDivider(),
                       SettingsTile(
-                        title: 'Change passcode',
+                        title: tr('Change passcode'),
                         leading: _icon(Reicon.outline.fingerprint, context),
                         showChevron: true,
                         onTap: () => _changePasscode(context),
@@ -592,11 +592,11 @@ class SettingsScreen extends StatelessWidget {
     if (!context.mounted) return;
     final OAuthLoginResult result = await showOAuthLogin(
       context: context,
-      title: 'Log in to AniList',
+      title: tr('Log in to AniList'),
       authUrl: OAuthService.anilistAuthUrl(clientId),
       redirectScheme: 'anibee',
       domain: 'anilist.co',
-      subtitle: 'Sign in to AniList to sync what you watch.',
+      subtitle: tr('Sign in to AniList to sync what you watch.'),
       pasteLabel: 'Paste token',
     );
     final Uri? redirect = result.redirect;
@@ -713,7 +713,7 @@ class SettingsScreen extends StatelessWidget {
     final String state = OAuthService.generateVerifier().substring(0, 16);
     final OAuthLoginResult result = await showOAuthLogin(
       context: context,
-      title: 'Log in to MyAnimeList',
+      title: tr('Log in to MyAnimeList'),
       authUrl: OAuthService.malAuthUrl(
         clientId: clientId,
         verifier: verifier,
@@ -721,7 +721,7 @@ class SettingsScreen extends StatelessWidget {
       ),
       redirectScheme: 'anibee',
       domain: 'myanimelist.net',
-      subtitle: 'Sign in to MyAnimeList to sync what you watch.',
+      subtitle: tr('Sign in to MyAnimeList to sync what you watch.'),
       pasteLabel: 'Paste code',
       malState: state,
     );
@@ -800,7 +800,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text('Log out of $name?'),
-        content: const Text('Your local lists stay on this device.'),
+        content: Text(tr('Your local lists stay on this device.')),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -808,7 +808,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Log out'),
+            child: Text(tr('Log out')),
           ),
         ],
       ),
@@ -911,8 +911,8 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _pickServer(BuildContext context) async {
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Preferred server',
-      subtitle: 'The first server tried for every episode.',
+      title: tr('Preferred server'),
+      subtitle: tr('The first server tried for every episode.'),
       selected: store.preferredServer,
       options: <PremiumPickerOption<String>>[
         for (final s in store.sources.where((s) => s.enabled))
@@ -929,7 +929,7 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _pickQuality(BuildContext context) async {
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Download quality',
+      title: tr('Download quality'),
       selected: store.downloadQuality,
       options: const <PremiumPickerOption<String>>[
         PremiumPickerOption(value: '480p', label: '480p'),
@@ -951,7 +951,7 @@ class SettingsScreen extends StatelessWidget {
         ShareParams(
           files: <XFile>[XFile(file.path)],
           subject: 'AniBee backup',
-          text: 'AniBee backup — watch history + settings.',
+          text: tr('AniBee backup — watch history + settings.'),
         ),
       );
     } catch (_) {
@@ -1004,16 +1004,16 @@ class SettingsScreen extends StatelessWidget {
         content: TextField(
           controller: controller,
           obscureText: true,
-          decoration: const InputDecoration(hintText: 'Paste your API key'),
+          decoration: InputDecoration(hintText: tr('Paste your API key')),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(''),
-            child: const Text('Clear'),
+            child: Text(tr('Clear')),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(controller.text),
-            child: const Text('Save'),
+            child: Text(tr('Save')),
           ),
         ],
       ),
@@ -1330,17 +1330,17 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
         ? AppTheme.textPrimaryDark
         : AppTheme.textPrimaryLight;
     return SettingsSection(
-      title: 'ABOUT',
+      title: tr('ABOUT'),
       children: <Widget>[
         SettingsTile(
-          title: 'Developer',
+          title: tr('Developer'),
           subtitle: 'Toji',
           leading: _tileIcon(Reicon.outline.code),
         ),
         const SettingsDivider(),
         SettingsTile(
           title: 'Discord',
-          subtitle: 'Join the AniBee server',
+          subtitle: tr('Join the AniBee server'),
           leading: _tileIcon(Reicon.outline.chat),
           showChevron: true,
           onTap: _openDiscord,
@@ -1355,8 +1355,8 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
         ),
         const SettingsDivider(),
         SettingsTile(
-          title: 'Version',
-          subtitle: 'AniBee for iOS',
+          title: tr('Version'),
+          subtitle: tr('AniBee for iOS'),
           leading: _tileIcon(Reicon.outline.infoCircle),
           trailing: _versionLabel.isEmpty
               ? null
@@ -1383,8 +1383,8 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
               children: <Widget>[
                 const SettingsDivider(),
                 SettingsTile(
-                  title: 'Last app error',
-                  subtitle: 'Tap to view and copy the error details',
+                  title: tr('Last app error'),
+                  subtitle: tr('Tap to view and copy the error details'),
                   leading: _tileIcon(Reicon.outline.infoCircle),
                   showChevron: true,
                   onTap: () => _showLastError(context, error),
@@ -1402,7 +1402,7 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
       context: context,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('Last app error'),
+          title: Text(tr('Last app error')),
           content: SingleChildScrollView(
             child: SelectableText(
               error,
@@ -1417,11 +1417,11 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
                   Navigator.of(dialogContext).pop();
                 }
               },
-              child: const Text('Copy'),
+              child: Text(tr('Copy')),
             ),
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text('Close'),
+              child: Text(tr('Close')),
             ),
           ],
         );
@@ -1500,7 +1500,7 @@ class _TorrentCacheTileState extends State<_TorrentCacheTile> {
     final int? bytes = _bytes;
     final int memoryBytes = widget.services.torrents.memoryCacheBytes;
     return SettingsTile(
-      title: 'Torrent cache',
+      title: tr('Torrent cache'),
       subtitle: bytes == null
           ? 'Calculating…'
           : memoryBytes > 0

@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:reicon_flutter/reicon_flutter.dart';
 
@@ -127,9 +128,9 @@ class _CollectionScreenState extends State<CollectionScreen> {
 
   static const List<({String label, String status})> _tabs =
       <({String label, String status})>[
-        (label: 'Watching', status: 'watching'),
-        (label: 'Finished', status: 'finished'),
-        (label: 'To Be Watched', status: 'plan'),
+        (label: tr('Watching'), status: 'watching'),
+        (label: tr('Finished'), status: 'finished'),
+        (label: tr('To Be Watched'), status: 'plan'),
       ];
 
   @override
@@ -211,7 +212,7 @@ class _CollectionScreenState extends State<CollectionScreen> {
                               color: secondaryText,
                               size: 22,
                             ),
-                            tooltip: 'Sync from AniList',
+                            tooltip: tr('Sync from AniList'),
                             onPressed: () => _pullAnilist(force: true),
                           ),
                 ],
@@ -401,8 +402,8 @@ class _EmptyList extends StatelessWidget {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 24),
             ),
-            child: const Text(
-              'Browse anime',
+            child: Text(
+              tr('Browse anime'),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),

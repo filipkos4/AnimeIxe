@@ -1,3 +1,4 @@
+import 'l10n.dart';
 import 'dart:async';
 
 import 'widgets/motion.dart';
@@ -198,22 +199,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
               fontWeight: FontWeight.w800,
             ),
           ),
-          content: const Text(
-            'Download the new AniBee version and install it with eSign.',
+          content: Text(
+            tr('Download the new AniBee version and install it with eSign.'),
             style: TextStyle(color: Colors.white70),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text(
-                'Later',
+              child: Text(
+                tr('Later'),
                 style: TextStyle(color: Colors.white70),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text(
-                'Download',
+              child: Text(
+                tr('Download'),
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w700,
@@ -257,19 +258,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     if (record == null) {
       TopNotification.show(
         context,
-        'Download not found — please download it again.',
+        tr('Download not found — please download it again.'),
       );
       return;
     }
     final String status = widget.store.downloadStatus[key] ?? '';
     if (status == 'downloading') {
-      TopNotification.show(context, 'Still downloading — please wait.');
+      TopNotification.show(context, tr('Still downloading — please wait.'));
       return;
     }
     if (status == 'failed') {
       TopNotification.show(
         context,
-        'Download failed — re-download it from the episode list.',
+        tr('Download failed — re-download it from the episode list.'),
       );
       return;
     }
@@ -298,7 +299,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     if (local == null) {
       TopNotification.show(
         context,
-        'Download file not found — please download it again.',
+        tr('Download file not found — please download it again.'),
       );
       return;
     }

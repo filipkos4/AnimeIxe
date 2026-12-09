@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../settings_store.dart';
@@ -23,7 +24,7 @@ class PlayerSettingsScreen extends StatelessWidget {
         : AppTheme.textSecondaryLight;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Player Settings')),
+      appBar: AppBar(title: Text(tr('Player Settings'))),
       body: ListenableBuilder(
         listenable: store,
         builder: (BuildContext context, Widget? _) {
@@ -57,8 +58,8 @@ class PlayerSettingsScreen extends StatelessWidget {
                             color: Colors.red,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text(
-                            'LIVE',
+                          child: Text(
+                            tr('LIVE'),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 11,
@@ -73,7 +74,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                         bottom: store.subPosition == 'Top' ? null : 14,
                         top: store.subPosition == 'Top' ? 40 : null,
                         child: Text(
-                          'We’re nearly there. Stay close.',
+                          tr('We’re nearly there. Stay close.'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: kSubtitleColors[store.subColorIndex],
@@ -90,10 +91,10 @@ class PlayerSettingsScreen extends StatelessWidget {
                 ),
               ),
               SettingsSection(
-                title: 'SUBTITLES',
+                title: tr('SUBTITLES'),
                 children: <Widget>[
                   SettingsTile(
-                    title: 'Subtitle language',
+                    title: tr('Subtitle language'),
                     trailing: Text(
                       _subtitleLanguageLabel(store.subtitleLanguage),
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -103,7 +104,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Font',
+                    title: tr('Font'),
                     trailing: Text(
                       store.subFont,
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -113,7 +114,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Size',
+                    title: tr('Size'),
                     trailing: SizedBox(
                       width: 160,
                       child: Slider(
@@ -127,7 +128,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Color',
+                    title: tr('Color'),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
@@ -168,7 +169,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Background',
+                    title: tr('Background'),
                     trailing: Switch(
                       value: store.subBackground,
                       onChanged: store.setSubBackground,
@@ -176,7 +177,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Position',
+                    title: tr('Position'),
                     trailing: Text(
                       store.subPosition,
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -186,7 +187,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Delay',
+                    title: tr('Delay'),
                     trailing: Text(
                       '${store.subDelayMs}ms',
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -205,10 +206,10 @@ class PlayerSettingsScreen extends StatelessWidget {
                 ],
               ),
               SettingsSection(
-                title: 'PLAYBACK',
+                title: tr('PLAYBACK'),
                 children: <Widget>[
                   SettingsTile(
-                    title: 'Double-tap seek',
+                    title: tr('Double-tap seek'),
                     trailing: Text(
                       '${store.doubleTapSeek} seconds',
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -218,7 +219,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Playback speed',
+                    title: tr('Playback speed'),
                     trailing: Text(
                       '${store.playbackSpeed}x',
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -228,7 +229,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Autoplay countdown',
+                    title: tr('Autoplay countdown'),
                     trailing: Text(
                       '${store.autoplayCountdownSeconds} seconds',
                       style: TextStyle(color: secondaryText, fontSize: 14),
@@ -238,7 +239,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Gestures',
+                    title: tr('Gestures'),
                     trailing: Switch(
                       value: store.gestures,
                       onChanged: store.setGestures,
@@ -246,7 +247,7 @@ class PlayerSettingsScreen extends StatelessWidget {
                   ),
                   const SettingsDivider(),
                   SettingsTile(
-                    title: 'Hardware decoding',
+                    title: tr('Hardware decoding'),
                     trailing: Switch(
                       value: store.hwDecoding,
                       onChanged: store.setHwDecoding,
@@ -291,7 +292,7 @@ class PlayerSettingsScreen extends StatelessWidget {
     ];
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Subtitle language',
+      title: tr('Subtitle language'),
       selected: store.subtitleLanguage,
       options: <PremiumPickerOption<String>>[
         for (final (String value, String label) in options)
@@ -310,7 +311,7 @@ class PlayerSettingsScreen extends StatelessWidget {
     ];
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Subtitle font',
+      title: tr('Subtitle font'),
       selected: store.subFont,
       options: <PremiumPickerOption<String>>[
         for (final String f in fonts)
@@ -323,11 +324,11 @@ class PlayerSettingsScreen extends StatelessWidget {
   Future<void> _pickPosition(BuildContext context) async {
     final String? picked = await showPremiumPicker<String>(
       context: context,
-      title: 'Subtitle position',
+      title: tr('Subtitle position'),
       selected: store.subPosition,
-      options: const <PremiumPickerOption<String>>[
-        PremiumPickerOption(value: 'Bottom', label: 'Bottom'),
-        PremiumPickerOption(value: 'Top', label: 'Top'),
+      options: <PremiumPickerOption<String>>[
+        PremiumPickerOption(value: 'Bottom', label: tr('Bottom')),
+        PremiumPickerOption(value: 'Top', label: tr('Top')),
       ],
     );
     if (picked != null) await store.setSubPosition(picked);
@@ -336,7 +337,7 @@ class PlayerSettingsScreen extends StatelessWidget {
   Future<void> _pickSeek(BuildContext context) async {
     final int? picked = await showPremiumPicker<int>(
       context: context,
-      title: 'Double-tap seek',
+      title: tr('Double-tap seek'),
       selected: store.doubleTapSeek,
       options: <PremiumPickerOption<int>>[
         for (final int s in <int>[5, 10, 15, 30])
@@ -349,7 +350,7 @@ class PlayerSettingsScreen extends StatelessWidget {
   Future<void> _pickSpeed(BuildContext context) async {
     final double? picked = await showPremiumPicker<double>(
       context: context,
-      title: 'Playback speed',
+      title: tr('Playback speed'),
       selected: store.playbackSpeed,
       options: <PremiumPickerOption<double>>[
         for (final double s in <double>[0.5, 1.0, 1.25, 1.5, 2.0])
@@ -364,7 +365,7 @@ class PlayerSettingsScreen extends StatelessWidget {
   Future<void> _pickAutoplayCountdown(BuildContext context) async {
     final int? picked = await showPremiumPicker<int>(
       context: context,
-      title: 'Autoplay countdown',
+      title: tr('Autoplay countdown'),
       selected: store.autoplayCountdownSeconds,
       options: <PremiumPickerOption<int>>[
         for (final int s in <int>[3, 5, 10])

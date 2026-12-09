@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:async';
 
 import 'motion.dart';
@@ -206,7 +207,7 @@ class _TorrentSectionState extends State<TorrentSection> {
   Future<void> _showRangeSheet() async {
     final int? picked = await showPremiumPicker<int>(
       context: context,
-      title: 'Episode range',
+      title: tr('Episode range'),
       selected: _rangeStart,
       options: <PremiumPickerOption<int>>[
         for (final int s in _rangeStarts)
@@ -358,7 +359,7 @@ class _TorrentSectionState extends State<TorrentSection> {
           Row(
             children: <Widget>[
               Text(
-                'SEASON',
+                tr('SEASON'),
                 style: TextStyle(
                   color: secondaryText,
                   fontSize: 12,
@@ -442,7 +443,7 @@ class _TorrentSectionState extends State<TorrentSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          'TORRENTS',
+          tr('TORRENTS'),
           style: TextStyle(
             color: secondaryText,
             fontSize: 12,
@@ -482,7 +483,7 @@ class _TorrentSectionState extends State<TorrentSection> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        'Find torrent links',
+                        tr('Find torrent links'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -493,7 +494,7 @@ class _TorrentSectionState extends State<TorrentSection> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Links will show with seeders — choose one to play',
+                        tr('Links will show with seeders — choose one to play'),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -549,7 +550,7 @@ class _TorrentSectionState extends State<TorrentSection> {
               onSubmitted: _findEpisode,
               style: TextStyle(color: primaryText, fontSize: 13),
               decoration: InputDecoration(
-                hintText: 'Find number',
+                hintText: tr('Find number'),
                 hintStyle: TextStyle(color: secondaryText, fontSize: 13),
                 filled: true,
                 fillColor: card,
@@ -608,7 +609,7 @@ class _TorrentSectionState extends State<TorrentSection> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text(
-                'EPISODES',
+                tr('EPISODES'),
                 style: TextStyle(
                   color: secondaryText,
                   fontSize: 12,
@@ -886,7 +887,7 @@ class _TorrentSheetState extends State<_TorrentSheet> {
                       minHeight: 40,
                     ),
                     padding: EdgeInsets.zero,
-                    tooltip: 'Close',
+                    tooltip: tr('Close'),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -1019,7 +1020,7 @@ class _TorrentSheetState extends State<_TorrentSheet> {
                             const SizedBox(width: 6),
                             Flexible(
                               child: Text(
-                                'Show dead torrents (0 seeders)',
+                                tr('Show dead torrents (0 seeders)'),
                                 style: TextStyle(
                                   color: secondaryText,
                                   fontSize: 12,
@@ -1034,7 +1035,7 @@ class _TorrentSheetState extends State<_TorrentSheet> {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    'P2P · no debrid',
+                    tr('P2P · no debrid'),
                     style: TextStyle(color: secondaryText, fontSize: 11),
                   ),
                 ],
@@ -1102,9 +1103,9 @@ class _SheetEmpty extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: <Widget>[
-              OutlinedButton(onPressed: onRetry, child: const Text('Retry')),
+              OutlinedButton(onPressed: onRetry, child: Text(tr('Retry'))),
               const SizedBox(width: 10),
-              TextButton(onPressed: onClose, child: const Text('Close')),
+              TextButton(onPressed: onClose, child: Text(tr('Close'))),
             ],
           ),
         ],
@@ -1239,7 +1240,7 @@ class _TorrentRow extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        'Downloaded — tap to play offline',
+                        tr('Downloaded — tap to play offline'),
                         style: TextStyle(color: accent, fontSize: 11),
                       ),
                     )
@@ -1571,7 +1572,7 @@ class _ActiveSessionCard extends StatelessWidget {
                         final bool? remove = await showAppDialog<bool>(
                           context: context,
                           builder: (BuildContext context) => AlertDialog(
-                            title: const Text('Remove download?'),
+                            title: Text(tr('Remove download?')),
                             content: const Text(
                               'This deletes the partially downloaded '
                               'files. You can start the torrent again '
@@ -1586,7 +1587,7 @@ class _ActiveSessionCard extends StatelessWidget {
                               TextButton(
                                 onPressed: () =>
                                     Navigator.of(context).pop(true),
-                                child: const Text('Remove'),
+                                child: Text(tr('Remove')),
                               ),
                             ],
                           ),

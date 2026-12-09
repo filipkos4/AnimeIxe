@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:convert';
 
 import 'motion.dart';
@@ -352,7 +353,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                     maxLines: 3,
                     style: const TextStyle(color: Colors.white, fontSize: 13),
                     decoration: InputDecoration(
-                      hintText: 'Paste here',
+                      hintText: tr('Paste here'),
                       hintStyle: const TextStyle(color: Colors.white38),
                       filled: true,
                       fillColor: const Color(0xFF141519),
@@ -412,8 +413,8 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                       Navigator.of(context).pop('token:$candidate');
                     }
                   },
-                  child: const Text(
-                    'Connect',
+                  child: Text(
+                    tr('Connect'),
                     style: TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -535,7 +536,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                               backgroundColor: const Color(0xFF2A2A35),
                               foregroundColor: Colors.white,
                             ),
-                            child: const Text('Close'),
+                            child: Text(tr('Close')),
                           ),
                         ],
                       ),
@@ -564,7 +565,7 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                     InkWell(
                       onTap: () {
                         Clipboard.setData(ClipboardData(text: _lastUrl!));
-                        TopNotification.show(context, 'Link copied');
+                        TopNotification.show(context, tr('Link copied'));
                       },
                       child: const Padding(
                         padding: EdgeInsets.all(4),
@@ -606,8 +607,8 @@ class _OAuthLoginSheetState extends State<_OAuthLoginSheet> {
                     ),
                   TextButton(
                     onPressed: _close,
-                    child: const Text(
-                      'Close',
+                    child: Text(
+                      tr('Close'),
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 15,

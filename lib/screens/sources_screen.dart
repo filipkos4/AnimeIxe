@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../models.dart';
@@ -20,7 +21,7 @@ class SourcesScreen extends StatelessWidget {
         : AppTheme.textSecondaryLight;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sources')),
+      appBar: AppBar(title: Text(tr('Sources'))),
       body: ListenableBuilder(
         listenable: store,
         builder: (BuildContext context, Widget? _) {
@@ -30,7 +31,7 @@ class SourcesScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                 child: Text(
-                  'Choose which providers to use',
+                  tr('Choose which providers to use'),
                   style: TextStyle(color: secondaryText, fontSize: 14),
                 ),
               ),
@@ -96,8 +97,8 @@ class SourcesScreen extends StatelessWidget {
                                 color: Color(0xFFFFC531),
                                 size: 16,
                               ),
-                              const Text(
-                                'Preferred',
+                              Text(
+                                tr('Preferred'),
                                 style: TextStyle(
                                   color: Color(0xFFFFC531),
                                   fontSize: 12,
@@ -142,7 +143,7 @@ class SourcesScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 24),
                 child: Text(
-                  'Drag to reorder priority',
+                  tr('Drag to reorder priority'),
                   style: TextStyle(color: secondaryText, fontSize: 12),
                 ),
               ),

@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -2193,8 +2194,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              const Text(
-                                'Cast to TV',
+                              Text(
+                                tr('Cast to TV'),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -2202,8 +2203,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                                 ),
                               ),
                               const SizedBox(height: 4),
-                              const Text(
-                                'TV and phone must be on the same Wi-Fi.',
+                              Text(
+                                tr('TV and phone must be on the same Wi-Fi.'),
                                 style: TextStyle(
                                   color: Colors.white54,
                                   fontSize: 13,
@@ -2720,31 +2721,31 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
       children: <Widget>[
         _panelSectionHeader('STOP PLAYBACK'),
         _panelTrackRow(
-          label: 'Off',
+          label: tr('Off'),
           selected: _sleepMode == _SleepMode.off,
           accent: accent,
           onTap: () => _setSleepMode(_SleepMode.off),
         ),
         _panelTrackRow(
-          label: 'End of episode',
+          label: tr('End of episode'),
           selected: _sleepMode == _SleepMode.end,
           accent: accent,
           onTap: () => _setSleepMode(_SleepMode.end),
         ),
         _panelTrackRow(
-          label: 'After 15 minutes',
+          label: tr('After 15 minutes'),
           selected: _sleepMode == _SleepMode.min15,
           accent: accent,
           onTap: () => _setSleepMode(_SleepMode.min15),
         ),
         _panelTrackRow(
-          label: 'After 30 minutes',
+          label: tr('After 30 minutes'),
           selected: _sleepMode == _SleepMode.min30,
           accent: accent,
           onTap: () => _setSleepMode(_SleepMode.min30),
         ),
         _panelTrackRow(
-          label: 'After 60 minutes',
+          label: tr('After 60 minutes'),
           selected: _sleepMode == _SleepMode.min60,
           accent: accent,
           onTap: () => _setSleepMode(_SleepMode.min60),
@@ -2828,7 +2829,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                       ),
                       padding: EdgeInsets.zero,
                       onPressed: _closePanel,
-                      tooltip: 'Close',
+                      tooltip: tr('Close'),
                     ),
                   ],
                 ),
@@ -2930,7 +2931,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
         .toList();
     final List<({String id, String label, AudioTrack track})> entries =
         <({String id, String label, AudioTrack track})>[
-          (id: 'auto', label: 'Auto', track: AudioTrack.auto()),
+          (id: 'auto', label: tr('Auto'), track: AudioTrack.auto()),
           ...list.map(
             (AudioTrack t) => (
               id: t.id,
@@ -2938,7 +2939,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               track: t,
             ),
           ),
-          (id: 'no', label: 'Off', track: AudioTrack.no()),
+          (id: 'no', label: tr('Off'), track: AudioTrack.no()),
         ];
     return ListView(
       children: <Widget>[
@@ -2995,7 +2996,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             children: <Widget>[
               _panelSectionHeader('TRACKS'),
               _panelTrackRow(
-                label: 'Off',
+                label: tr('Off'),
                 selected: currentId == 'no',
                 accent: accent,
                 onTap: () async {
@@ -3023,12 +3024,12 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                 leading: Icon(Icons.upload_file_rounded, color: accent),
-                title: const Text(
-                  'Load subtitle file',
+                title: Text(
+                  tr('Load subtitle file'),
                   style: TextStyle(color: Colors.white, fontSize: 14),
                 ),
-                subtitle: const Text(
-                  '.srt / .ass / .vtt from Files',
+                subtitle: Text(
+                  tr('.srt / .ass / .vtt from Files'),
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),
                 onTap: () => unawaited(_loadSubtitleFile()),
@@ -3041,7 +3042,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               _buildSubtitlePreview(),
               const SizedBox(height: 6),
               _stepperRow(
-                label: 'Text size',
+                label: tr('Text size'),
                 value: _store.subSize.round().toString(),
                 onMinus: () {
                   unawaited(
@@ -3055,7 +3056,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<int>(
-                label: 'Text colour',
+                label: tr('Text colour'),
                 value: _store.subColorIndex,
                 items: <DropdownMenuItem<int>>[
                   for (int i = 0; i < kSubtitleColors.length; i++)
@@ -3087,7 +3088,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<String>(
-                label: 'Font',
+                label: tr('Font'),
                 value: _store.subFont,
                 items: <DropdownMenuItem<String>>[
                   for (final String f in <String>[
@@ -3104,7 +3105,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _toggleRow(
-                label: 'Bold',
+                label: tr('Bold'),
                 value: _store.subBold,
                 accent: accent,
                 onChanged: (bool v) {
@@ -3112,14 +3113,14 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<String>(
-                label: 'Background',
+                label: tr('Background'),
                 value: _store.subBackgroundMode,
-                items: const <DropdownMenuItem<String>>[
-                  DropdownMenuItem<String>(value: 'off', child: Text('Off')),
+                items: <DropdownMenuItem<String>>[
+                  DropdownMenuItem<String>(value: 'off', child: Text(tr('Off'))),
                   DropdownMenuItem<String>(value: 'dark', child: Text('Dark')),
                   DropdownMenuItem<String>(
                     value: 'solid',
-                    child: Text('Solid'),
+                    child: Text(tr('Solid')),
                   ),
                 ],
                 onChanged: (String? m) {
@@ -3128,18 +3129,18 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<String>(
-                label: 'Outline',
+                label: tr('Outline'),
                 value: _store.subOutline,
-                items: const <DropdownMenuItem<String>>[
-                  DropdownMenuItem<String>(value: 'none', child: Text('None')),
-                  DropdownMenuItem<String>(value: 'thin', child: Text('Thin')),
+                items: <DropdownMenuItem<String>>[
+                  DropdownMenuItem<String>(value: 'none', child: Text(tr('None'))),
+                  DropdownMenuItem<String>(value: 'thin', child: Text(tr('Thin'))),
                   DropdownMenuItem<String>(
                     value: 'medium',
-                    child: Text('Medium'),
+                    child: Text(tr('Medium')),
                   ),
                   DropdownMenuItem<String>(
                     value: 'thick',
-                    child: Text('Thick'),
+                    child: Text(tr('Thick')),
                   ),
                 ],
                 onChanged: (String? o) {
@@ -3148,18 +3149,18 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<String>(
-                label: 'Position',
+                label: tr('Position'),
                 value: _store.subPosition,
-                items: const <DropdownMenuItem<String>>[
+                items: <DropdownMenuItem<String>>[
                   DropdownMenuItem<String>(
                     value: 'Bottom',
-                    child: Text('Bottom'),
+                    child: Text(tr('Bottom')),
                   ),
                   DropdownMenuItem<String>(
                     value: 'Middle',
-                    child: Text('Middle'),
+                    child: Text(tr('Middle')),
                   ),
-                  DropdownMenuItem<String>(value: 'Top', child: Text('Top')),
+                  DropdownMenuItem<String>(value: 'Top', child: Text(tr('Top'))),
                 ],
                 onChanged: (String? p) {
                   if (p == null) return;
@@ -3167,7 +3168,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _stepperRow(
-                label: 'Text opacity',
+                label: tr('Text opacity'),
                 value: '${_store.subOpacity}%',
                 onMinus: () {
                   unawaited(_store.setSubOpacity(_store.subOpacity - 5));
@@ -3177,10 +3178,10 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _dropdownRow<String>(
-                label: 'Encoding',
+                label: tr('Encoding'),
                 value: _store.subEncoding,
-                items: const <DropdownMenuItem<String>>[
-                  DropdownMenuItem<String>(value: 'auto', child: Text('Auto')),
+                items: <DropdownMenuItem<String>>[
+                  DropdownMenuItem<String>(value: 'auto', child: Text(tr('Auto'))),
                   DropdownMenuItem<String>(
                     value: 'utf-8',
                     child: Text('UTF-8'),
@@ -3213,7 +3214,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 },
               ),
               _toggleRow(
-                label: 'Auto-Adjust',
+                label: tr('Auto-Adjust'),
                 value: _store.subAutoAdjust,
                 accent: accent,
                 onChanged: (bool v) {
@@ -3224,9 +3225,9 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: Row(
                   children: <Widget>[
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'Manual position',
+                        tr('Manual position'),
                         style: TextStyle(color: Colors.white, fontSize: 14),
                       ),
                     ),
@@ -3244,7 +3245,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                         unawaited(_store.setSubManualPercent(0));
                       },
                       child: Text(
-                        'Reset',
+                        tr('Reset'),
                         style: TextStyle(color: accent, fontSize: 13),
                       ),
                     ),
@@ -3341,7 +3342,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
           border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
         ),
         child: Text(
-          'This is a subtitle preview',
+          tr('This is a subtitle preview'),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: _store.subSize,
@@ -3722,8 +3723,8 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   children: <Widget>[
                     const SheetHandle(),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Volume',
+                    Text(
+                      tr('Volume'),
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,
@@ -4561,7 +4562,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
         iconSize: 28,
         accentIcon: true,
         accent: accent,
-        tooltip: 'Unlock controls',
+        tooltip: tr('Unlock controls'),
         onTapDown: (_) {
           setState(() => _controlsLocked = false);
           _pokeControls();
@@ -4695,7 +4696,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             size: 48,
             iconSize: 26,
             accent: accent,
-            tooltip: 'Back 10 seconds',
+            tooltip: tr('Back 10 seconds'),
             onTap: () => unawaited(_seekBy(-10, showFlash: true)),
           ),
           const SizedBox(width: 28),
@@ -4724,7 +4725,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
             size: 48,
             iconSize: 26,
             accent: accent,
-            tooltip: 'Forward 10 seconds',
+            tooltip: tr('Forward 10 seconds'),
             onTap: () => unawaited(_seekBy(10, showFlash: true)),
           ),
         ],
@@ -4840,7 +4841,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               size: 40,
               iconSize: 22,
               accent: accent,
-              tooltip: 'Episodes',
+              tooltip: tr('Episodes'),
               onTap: _showEpisodeSheet,
             ),
             const SizedBox(width: 8),
@@ -4850,7 +4851,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
               iconSize: 22,
               accent: accent,
               active: _inPip,
-              tooltip: 'Picture-in-Picture',
+              tooltip: tr('Picture-in-Picture'),
               onTap: _inPip
                   ? () async {
                       final AnibeeMpvPip? bridge = _pipBridge;
@@ -4996,7 +4997,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   iconSize: 17,
                   accent: accent,
                   active: subtitlesOn,
-                  tooltip: 'Subtitles',
+                  tooltip: tr('Subtitles'),
                   onTap: _showSubtitlesPanel,
                 ),
                 const SizedBox(width: 4),
@@ -5005,7 +5006,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 17,
                   accent: accent,
-                  tooltip: 'Audio',
+                  tooltip: tr('Audio'),
                   onTap: _showAudioPanel,
                 ),
                 const SizedBox(width: 4),
@@ -5014,7 +5015,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 17,
                   accent: accent,
-                  tooltip: 'Server',
+                  tooltip: tr('Server'),
                   onTap: _showSourcesPanel,
                 ),
                 const SizedBox(width: 4),
@@ -5023,7 +5024,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 17,
                   accent: accent,
-                  tooltip: 'Quality',
+                  tooltip: tr('Quality'),
                   onTap: _showQualityPanel,
                 ),
                 const SizedBox(width: 4),
@@ -5032,7 +5033,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 17,
                   accent: accent,
-                  tooltip: 'Volume',
+                  tooltip: tr('Volume'),
                   onTap: _showVolumeSheet,
                 ),
                 const SizedBox(width: 4),
@@ -5040,7 +5041,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   label: rateLabel,
                   size: 32,
                   accent: accent,
-                  tooltip: 'Playback speed',
+                  tooltip: tr('Playback speed'),
                   onTap: _cycleSpeed,
                 ),
                 const SizedBox(width: 4),
@@ -5049,7 +5050,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 17,
                   accent: accent,
-                  tooltip: 'Lock controls',
+                  tooltip: tr('Lock controls'),
                   onTap: () {
                     setState(() => _controlsLocked = true);
                   },
@@ -5061,7 +5062,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   iconSize: 17,
                   accent: accent,
                   active: _sleepMode != _SleepMode.off,
-                  tooltip: 'Sleep timer',
+                  tooltip: tr('Sleep timer'),
                   onTap: _showSleepPanel,
                 ),
                 const SizedBox(width: 4),
@@ -5080,7 +5081,7 @@ class _FullPlayerScreenState extends State<FullPlayerScreen>
                   size: 32,
                   iconSize: 19,
                   accent: accent,
-                  tooltip: 'Next episode',
+                  tooltip: tr('Next episode'),
                   enabled: _nextEpisode != null,
                   onTap: _nextEpisode == null
                       ? null
@@ -5456,7 +5457,7 @@ class _ErrorState extends StatelessWidget {
                   backgroundColor: accent,
                   foregroundColor: AppTheme.onAccent(accent),
                 ),
-                child: const Text('Retry'),
+                child: Text(tr('Retry')),
               ),
             ],
           ),
@@ -5538,7 +5539,7 @@ class _AutoplayOverlay extends StatelessWidget {
                       backgroundColor: accent,
                       foregroundColor: AppTheme.onAccent(accent),
                     ),
-                    child: const Text('Play now'),
+                    child: Text(tr('Play now')),
                   ),
                   const SizedBox(width: 8),
                   TextButton(
@@ -5644,7 +5645,7 @@ class _CastPickerEmptyStateState extends State<_CastPickerEmptyState> {
   @override
   Widget build(BuildContext context) {
     if (!_searchedLongEnough) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 20),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -5659,7 +5660,7 @@ class _CastPickerEmptyStateState extends State<_CastPickerEmptyState> {
             ),
             SizedBox(width: 10),
             Text(
-              'Searching…',
+              tr('Searching…'),
               style: TextStyle(color: Colors.white70, fontSize: 15),
             ),
           ],
@@ -5685,8 +5686,8 @@ class _CastPickerEmptyStateState extends State<_CastPickerEmptyState> {
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
-            'No Cast devices found',
+          Text(
+            tr('No Cast devices found'),
             style: TextStyle(color: Colors.white70, fontSize: 15),
           ),
         ],

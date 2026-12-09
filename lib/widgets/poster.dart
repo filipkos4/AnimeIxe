@@ -1,3 +1,4 @@
+import '../l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../models.dart';
@@ -282,7 +283,7 @@ class AnimeRow extends StatelessWidget {
                 ),
               ),
               Text(
-                'See All',
+                tr('See All'),
                 style: TextStyle(
                   color: isDark
                       ? AppTheme.textSecondaryDark
