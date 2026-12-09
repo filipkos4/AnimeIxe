@@ -36,10 +36,10 @@ test -d build/ios/iphoneos/Runner.app/Frameworks/Engine.framework
 
 echo "== 4/4 Packaging IPA =="
 VERSION=$(grep '^version:' pubspec.yaml | cut -d ' ' -f 2 | cut -d '+' -f 1)
-rm -rf Payload "AniBee-${VERSION}-unsigned.ipa"
+rm -rf Payload "Yoru-${VERSION}-unsigned.ipa"
 mkdir Payload
 cp -R build/ios/iphoneos/Runner.app Payload/
-zip -qr "AniBee-${VERSION}-unsigned.ipa" Payload
+zip -qr "Yoru-${VERSION}-unsigned.ipa" Payload
 rm -rf Payload
 echo
-echo "Gotovo: $(pwd)/AniBee-${VERSION}-unsigned.ipa"
+echo "Gotovo: $(pwd)/Yoru-${VERSION}-unsigned.ipa"

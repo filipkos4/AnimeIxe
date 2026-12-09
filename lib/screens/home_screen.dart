@@ -399,7 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 TextSpan(
                   children: <TextSpan>[
                     TextSpan(
-                      text: 'Ani',
+                      text: 'Yo',
                       style: TextStyle(
                         color: primaryText,
                         fontSize: 22,
@@ -407,7 +407,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     TextSpan(
-                      text: 'Bee',
+                      text: 'ru',
                       style: TextStyle(
                         color: accent,
                         fontSize: 22,

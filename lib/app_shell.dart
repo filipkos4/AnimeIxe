@@ -200,7 +200,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             ),
           ),
           content: Text(
-            tr('Download the new AniBee version and install it with eSign.'),
+            tr('Download the new Yoru version and install it with eSign.'),
             style: TextStyle(color: Colors.white70),
           ),
           actions: <Widget>[

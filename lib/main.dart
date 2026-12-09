@@ -146,7 +146,7 @@ class _AniBeeAppState extends State<AniBeeApp> {
     // below rebuilds every screen (fresh from Home) when it changes.
     L10n.apply(_language);
     return MaterialApp(
-      title: 'AniBee',
+      title: 'Yoru',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(accent),
       darkTheme: AppTheme.dark(accent),

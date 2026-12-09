@@ -1,7 +1,7 @@
 name: anibee
-description: "aniBee — personal iOS anime app. Miruro-linked, AniList-powered."
+description: "Yoru — personal iOS anime app (based on AniBee by Toji)."
 publish_to: 'none'
-version: 1.4.0+64
+version: 2.0.0+65
 
 environment:
   sdk: ^3.13.5

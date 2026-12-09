@@ -133,7 +133,7 @@ class _LockScreenState extends State<LockScreen> {
         return;
       }
       final bool ok = await auth.authenticate(
-        localizedReason: 'Unlock AniBee',
+        localizedReason: 'Unlock Yoru',
         biometricOnly: true,
       );
       if (ok) {
@@ -181,7 +181,7 @@ class _LockScreenState extends State<LockScreen> {
               TextSpan(
                 children: <TextSpan>[
                   const TextSpan(
-                    text: 'Ani',
+                    text: 'Yo',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 34,
@@ -189,7 +189,7 @@ class _LockScreenState extends State<LockScreen> {
                     ),
                   ),
                   TextSpan(
-                    text: 'Bee',
+                    text: 'ru',
                     style: TextStyle(
                       color: accent,
                       fontSize: 34,

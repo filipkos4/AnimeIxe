@@ -29,7 +29,7 @@ class SplashView extends StatelessWidget {
       duration: AppMotion.enter,
       curve: AppMotion.exitCurve,
       child: Container(
-        color: const Color(0xFF0D142E),
+        color: const Color(0xFF000000),
         alignment: Alignment.center,
         // 720x810 baked image at width 240: the mark tile renders
         // 180pt wide (same as before) with the wordmark baked below

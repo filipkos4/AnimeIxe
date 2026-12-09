@@ -950,8 +950,8 @@ class SettingsScreen extends StatelessWidget {
       await SharePlus.instance.share(
         ShareParams(
           files: <XFile>[XFile(file.path)],
-          subject: 'AniBee backup',
-          text: tr('AniBee backup — watch history + settings.'),
+          subject: 'Yoru backup',
+          text: tr('Yoru backup — watch history + settings.'),
         ),
       );
     } catch (_) {
@@ -1356,7 +1356,7 @@ class _SettingsAboutSectionState extends State<SettingsAboutSection> {
         const SettingsDivider(),
         SettingsTile(
           title: tr('Version'),
-          subtitle: tr('AniBee for iOS'),
+          subtitle: tr('Yoru for iOS'),
           leading: _tileIcon(Reicon.outline.infoCircle),
           trailing: _versionLabel.isEmpty
               ? null

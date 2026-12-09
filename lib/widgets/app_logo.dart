@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 /// the bundled fallback is used. If the logo is ever hosted publicly, the
 /// remote one wins automatically — no code change needed.
 const String kRemoteLogoUrl =
-    'https://raw.githubusercontent.com/sezkc16/anibee/main/assets/logo.jpg';
+    'https://raw.githubusercontent.com/filipkos4/AnimeIxe/main/assets/logo.jpg';
 
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, required this.size, this.borderRadius = 8});
